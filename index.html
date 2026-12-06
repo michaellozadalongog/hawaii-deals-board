@@ -700,8 +700,8 @@ async function send(f,done){
  try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()});ok=r.ok}catch(e){}
  btn.disabled=false;btn.textContent=label;
  const pre=done.querySelector("pre");
- done.querySelector("h3").textContent=ok?done.dataset.ok:"Preview mode";
- done.querySelector("p").textContent=ok?done.dataset.okp:"Forms go live once this site is on Netlify. Here's what would be sent:";
+ done.querySelector("h3").textContent=ok?done.dataset.ok:"Almost there";
+ done.querySelector("p").textContent=ok?done.dataset.okp:"That didn't go through on our end. Copy this and text it to (808) 364-9303 or email westoahudigital@gmail.com, and we'll get you set up:";
  pre.hidden=ok;pre.textContent=ok?"":summary(f);
  f.hidden=true;done.hidden=false;if(ok)f.reset();
 }
