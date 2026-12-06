@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hawaii Deals Board</title>
+<meta name="description" content="Kamaʻāina deals in Hawaiʻi, all in one place: food, gas, delivery codes, flights, fashion and free events. By West Oahu Digital.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hawaiʻi Deals Board">
+<meta property="og:description" content="Kamaʻāina deals in one place, updated weekly. By West Oahu Digital.">
+<meta property="og:url" content="https://hawaiidealsboard.com/">
+<meta property="og:image" content="https://hawaiidealsboard.com/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hawaiidealsboard.com/og.png">
+<meta name="theme-color" content="#ff6a4d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sunny, loud, local: a West Side sunset with sale stickers slapped on it
+   IDEA: a surf-shop window at golden hour, with price tags on every deal
+   PICTURE: layered sunset scene (sun, Waiʻanae ridge, palms, waves) with tilted price-tag stickers
+   COLOUR and TYPE: coral→gold sky, deep reef-teal ink, colour-coded categories; Bowlby One + Outfit
+   LAYOUT: hero scene, ending-soon carousel, category tiles, sticky search bar, card grid, expired drawer */
+:root{color-scheme:light dark;--bg:light-dark(#fff7ec,#0d1b24);--ink:light-dark(#10232e,#f4ece2);--soft:light-dark(#4f5f68,#a9b6bd);--card:light-dark(#ffffff,#152733);--line:light-dark(#f0e2cf,#23394a);--coral:#ff6a4d;--gold:#ffc23d;--reef:#0b7f86;--shadow:light-dark(0 10px 30px -12px rgba(120,60,20,.35),0 10px 30px -12px rgba(0,0,0,.6))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+a{color:var(--reef)}button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#deals">Skip to deals</a>
+
+<style>
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#ff5f6d 0%,#ff8a4c 38%,#ffc23d 72%,#ffe39a 100%);color:#fff;min-height:clamp(460px,62vh,620px);display:flex;align-items:flex-start}
+:root[data-theme=dark] .hero{background:linear-gradient(180deg,#3b1d5a 0%,#b3405a 45%,#ff8a4c 80%,#ffc23d 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(180deg,#3b1d5a 0%,#b3405a 45%,#ff8a4c 80%,#ffc23d 100%)}}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+.hero h1{font-size:clamp(40px,6.4vw,78px);text-shadow:0 3px 0 rgba(120,30,20,.35)}
+.hero h1 small{display:block;font:700 clamp(18px,2.2vw,24px)/1.2 Outfit,sans-serif;margin-top:12px;text-shadow:none;color:#fff7ec}
+.hero p{max-width:50ch;font-size:17px;margin:14px 0 0;color:#fff;font-weight:500;text-shadow:0 1px 2px rgba(100,30,10,.35)}
+.checked{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:rgba(255,255,255,.92);color:#b23a24;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.ctas a{min-height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px}
+.cta1{background:#10232e;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.2)}.cta2{background:#fff;color:#b23a24;box-shadow:0 6px 0 rgba(120,40,10,.25)}
+.stickers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:8px}
+.stk{background:#fff;color:#10232e;border-radius:12px 28px 28px 12px;padding:14px 16px 12px 30px;position:relative;box-shadow:0 8px 0 rgba(120,40,10,.25);transform:rotate(var(--r,-3deg))}
+.stk::before{content:"";position:absolute;left:11px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px #e9d6bf}
+.stk b{display:block;font:400 clamp(30px,4.4vw,46px)/1 "Bowlby One",Impact,sans-serif;color:var(--c,#ff6a4d)}
+.stk small{font-size:13px;font-weight:700}
+@media(min-width:700px){.wave1{animation:bob 7s ease-in-out infinite}.wave2{animation:bob 9s ease-in-out infinite reverse}}
+@keyframes bob{50%{transform:translateX(-30px)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stickers{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.stk{padding:10px 8px 8px 20px}.stk::before{left:6px;width:7px;height:7px}.stk small{font-size:11px}}
+@media(max-width:480px){.stickers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="hero band">
+  <svg class="scene" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c9"/><stop offset=".6" stop-color="#ffe07a"/><stop offset="1" stop-color="#ffd05a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1aa6a8"/><stop offset="1" stop-color="#075e6b"/></linearGradient>
+      <linearGradient id="ridgeBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5506f"/><stop offset="1" stop-color="#6e2a4c"/></linearGradient>
+  <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2e4f"/><stop offset="1" stop-color="#4a1b3a"/></linearGradient>
+    </defs>
+    <circle cx="860" cy="440" r="210" fill="url(#sun)"/>
+    <circle cx="860" cy="440" r="110" fill="#fff1b0"/>
+    <g fill="#fff1b0" opacity=".9"><rect x="700" y="420" width="320" height="6" rx="3" fill="#ffb347"/><rect x="730" y="436" width="260" height="5" rx="2.5" fill="#ffb347"/></g>
+    <path d="M0.0 472 L0.0 364.7 L51.0 361.2 L122.4 363.5 L204.1 369.3 L285.7 376.3 L336.7 370.5 L387.8 367.0 L438.8 364.7 L489.8 365.8 L551.0 368.2 L612.2 371.7 L663.3 376.3 L704.1 382.2 L744.9 390.3 L785.7 395.0 L836.7 397.3 L877.6 399.7 L918.4 406.7 L959.2 413.7 L1010.2 419.5 L1061.2 423.0 L1142.9 425.3 L1200.0 427.7 L1200.0 472 Z" fill="url(#ridgeBack)"/><path d="M0.0 472 L0.0 322.7 L30.6 318.0 L61.2 315.7 L98.0 316.8 L142.9 320.3 L173.5 326.2 L193.9 332.0 L220.4 339.0 L244.9 346.0 L275.5 357.7 L306.1 374.0 L330.6 385.7 L357.1 396.2 L383.7 405.5 L408.2 413.7 L438.8 430.0 L469.4 446.3 L530.6 458.0 L612.2 467.3 L653.1 472.0 L653.1 472 Z" fill="url(#ridge)"/><path d="M836.7 472 L836.7 472.0 L898.0 462.7 L949.0 448.7 L1000.0 427.7 L1030.6 406.7 L1051.0 395.0 L1081.6 390.3 L1102.0 395.0 L1118.4 404.3 L1142.9 414.8 L1163.3 423.0 L1200.0 432.3 L1200.0 472 Z" fill="url(#ridge)"/><path d="M40.8 321.5 L49.0 370.5 M81.6 320.3 L83.7 369.3 M126.5 322.7 L124.5 385.7 M167.3 328.5 L159.2 391.5 M212.2 340.2 L200.0 417.2 M257.1 354.2 L267.3 410.2 M302.0 375.2 L308.2 445.2 M510.2 370.5 L514.3 419.5 M612.2 375.2 L614.3 424.2 M704.1 385.7 L712.2 434.7 M1061.2 396.2 L1049.0 445.2 M1102.0 398.5 L1110.2 447.5 " stroke="#c46a8a" stroke-width="2.0" stroke-linecap="round" fill="none" opacity=".35"/>
+    <rect x="0" y="468" width="1200" height="152" fill="url(#sea)"/>
+    <g fill="#fff3c4" opacity=".55"><rect x="760" y="486" width="200" height="4" rx="2"/><rect x="800" y="504" width="130" height="4" rx="2"/><rect x="820" y="522" width="90" height="3" rx="1.5"/></g>
+    <path class="wave1" d="M-40 540 q40 -16 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 V620 H-40Z" fill="#0d8f93" opacity=".8"/>
+    <path class="wave2" d="M-40 572 q50 -18 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V620 H-40Z" fill="var(--bg)"/>
+    <g id="palm" fill="#2b1230">
+      <path d="M1090 600 C1085 520 1070 440 1040 380 L1050 377 C1082 440 1098 520 1104 600Z"/>
+      <path d="M1043 380 C1000 350 950 352 915 380 C960 362 1000 368 1040 388Z"/>
+      <path d="M1043 380 C1010 330 1020 290 1050 262 C1035 300 1035 335 1050 378Z"/>
+      <path d="M1045 378 C1090 340 1140 345 1175 372 C1130 358 1090 365 1050 388Z"/>
+      <path d="M1045 380 C1080 400 1100 440 1105 470 C1088 440 1070 415 1042 392Z"/>
+      <path d="M1043 382 C1000 395 975 430 965 465 C985 432 1010 410 1045 394Z"/>
+      <circle cx="1046" cy="384" r="9"/>
+    </g>
+    <use href="#palm" transform="translate(1660 120) scale(-.62 .62)" opacity=".85"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <h1>Hawaiʻi Deals Board<small>Kamaʻāina hookups, all in one place</small></h1>
+      <p>Delivery apps, rides, gigs, gas, fashion, flights, cars, phone plans, food and free stuff around the islands. Checked and updated weekly. Local business? Get your deal in front of shoppers.</p>
+      <div class="ctas"><a class="cta1" href="#deals">Browse deals</a><a class="cta2" href="#drop">Get weekly deals</a><a class="cta2" href="#biz">Advertise with us</a></div>
+      <span class="checked">By West Oahu Digital · checked Dec 4, 2026</span>
+    </div>
+    <div class="stickers" aria-label="Deal counts">
+      <div class="stk" style="--r:-4deg;--c:#ff6a4d"><b id="nLive">0</b><small>live deals</small></div>
+      <div class="stk" style="--r:3deg;--c:#d9480f"><b id="nSoon">0</b><small>ending in 7 days</small></div>
+      <div class="stk" style="--r:2deg;--c:#0b7f86"><b id="nCode">0</b><small>promo codes</small></div>
+      <div class="stk" style="--r:-2deg;--c:#16a34a"><b id="nCats">0</b><small>categories</small></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.hot h2,.cats h2{font-size:clamp(26px,3.4vw,38px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head p{margin:0;color:var(--soft)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+.hc{flex:0 0 min(78vw,290px);scroll-snap-align:start;border-radius:20px;padding:18px;color:#fff;background:linear-gradient(150deg,var(--c),color-mix(in srgb,var(--c) 55%,#10232e));box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;min-height:200px}
+.hc .cd{font:400 44px/1 "Bowlby One",Impact,sans-serif}
+.hc .cd small{font:700 14px Outfit,sans-serif;margin-left:6px}
+.hc h3{font:700 19px/1.25 Outfit,sans-serif}
+.hc .pp{align-self:flex-start;background:#fff;color:#10232e;font-weight:700;border-radius:8px;padding:4px 10px;font-size:14px;white-space:nowrap}
+.hc{position:relative}.hc .hget{display:inline-flex;align-items:center;text-decoration:none;margin-top:auto;align-self:flex-start;min-height:44px;border:0;border-radius:12px;background:#fff;color:#10232e;font-weight:700;padding:0 14px;cursor:pointer}.hc h3{padding-right:4px}.hc button.side{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;display:grid;place-items:center;cursor:pointer}
+.navs{display:flex;gap:8px}.navs button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<section class="band hot" aria-labelledby="hotT">
+  <div class="wrap">
+    <div class="head"><div><h2 id="hotT">Ending soon</h2><p>Grab these before they're gone.</p></div>
+      <div class="navs"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div></div>
+    <div class="rail" id="rail"></div>
+  </div>
+</section>
+
+<style>
+.cats{padding-top:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr));gap:12px}
+.tile{position:relative;min-height:104px;border:0;border-radius:18px;padding:14px;text-align:left;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff}
+.tile .ic svg{width:22px;height:22px}
+.tile b{font-weight:700;font-size:15px;line-height:1.2}
+.tile span.n{position:absolute;top:12px;right:12px;font-size:13px;font-weight:700;color:var(--soft)}
+.tile[aria-pressed=true]{background:var(--c);color:#fff;box-shadow:0 10px 24px -10px var(--c)}
+.tile[aria-pressed=true] .ic{background:rgba(255,255,255,.25)}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile{min-height:84px;padding:10px;border-radius:14px}.tile .ic{width:32px;height:32px;border-radius:10px}.tile .ic svg{width:18px;height:18px}.tile b{font-size:13px}.tile span.n{top:8px;right:9px;font-size:12px}.checked{font-size:13px}}.tile[aria-pressed=true] span.n{color:#fff}
+</style>
+<section class="band cats" aria-labelledby="catT">
+  <div class="wrap">
+    <div class="locrow" role="group" aria-label="Where are you?">
+      <span class="locl">📍 Where are you?</span>
+      <select class="sel" id="isl" aria-label="Island and county"></select>
+      <select class="sel" id="area" aria-label="Area" hidden></select>
+      <select class="sel" id="city" aria-label="City or town" hidden></select>
+      <label class="favt"><input type="checkbox" id="swOn" checked> + statewide &amp; online</label>
+    </div>
+    <div class="head"><div><h2 id="catT">Browse by category</h2><p>Tap one to filter the board.</p></div></div>
+    <div class="tiles" id="tiles" role="group" aria-label="Categories"></div>
+  </div>
+</section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-block:2px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.locrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:18px}.locl{font-weight:800;font-size:15px;flex:1 1 100%}.locrow .sel{max-width:100%}
+.now{font-weight:700;display:flex;align-items:center;gap:8px;min-height:44px}
+.now i{width:12px;height:12px;border-radius:50%;background:var(--c,var(--coral))}
+.search{flex:1 1 220px;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--card);color:var(--ink)}
+.favt{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:#10232e;color:#ffc23d;font-weight:700;cursor:pointer;white-space:nowrap}.favt input{width:18px;height:18px;accent-color:#ffc23d}
+.sel{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:0 10px;background:var(--card);color:var(--ink)}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:linear-gradient(135deg,#ff5f6d,#ff8a4c);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 6px 14px -6px #ff6a4d}
+@media(max-width:900px){.bar{position:static}}
+</style>
+<style>
+.how{padding-top:0}
+.how .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.hbox{border-radius:22px;padding:24px;background:var(--card);box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
+.hbox.b{background:linear-gradient(150deg,#0b7f86,#10232e);color:#fff}
+.hbox h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.steps i{font:400 20px/44px "Bowlby One",Impact,sans-serif;font-style:normal;text-align:center;width:44px;height:44px;border-radius:50%;background:var(--coral);color:#fff}
+.hbox.b .steps i{background:var(--gold);color:#10232e}
+.steps b{display:block;font-size:17px}.steps em{font-style:normal;font-weight:700;color:var(--gold)}.steps span{color:var(--soft);font-size:15px}.hbox.b .steps span{color:#cfe7e8}
+.hbox .go{margin-top:18px;display:inline-flex;min-height:46px;align-items:center;padding:0 18px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--gold);color:#10232e}
+@media(max-width:760px){.how .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.drop{background:linear-gradient(135deg,#ff5f6d,#ff8a4c);color:#fff}
+.drop .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,4vw,44px);align-items:center}
+.drop h2{font-size:clamp(30px,4vw,44px);color:#fff}
+.drop .lead{font-size:17px;margin:10px 0 0;color:#fff7ec;font-weight:500}
+.drop .fbox{box-shadow:0 20px 50px -20px rgba(120,30,10,.5)}
+.ints{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ic2{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:2px solid var(--line);border-radius:999px;font-weight:600;font-size:14px;cursor:pointer}
+.fl .ic2 input{width:18px;height:18px;min-height:0;padding:0;flex:none;accent-color:var(--coral)}
+@media(max-width:860px){.drop .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band drop" id="drop" aria-labelledby="dropT">
+  <div class="wrap">
+    <div>
+      <h2 id="dropT">Get the weekly deals drop</h2>
+      <p class="lead">One message a week with the best new kamaʻāina deals, codes and free events, picked for your side of the island. Free. Stop anytime.</p>
+    </div>
+    <div class="fbox">
+      <form name="deals-drop" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" id="dropForm">
+        <input type="hidden" name="form-name" value="deals-drop">
+        <p class="hp"><label>Leave blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="frow">
+          <label class="fl">Phone or email<input name="contact" required placeholder="808-555-1234 or you@email.com"></label>
+          <label class="fl">Your area<select name="area" required><option value="">Choose…</option><option>West Side (Kapolei / ʻEwa / Makakilo)</option><option>Waiʻanae Coast</option><option>Central (Mililani / Wahiawā / Waipahu)</option><option>Pearl City / ʻAiea</option><option>Honolulu / Waikīkī</option><option>East (Hawaiʻi Kai / Kāhala)</option><option>Windward (Kailua / Kāneʻohe)</option><option>North Shore</option><option>Neighbor island</option></select></label>
+        </div>
+        <div class="fl">What do you want? <small>(optional)</small><div class="ints"><label class="ic2"><input type="checkbox" name="interests" value="Food"> Food</label><label class="ic2"><input type="checkbox" name="interests" value="Gas"> Gas</label><label class="ic2"><input type="checkbox" name="interests" value="Delivery apps"> Delivery apps</label><label class="ic2"><input type="checkbox" name="interests" value="Military"> Military</label><label class="ic2"><input type="checkbox" name="interests" value="Free events"> Free events</label><label class="ic2"><input type="checkbox" name="interests" value="Fashion"> Fashion</label><label class="ic2"><input type="checkbox" name="interests" value="Travel"> Travel</label></div></div>
+        <label class="chk"><input type="checkbox" name="consent" value="yes" required> Yes, send me the weekly Hawaiʻi Deals Board deals drop by text or email at the contact above. Texts are recurring marketing messages that may be sent by automated means, about 4 per month. Consent is not a condition of any purchase. Msg &amp; data rates may apply. Reply STOP to cancel or HELP for help; every email has an unsubscribe link. See our <a href="/privacy.html">Privacy Policy</a> and <a href="/terms.html">Terms</a>.</label>
+        <button class="send" type="submit">Sign me up</button>
+        <p class="fmsg" role="status"></p>
+      </form>
+      <div class="done" id="dDone" hidden data-ok="You're in!" data-okp="Look out for your first deals drop this week. Mahalo!"><h3></h3><p></p><pre class="pv" hidden></pre><button class="send cpy" type="button">Copy it</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band how" id="how" aria-labelledby="howT">
+  <div class="wrap">
+    <div class="head"><div><h2 id="howT" style="font-size:clamp(26px,3.4vw,38px)">List your deal for FREE</h2><p>Local businesses post deals here at no cost. No contracts, no fees.</p></div></div>
+    <div class="cols">
+      <div class="hbox"><h3>How it works</h3><ol class="steps">
+        <li><i>1</i><div><b>Send us your deal</b><span>Kamaʻāina discount, special, happy hour, new opening: anything.</span></div></li>
+        <li><i>2</i><div><b>We put it on the board</b><span>In its category, searchable, and shareable by everyone who visits.</span></div></li>
+        <li><i>3</i><div><b>We count every view</b><span>A view is counted when your deal is on someone's screen. You get a free monthly report of views and clicks.</span></div></li>
+      </ol></div>
+      <div class="hbox b"><h3>What you get, free</h3><ul class="steps" id="rateList"></ul><a class="go" href="#biz">Get started</a></div>
+    </div>
+  </div>
+</section>
+
+<nav class="bar" aria-label="Search and sort">
+  <div class="wrap">
+    <span class="now" id="now"><i></i><span>All deals</span></span>
+    <input class="search" id="q" type="search" placeholder="Search: Kapolei, Nike, poke, Uber…" aria-label="Search deals">
+    <label class="favt"><input type="checkbox" id="favOnly"> ★ Local faves only</label>
+    <select class="sel" id="sort" aria-label="Sort">
+      <option value="soon">Ending soonest</option><option value="cat">By category</option><option value="az">A–Z</option>
+    </select>
+  </div>
+</nav>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:20px}
+.card{content-visibility:auto;contain-intrinsic-size:auto 420px;background:var(--card);border-radius:20px;padding:0 0 18px;display:flex;flex-direction:column;box-shadow:var(--shadow),inset 0 0 0 1px var(--line);overflow:hidden;position:relative}
+.ct{display:flex;align-items:center;gap:10px;padding:14px 18px;background:color-mix(in srgb,var(--c) 14%,var(--card));border-bottom:2px dashed color-mix(in srgb,var(--c) 35%,transparent)}
+.ct .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none}
+.ct .ic svg{width:19px;height:19px}
+.ct span{font-size:13px;font-weight:700;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.price{position:absolute;top:10px;right:12px;max-width:55%;background:var(--gold);color:#10232e;font:400 18px/1.1 "Bowlby One",Impact,sans-serif;padding:9px 14px 8px 20px;border-radius:6px 18px 18px 6px;transform:rotate(3deg);box-shadow:0 4px 0 rgba(0,0,0,.12);overflow-wrap:anywhere}
+.price::before{content:"";position:absolute;left:7px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--card)}
+.cb{padding:14px 18px 0;display:flex;flex-direction:column;gap:10px;flex:1}
+.cb h3{font:700 21px/1.2 Outfit,sans-serif}
+.cb p{margin:0;color:var(--soft);font-size:15px}
+.code{align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;gap:10px;padding:0 16px;border:2px dashed var(--coral);border-radius:10px;background:color-mix(in srgb,var(--coral) 8%,transparent);color:var(--ink);font:700 16px/1 ui-monospace,Menlo,monospace;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.code span{font:700 11px/1 Outfit,sans-serif;color:var(--coral);letter-spacing:.04em}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.pill{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:light-dark(#f6ecdd,#1f3442);white-space:nowrap}
+.pill.aff{background:#e7f6f6;color:#0b6f75}:root[data-theme=dark] .pill.aff{background:#0f3b40;color:#8fe3e6}.pill.spon{background:#ff6a4d;color:#fff}.pill.fav{background:#10232e;color:#ffc23d}:root[data-theme=dark] .pill.fav{background:#ffc23d;color:#10232e}.pill.hot{background:#e8432c;color:#fff}.pill.ok{background:light-dark(#d9f3e6,#11372a);color:light-dark(#0b5d3b,#86e3b8)}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.acts .side{margin-left:auto}
+.acts button.get{border:0;background:linear-gradient(135deg,#ff5f6d,#ff8a4c);color:#fff;box-shadow:0 6px 14px -8px #ff6a4d}.acts a.go2{border:0;background:linear-gradient(135deg,#ff5f6d,#ff8a4c);color:#fff;box-shadow:0 6px 14px -8px #ff6a4d}
+.acts a,.acts button{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
+.acts a{border:2px solid var(--line);color:var(--ink)}
+.acts button.side{width:44px;height:44px;padding:0;justify-content:center;border:2px solid var(--line);background:transparent;color:var(--soft);border-radius:50%}.acts button.side:hover{color:var(--ink);border-color:var(--ink)}
+.more{min-height:52px;padding:0 28px;border-radius:14px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;font-size:16px;cursor:pointer}
+.empty{padding:40px 0;text-align:center;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin:0 0 18px}
+</style>
+<main class="band" id="deals">
+  <div class="wrap">
+    <p class="note"><span id="affNote" hidden>Some links are affiliate or referral links, so we may earn a commission at no extra cost to you. </span>★ Local fave = a local business with 100+ Google reviews (checked Dec 4, 2026). Prices and dates come from the linked sources as of Dec 4, 2026. Restrictions, blackout dates and availability apply. Bring your Hawaiʻi ID for kamaʻāina rates. Promo codes may only work on some accounts.</p>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div style="text-align:center;margin-top:26px"><button class="more" id="more" hidden>Show more deals</button></div>
+  </div>
+</main>
+
+<style>
+.gone{border-top:2px dashed var(--line)}
+.gone summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:400 26px/1.1 "Bowlby One",Impact,sans-serif}
+.gone .card{opacity:.6;filter:grayscale(.6)}.gone .grid{margin-top:16px}
+.foot{background:#10232e;color:#f4ece2;font-size:14px;position:relative;overflow:hidden}
+.foot .wrap{display:grid;gap:8px;position:relative}
+.socs{display:flex;gap:10px;flex-wrap:wrap}.socs:empty{display:none}.socs a{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:700}
+.foot strong{font:400 22px/1.1 "Bowlby One",Impact,sans-serif;color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:#10232e;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;transition:transform .25s;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.on{transform:translate(-50%,0)}
+</style>
+<style>
+.biz{background:linear-gradient(160deg,#10232e,#0b4d57);color:#f4ece2}
+.biz .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.biz h2{font-size:clamp(30px,4vw,46px);color:#fff}
+.biz .lead{color:#cfe7e8;font-size:17px;margin:12px 0 18px}
+.perks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.perks li{background:rgba(255,255,255,.07);border-radius:16px;padding:14px 16px}
+.perks b{color:var(--gold);display:block}
+.fbox{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,28px);box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.fbox h3{font:700 22px/1.2 Outfit,sans-serif;margin:0 0 4px}
+.frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fl{display:grid;gap:6px;margin-top:12px;font-weight:600;font-size:14px}
+.fl input,.fl select,.fl textarea{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.fl textarea{min-height:96px;resize:vertical}
+.fl small{font-weight:400;color:var(--soft)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;color:var(--soft)}.chk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--coral)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.plans label{display:flex;gap:8px;align-items:center;min-height:46px;padding:0 12px;border:2px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer}
+.plans input{width:20px;height:20px;min-height:0;flex:none;padding:0;accent-color:var(--coral)}
+.send{margin-top:18px;width:100%;min-height:52px;border:0;border-radius:14px;background:linear-gradient(135deg,#ff5f6d,#ff8a4c);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+.fmsg{margin-top:12px;font-size:14px;font-weight:600}
+.done{text-align:center;padding:30px 10px}.done h3{font:400 28px/1.1 "Bowlby One",Impact,sans-serif;margin-bottom:8px}
+.hp{position:absolute;left:-9999px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:#10232e;color:#fff;padding:10px 14px;border-radius:10px;font-weight:700}.skip:focus{left:8px}
+.chk a{color:inherit;text-decoration:underline}
+.ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:560px;margin:0 auto;background:#10232e;color:#f4ece2;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 14px 40px -12px rgba(0,0,0,.5);font-size:14px}.ck[hidden]{display:none}.ck p{margin:0;flex:1 1 240px}.ck a{color:#ffc23d}.ck div{display:flex;gap:8px}.ck button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #f4ece2;background:none;color:#f4ece2;font-weight:700;cursor:pointer}.ck #ckYes{background:#ffc23d;border-color:#ffc23d;color:#10232e}
+.pv{text-align:left;white-space:pre-wrap;background:var(--bg);padding:12px;border-radius:12px;font-size:13px}.send.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}.done .cpy{display:none}.done pre:not([hidden])~.cpy{display:block}
+@media(max-width:860px){.biz .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.frow,.plans{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band biz" id="biz" aria-labelledby="bizT">
+  <div class="wrap">
+    <div>
+      <h2 id="bizT">Put your deal in front of Hawaiʻi shoppers.</h2>
+      <p class="lead">Listing is 100% free. Send your deal, we post it, and you get a monthly report showing views and clicks.</p>
+      <ul class="perks" id="perkList"></ul>
+      <p class="lead" style="font-size:15px">No cost, ever. We'll confirm your listing and start date first. Questions? Call or text West Oahu Digital at <a href="tel:+18083649303" style="color:#ffc23d">(808) 364-9303</a>.</p>
+    </div>
+    <div class="fbox" id="bizBox">
+      <form name="business-listing" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" id="bizForm">
+        <input type="hidden" name="form-name" value="business-listing">
+        <p class="hp"><label>Leave blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <h3>Advertise your deal</h3><small style="color:var(--soft)">Takes about 2 minutes.</small>
+        <div class="frow">
+          <label class="fl">Business name<input name="business_name" required></label>
+          <label class="fl">Your name<input name="contact_name" required autocomplete="name"></label>
+        </div>
+        <div class="frow">
+          <label class="fl">Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+          <label class="fl">Email<input name="email" type="email" required autocomplete="email"></label>
+        </div>
+        <div class="frow">
+          <label class="fl">Website or Instagram<input name="website" placeholder="@yourshop or yoursite.com"></label>
+          <label class="fl">Area<select name="area" required><option value="">Choose…</option><option>West Side (Kapolei / ʻEwa / Makakilo)</option><option>Waiʻanae Coast</option><option>Central (Mililani / Wahiawā / Waipahu)</option><option>Pearl City / ʻAiea</option><option>Honolulu / Waikīkī</option><option>East (Hawaiʻi Kai / Kāhala)</option><option>Windward (Kailua / Kāneʻohe)</option><option>North Shore</option><option>Neighbor island</option></select></label>
+        </div>
+        <label class="fl">Category<select name="category" required><option value="">Choose…</option><option>Delivery</option><option>Rides & Transit</option><option>Drive & Earn</option><option>Food</option><option>Grocery</option><option>Gas</option><option>Fashion</option><option>Beauty</option><option>Accessories</option><option>Markets</option><option>Shipping</option><option>Services</option><option>Cars</option><option>Travel</option><option>Military</option><option>Staycation</option><option>Students</option><option>Memberships</option><option>Fun</option><option>Free</option></select></label>
+        <label class="fl">Your deal<input name="deal_title" required placeholder="e.g. 15% off plate lunches for kamaʻāina"></label>
+        <label class="fl">Details <small>What's included, rules, how customers redeem it</small><textarea name="deal_details" required></textarea></label>
+        <div class="frow">
+          <label class="fl">Starts<input name="start_date" type="date"></label>
+          <label class="fl">Ends <small>(blank = ongoing)</small><input name="end_date" type="date"></label>
+        </div>
+        <div class="fl">Choose a plan
+          <div class="plans" id="planList"></div>
+        </div>
+        <label class="chk"><input type="checkbox" name="authorized" value="yes" required> I'm the owner or authorized to offer this deal for this business, the deal is real and I'll honor it, and I agree to the <a href="/terms.html#advertisers">Business Listing Terms</a> and <a href="/privacy.html">Privacy Policy</a>.</label>
+        <button class="send" type="submit">Send my listing</button>
+        <p class="fmsg" role="status"></p>
+      </form>
+      <div class="done" id="bDone" hidden data-ok="Listing received!" data-okp="Mahalo! We'll review your deal and reply with options."><h3></h3><p></p><pre class="pv" hidden></pre><button class="send cpy" type="button">Copy it</button><button class="send ghost" type="button" id="bAgain">Send another</button></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="band gone"><div class="wrap"><details id="goneBox"><summary>Just missed: expired deals (<span id="nGone">0</span>)</summary><div class="grid" id="goneGrid"></div></details></div></section>
+<footer class="foot band"><div class="wrap">
+  <strong>Hawaiʻi Deals Board is operated by West Oahu Digital, Kapolei, Hawaiʻi.</strong>
+  <span>Businesses: <a href="#biz" style="color:#ffc23d">list your deal here</a>. It's free.</span>
+  <span>Call or text <a href="tel:+18083649303" style="color:#ffc23d">(808) 364-9303</a> · <a href="mailto:westoahudigital@gmail.com" style="color:#ffc23d">westoahudigital@gmail.com</a> · <a href="https://westoahudigital.netlify.app/" style="color:#ffc23d">westoahudigital.netlify.app</a></span>
+  <span class="socs" id="socs"></span>
+  <span>Not affiliated with any business listed unless marked Sponsored. Brand names and logos belong to their owners. Deals change fast, so always check the source link first.</span>
+  <span><a href="/privacy.html" style="color:#ffc23d">Privacy Policy</a> · <a href="/terms.html" style="color:#ffc23d">Terms</a> · <a href="/terms.html#advertisers" style="color:#ffc23d">Business Listing Terms</a> · <a href="/privacy.html#cookies" style="color:#ffc23d">Cookies</a> · <a href="/privacy.html#accessibility" style="color:#ffc23d">Accessibility</a> · <button type="button" id="ckReset" style="background:none;border:0;color:#ffc23d;text-decoration:underline;font:inherit;padding:0;cursor:pointer">Cookie settings</button></span>
+  <span>© 2026 West Oahu Digital</span>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="ck" id="ck" role="dialog" aria-label="Cookie choice" hidden><p>We'd like to use Google Analytics cookies to count visits and deal views. No ads tracking. <a href="/privacy.html#cookies">Learn more</a></p><div><button type="button" id="ckNo">Decline</button><button type="button" id="ckYes">Accept</button></div></div>
+
+<script>
+{
+/* ===================== WEST OAHU DIGITAL SOCIALS =====================
+   Paste full profile links (https://...). Empty ones stay hidden. */
+const SOCIALS={ Instagram:"", TikTok:"", Facebook:"", YouTube:"", "Google Business Profile":"" };
+/* ===================== YOUR PRICES =====================
+   Shown on the site and in the signup form. Change the numbers anytime. */
+const RATES=[
+ {n:"Free listing", p:"$0", d:"Your deal on the board in its category, searchable and shareable."},
+ {n:"Free report", p:"$0", d:"A monthly count of how many people saw and clicked your deal."},
+ {n:"Free shoutout", p:"$0", d:"Strong deals get featured in our reels and posts on Instagram, TikTok and Facebook."}
+];
+/* ===================== VIEW COUNTING (Google Analytics 4) =====================
+   Paste your GA4 Measurement ID (looks like G-XXXXXXXXXX). Leave "" to turn counting off. */
+const GA_ID="G-Q4DBKFMZ60";
+/* ===================== YOUR AFFILIATE / REFERRAL LINKS =====================
+   Paste your link between the quotes. Every deal that mentions that brand will use
+   your link and show a "Partner link" tag plus a commission disclosure.
+   Leave "" to keep the normal source link. Only https:// links are used. */
+const AFF={
+ "DoorDash":"", "Uber Eats":"", "Uber":"", "Instacart":"", "Spark":"", "Amazon":"",
+ "Walmart":"", "Costco":"", "Travelzoo":"", "Hilton":"", "OUTRIGGER":"", "Discount Hawaii Car Rental":"",
+ "Mint":"", "US Mobile":"", "Boost":"", "Spectrum":"", "Hawaiian Telcom":"",
+ "Nordstrom":"", "Ray-Ban":"", "Olive Young":"", "Target":"", "ParcelPath":"",
+ "Spotify":"", "Apple Music":"", "Hulu":"", "Hele":"", "Zippy":"", "Foodland":""
+};
+/* ========================================================================== */
+const D=[
+ {c:"Fashion",t:"American Eagle military discount",p:"10% off",d:"10% off with a valid U.S. military ID. Ala Moana location only.",w:"Ala Moana Center · Military",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/militarydiscounts/"},
+ {c:"Fashion",t:"PacSun military discount",p:"10% off",d:"10% off with a valid U.S. military ID. Ala Moana location only.",w:"Ala Moana Center · Military",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/militarydiscounts/"},
+ {c:"Fashion",t:"Vans military discount",p:"10% off",d:"10% off regular-priced and first-markdown shoes, apparel and accessories with military ID. Ala Moana location only.",w:"Ala Moana Center · Military",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/militarydiscounts/"},
+ {c:"Fashion",t:"Lacoste military discount",p:"10% off",d:"10% off with a valid U.S. military ID. Ala Moana location only.",w:"Ala Moana Center · Military",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/militarydiscounts/"},
+ {c:"Fashion",t:"Johnny Was military discount",p:"15% off",d:"15% off with a valid U.S. military ID. Ala Moana location only.",w:"Ala Moana Center · Military",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/militarydiscounts/"},
+ {c:"Fashion",t:"T&C Surf military tee deal",p:"25% off tees",d:"25% off full-priced men's and women's T-shirts with military ID. Ala Moana location only.",w:"Ala Moana Center · Military",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/militarydiscounts/"},
+ {c:"Fashion",t:"Windsor military discount",p:"10% off",d:"10% off all regular-priced items with military ID. Ala Moana location only.",w:"Ala Moana Center · Military",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/militarydiscounts/"},
+ {c:"Fashion",t:"Famous Footwear military discount",p:"10% off",d:"10% off with a valid U.S. military ID. Ala Moana location only.",w:"Ala Moana Center · Military",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/militarydiscounts/"},
+ {c:"Beauty",t:"L'Occitane military discount",p:"10% off",d:"10% off with a valid U.S. military ID. Ala Moana location only.",w:"Ala Moana Center · Military",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/militarydiscounts/"},
+ {c:"Beauty",t:"Hoʻāla Salon & Spa (Aveda) military",p:"10% off",d:"10% off select items with military ID. Ala Moana location only.",w:"Ala Moana Center · Military",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/militarydiscounts/"},
+ {c:"Beauty",t:"Vitamin Shoppe Military Mondays",p:"20% off",d:"20% off regular-priced items on Mondays with military ID. Ala Moana location only.",w:"Ala Moana Center · Military",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/militarydiscounts/"},
+ {c:"Accessories",t:"Fossil military discount",p:"10% off",d:"10% off watches and accessories with military ID. Ala Moana location only.",w:"Ala Moana Center · Military",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/militarydiscounts/"},
+ {c:"Accessories",t:"Sunglass Hut military discount",p:"15% off",d:"15% off regular-priced sunglasses with military ID. Ala Moana location only.",w:"Ala Moana Center · Military",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/militarydiscounts/"},
+ {c:"Accessories",t:"Honolulu Sunglass Shop military",p:"15% off",d:"15% off with a valid U.S. military ID. Ala Moana location only.",w:"Ala Moana Center · Military",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/militarydiscounts/"},
+ {c:"Accessories",t:"Tiffany & Co. military discount",p:"10% off",d:"10% off engagement collections only, with military ID. Ala Moana location only.",w:"Ala Moana Center · Military",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/militarydiscounts/"},
+ {c:"Fashion",t:"Madewell student & teacher discount",p:"15% off",d:"15% off with a valid student or teacher ID. Ala Moana location only.",w:"Ala Moana Center · Students",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/student-teacher-discounts/"},
+ {c:"Fashion",t:"Reyn Spooner student & teacher",p:"20% off",d:"20% off with a valid student or teacher ID. Ala Moana location only.",w:"Ala Moana Center · Students",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/student-teacher-discounts/"},
+ {c:"Fashion",t:"The North Face student & teacher",p:"10% off",d:"10% off with a valid student or teacher ID. Ala Moana location only.",w:"Ala Moana Center · Students",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/student-teacher-discounts/"},
+ {c:"Accessories",t:"HIC backpacks for students",p:"40% off",d:"40% off HIC-branded backpacks with a valid student or teacher ID. Ala Moana location only.",w:"Ala Moana Center · Students",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/student-teacher-discounts/"},
+ {c:"Accessories",t:"Sunglass Hut student & teacher",p:"15% off",d:"15% off regular-priced sunglasses with a student or teacher ID. Ala Moana location only.",w:"Ala Moana Center · Students",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/student-teacher-discounts/"},
+ {c:"Accessories",t:"E&K Jewelry student & teacher",p:"Extra 15% off",d:"Extra 15% off with a valid student or teacher ID. Ala Moana location only.",w:"Ala Moana Center · Students",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/student-teacher-discounts/"},
+ {c:"Beauty",t:"Ulta Big Holiday Beauty Sale",p:"Up to 50% off",d:"New makeup, skin care, hair and fragrance deals every week through Christmas Eve, in stores and online. Check the Ulta app for this week's deals.",w:"Ulta stores + online",end:"2026-12-24",u:"https://www.ulta.com/"},
+ {c:"Beauty",t:"Sephora BIGDEAL code",p:"Promo code",code:"BIGDEAL",d:"Savings on holiday gifts with code BIGDEAL through Dec 13. Sephora Collection is also 30% off right now.",w:"Sephora Ala Moana + online",end:"2026-12-13",u:"https://www.sephora.com/beauty/holiday-sale"},
+ {c:"Beauty",t:"Mani Pedi Spa kamaʻāina deal",p:"$7 OPI polish",d:"20% off retail items, plus OPI polish for $7–8 with any salon service. Show your Hawaiʻi ID.",w:"Ala Moana Center",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/kamaainadiscounts"},
+ {c:"Beauty",t:"Mālie kamaʻāina discount",p:"10% off",d:"10% off full-priced mālie bath and body products with Hawaiʻi ID.",w:"Ala Moana Center",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/kamaainadiscounts"},
+ {c:"Accessories",t:"Claire's ear piercing deal",p:"20% off",d:"20% off your entire purchase when you get an ear piercing. Show your Hawaiʻi ID.",w:"Ala Moana Center",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/kamaainadiscounts"},
+ {c:"Accessories",t:"LeSportsac kamaʻāina",p:"15% off",d:"15% off one regular-priced bag or accessory with Hawaiʻi ID.",w:"Ala Moana Center",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/kamaainadiscounts"},
+ {c:"Accessories",t:"E&K Jewelry kamaʻāina",p:"10% off",d:"10% off with a valid Hawaiʻi ID.",w:"Ala Moana Center",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/kamaainadiscounts"},
+ {c:"Accessories",t:"Aloha Lane",p:"20% off 1 item",d:"20% off one regular-priced item with Hawaiʻi ID.",w:"Ala Moana Center",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/kamaainadiscounts"},
+ {c:"Accessories",t:"Moomin Shop Hawaiʻi",p:"10% off",d:"10% off full-priced Moomin merchandise with Hawaiʻi ID.",w:"Ala Moana Center",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/kamaainadiscounts"},
+ {c:"Fashion",t:"Crazy Shirts kamaʻāina",p:"10% off",d:"10% off with a valid Hawaiʻi ID.",w:"Ala Moana Center",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/kamaainadiscounts"},
+ {c:"Fashion",t:"Columbia kamaʻāina discount",p:"10% off",d:"10% off your entire purchase with a Hawaiʻi ID or driver's license at Columbia's Hawaiʻi stores.",w:"Ala Moana · Waikele Outlets",end:"2026-12-31",u:"https://www.premiumoutlets.com/outlet/waikele/stores/columbia-factory-store/stream/kamaaina-discount-6276749"},
+ {c:"Fashion",t:"TravisMathew kamaʻāina",p:"10% off",d:"10% off your entire purchase with Hawaiʻi ID.",w:"Ala Moana Center",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/kamaainadiscounts"},
+ {c:"Fashion",t:"KaiAloha Supply",p:"20% off",d:"20% off for kamaʻāina with Hawaiʻi ID.",w:"Ala Moana Center",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/kamaainadiscounts"},
+ {c:"Fashion",t:"Mahina kamaʻāina",p:"10% off",d:"10% off with Hawaiʻi ID.",w:"Ala Moana Center",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/kamaainadiscounts"},
+ {c:"Fashion",t:"Hawaiian Island Creations",p:"15% off for a year",d:"Buy a $10 HIC Ride card and get 15% off regular-priced items for a year.",w:"Ala Moana Center",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/kamaainadiscounts"},
+ {c:"Grocery",t:"Tamura's energy drink specials",p:"From $1.49",d:"Rockstar $1.49, Celsius $2.99, Monster 16 oz $3.29, Alani Nu $3.59. Prices seen in store Dec 5.",w:"Tamura's Waiʻanae",end:"2026-12-29",u:"https://www.tamurasupermarket.com/"},
+ {c:"Military",t:"Bishop Museum military tickets",p:"$21.75",d:"Military price through Army Leisure Travel Services: $21.75 adults, $20 kūpuna, $18.25 keiki (regular $38.95). Buy at an LTS office with military ID.",w:"Kalihi · tickets at LTS",end:"",u:"https://hawaii.armymwr.com/programs/leisure-travel-services-lts/tickets-and-pricing"},
+ {fav:1,c:"Military",t:"Kualoa Ranch military rates",p:"$39.95 tour",d:"Military and kamaʻāina pricing on Kualoa tours. The Movie Sites & Ranch Tour is $39.95 instead of $59.95. Book on the Military & Kamaʻāina page and bring ID.",w:"Kāneʻohe",end:"",u:"https://www.kualoa.com/military-kamaaina/"},
+ {fav:1,c:"Military",t:"Polynesian Cultural Center military pricing",p:"Ask ITT / MWR",d:"PCC sells military-discount packages through every on-island ITT and MWR office. Check your base office for this month's price.",w:"Lāʻie · tickets on base",end:"",u:"https://militarybridge.com/business/1789/polynesian-cultural-center/"},
+ {c:"Military",t:"Ala Moana military discounts",p:"Show military ID",d:"Active-duty service members and veterans get offers at participating Ala Moana stores and restaurants. Show a valid U.S. military ID.",w:"Ala Moana Center",end:"",u:"https://www.alamoanacenter.com/en/events/41725/"},
+ {c:"Military",t:"Army Leisure Travel Services",p:"Discount tickets",d:"Military rates on Oʻahu attractions, luaus, snorkel trips, catamarans, hikes and neighbor-island tours. Pick up tickets at LTS with military ID.",w:"Schofield & LTS offices",end:"",u:"https://hawaii.armymwr.com/programs/leisure-travel-services"},
+ {c:"Military",t:"Free National Parks pass",p:"FREE",d:"Service members and dependents get a free annual pass with a CAC or military ID, and veterans get a free lifetime Military Pass. Covers Haleakalā, Hawaiʻi Volcanoes and other federal sites.",w:"Any federal recreation site",end:"",u:"https://www.aarp.org/veterans/veteran-vacation-discounts/"},
+ {fav:1,c:"Food",t:"Kono's kamaʻāina discount",p:"10% off",d:"Kamaʻāina get 10% off at every Kono's: the kalua pig burritos, bombs and shakes.",w:"Kailua · Haleʻiwa · Kaimukī · Kapahulu",end:"",u:"https://www.honolulumagazine.com/?p=806968"},
+ {fav:1,c:"Food",t:"Pint + Jigger",p:"10% off",d:"10% off food and drinks for kamaʻāina, dine-in only. Known for its burger and cocktails.",w:"Ala Moana Hotel",end:"",u:"https://www.honolulumagazine.com/?p=806968"},
+ {fav:1,c:"Food",t:"Fig & Ginger",p:"10% off $50+",d:"10% off lunch or dinner over $50. Mention HVCB when you order.",w:"McCully",end:"",u:"https://www.honolulumagazine.com/?p=806968"},
+ {fav:1,c:"Food",t:"Jax Wood Fired Pizza",p:"10% off",d:"Kamaʻāina discount on wood-fired sourdough pizza.",w:"Haleʻiwa",end:"",u:"https://www.honolulumagazine.com/?p=806968"},
+ {fav:1,c:"Food",t:"Farm to Barn Café & Juicery",p:"10% off",d:"Kamaʻāina discount on breakfast, burritos, waffles and smoothies.",w:"Haleʻiwa",end:"",u:"https://www.honolulumagazine.com/?p=806968"},
+ {fav:1,c:"Food",t:"Alo Café",p:"10% off",d:"Kamaʻāina discount on açaí bowls, banana bread and coffee.",w:"Waikīkī · Downtown · Kakaʻako",end:"",u:"https://www.honolulumagazine.com/?p=806968"},
+ {fav:1,c:"Food",t:"Plumeria Beach House",p:"10% off",d:"10% off meals and non-alcoholic drinks at the oceanfront Kāhala restaurant.",w:"The Kāhala",end:"",u:"https://www.honolulumagazine.com/?p=806968"},
+ {fav:1,c:"Fashion",t:"Maui Divers Jewelry",p:"10% off",d:"10% off regular-priced jewelry for kamaʻāina at the Ala Moana store.",w:"Ala Moana Center",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/kamaainadiscounts"},
+ {fav:1,c:"Fun",t:"The Escape Game Honolulu",p:"10% off",d:"10% off per person for kamaʻāina.",w:"Ala Moana Center",end:"2026-12-31",u:"https://www.honolulumagazine.com/?p=802504"},
+ {fav:1,c:"Fun",t:"Coral Crater Adventure Park",p:"10% off",code:"kamaaina",d:"10% off ATV, ziplines and tours when you book online. Bring your ID to check-in.",w:"Kapolei",end:"",u:"https://www.honolulumagazine.com/?p=802504"},
+ {fav:1,c:"Fun",t:"Kualoa Ranch tours",p:"15% off",d:"15% off tours for up to four people, refunded after ID check-in.",w:"Kāneʻohe",end:"",u:"https://www.honolulumagazine.com/?p=802504"},
+ {fav:1,c:"Fun",t:"Waimea Valley",p:"$10 adults",d:"Kamaʻāina admission is $10 for adults, $8 for kūpuna and students, $6 for keiki 6–12. Resident keiki are free on Wednesdays.",w:"Haleʻiwa",end:"",u:"https://www.honolulumagazine.com/?p=802504"},
+ {fav:1,c:"Fun",t:"Sea Life Park",p:"$24.99",d:"Kamaʻāina adults pay $24.99 and keiki 4–12 pay $19.99 (55% off). Keiki 3 and under are free.",w:"Waimānalo",end:"",u:"https://www.honolulumagazine.com/?p=802504"},
+ {fav:1,c:"Fun",t:"Polynesian Cultural Center ʻOhana Club",p:"20% off",d:"The free ʻOhana Club gives 20% off packages, 15% off for your guests, and free admission on your birthday.",w:"Lāʻie",end:"",u:"https://www.honolulumagazine.com/?p=802504"},
+ {fav:1,c:"Fun",t:"Bishop Museum",p:"$24.95",code:"MAHALO20",d:"Kamaʻāina adults pay $24.95 (vs. $38.95), keiki 4–17 pay $20.95. Use code MAHALO20 online for an extra 20% off.",w:"Kalihi",end:"",u:"https://www.honolulumagazine.com/?p=802504"},
+ {fav:1,c:"Free",t:"Honolulu Museum of Art Community Day",p:"FREE",d:"Free admission every third Sunday (Dec 20 this month). Otherwise $15 for kamaʻāina, and keiki are always free.",w:"Makiki",end:"",u:"https://www.honolulumagazine.com/?p=802504"},
+ {fav:1,c:"Fun",t:"Wai Kai LineUp Local",p:"Free membership",d:"Free in-person LineUp Local membership with Hawaiʻi ID, which unlocks booking discounts on the wave and water activities.",w:"ʻEwa Beach",end:"",u:"https://www.honolulumagazine.com/?p=802504"},
+ {fav:1,c:"Fun",t:"Cat Café MOFF",p:"10% off",d:"10% off the 30- or 60-minute cat lounge ticket, which includes a drink.",w:"Ala Moana Center",end:"",u:"https://www.honolulumagazine.com/?p=802504"},
+ {fav:1,c:"Fun",t:"Body Balance Hawaiʻi",p:"3 free classes",d:"Three free trial Pilates, cycling or strength classes for Oʻahu residents. Text FREE to 808-542-9597.",w:"Ala Moana Center",end:"",u:"https://www.alamoanacenter.com/en/shopping/kamaainadiscounts"},
+ {c:"Gas",t:"Hele Kamaʻāina Rewards",p:"25¢/gal off",d:"Free Hele app: 25¢ off every gallon every day, plus points on gas and snacks (1 point = 1¢). Local chain with stations across the islands.",w:"All Hele stations",end:"",u:"https://phoenix-0af34b1.aws.mapquest.com/us/hawaii/hele-431882163"},
+ {c:"Travel",t:"Hilton Hawaiian Village 4-night package",p:"$796 extras",d:"Costco Travel package: $75 daily resort credit, self-parking, waived resort fees and 20% off Mandara Spa. Four-night minimum, Costco membership required.",w:"Waikīkī",end:"2026-12-05",u:"https://hawaiisbesttravel.com/?p=258125"},
+ {c:"Travel",t:"OUTRIGGER resorts sale",p:"Up to 45% off",d:"Discount at participating OUTRIGGER properties across the islands. Travel dates vary by property.",w:"Statewide",end:"2026-12-08",u:"https://hawaiisbesttravel.com/?p=258125"},
+ {c:"Travel",t:"Ohana Rewards for residents",p:"2 free bags",d:"Hawaiʻi residents in Rapid Rewards get two free checked bags on interisland flights plus one interisland discount code every quarter.",w:"Statewide",end:"",u:"https://www.southwest.com/hawaii/interisland-flights/"},
+ {c:"Staycation",t:"Halekulani kamaʻāina package",p:"Free parking",d:"Residents-only offer with complimentary self-parking and a welcome amenity. Not combinable with other promos.",w:"Waikīkī",end:"2026-12-20",u:"https://www.halekulani.com/offers/halekulani-kamaaina-offer/"},
+ {c:"Staycation",t:"Kona Village kamaʻāina offer",p:"15% off dining",d:"Resident rate plus 15% off at Moana and Kahuwai Cookhouse. Show a Hawaiʻi driver's license at booking and check-in.",w:"Big Island",end:"2026-12-18",u:"https://www.rosewoodhotels.com/en/kona-village/offers/kamaaina-offer"},
+ {c:"Staycation",t:"Waikīkī Hilton stays",p:"From $339",d:"25% off plus a $65 daily credit, three-night minimum, via Travelzoo.",w:"Waikīkī",end:"2026-12-19",u:"https://www.travelzoo.com/hotels/hawaii/-339-up-Hawaii-Hilton-stays-3-night-min--3232556"},
+ {fav:1,c:"Food",t:"Texas de Brazil Kamaʻāina Tuesday",p:"20% off",d:"Off dinner food and non-alcoholic drinks on Tuesdays with local ID.",w:"Ala Moana Center",end:"",u:"https://www.honolulumagazine.com/?p=806968"},
+ {fav:1,c:"Food",t:"Fat Cheeks Kamaʻāina Wednesdays",p:"10% off",d:"Wednesdays with a valid local ID.",w:"Ward Centre, Kakaʻako",end:"",u:"https://www.honolulumagazine.com/?p=806968"},
+ {fav:1,c:"Food",t:"Da Seafood Cartel",p:"15% off",d:"Kamaʻāina discount at all locations.",w:"ʻAiea · Haleʻiwa · farmers markets",end:"",u:"https://www.honolulumagazine.com/?p=806968"},
+ {fav:1,c:"Food",t:"Banán",p:"20% off",d:"Kamaʻāina discount on the soft-serve and bowls.",w:"Royal Hawaiian Center",end:"",u:"https://www.honolulumagazine.com/?p=806968"},
+ {fav:1,c:"Food",t:"Tim Ho Wan",p:"15% off",d:"Kamaʻāina discount on dim sum.",w:"Royal Hawaiian Center",end:"",u:"https://www.honolulumagazine.com/?p=806968"},
+ {fav:1,c:"Food",t:"Crackin' Kitchen",p:"15% off",d:"Off food and drinks with local ID.",w:"International Market Place",end:"",u:"https://www.honolulumagazine.com/?p=806968"},
+ {fav:1,c:"Food",t:"Wicked Maine Lobster",p:"15% off",d:"For kamaʻāina and military.",w:"Royal Hawaiian Center",end:"",u:"https://www.honolulumagazine.com/?p=806968"},
+ {fav:1,c:"Food",t:"Merriman's happy hour",p:"Full portions",d:"Happy hour 3 to 5:30 p.m. daily, and the plates are regular-menu size.",w:"Ward, Honolulu",end:"",u:"https://www.hawaiimagazine.com/?p=131227"},
+ {c:"Grocery",t:"Foodland Aloha Friday",p:"$6 deals",d:"$6 Deals and $6 Eats every Aloha Friday at every Foodland. Sign up for Maikaʻi (free) to get member prices and the weekly emails.",w:"All Foodland stores",end:"",u:"https://www.hinowdaily.com/2025/12/06/celebrate-holidays-with-foodland-kailua"},
+ {c:"Free",t:"Kapolei City Lights",p:"FREE",d:"\"Paniolo Nights & Holiday Lights\" displays around Kapolei Hale, nightly through the season.",w:"Kapolei Hale",end:"2027-01-03",u:"https://www.forth.news/lists/hnlmayor/Ch1gM2mpQnvpa1Dj9QqQU",free:1},
+ {c:"Free",t:"Honolulu City Lights opening parade",p:"FREE",d:"Opening night parade around Honolulu Hale, theme \"Christmas in the Country\".",w:"Honolulu Hale",end:"2026-12-05",u:"https://www.hawaiimagazine.com/holiday-events-in-hawaii/",free:1},
+ {c:"Fun",t:"Oceanfront luau with dinner & drinks",p:"$147",d:"Regularly $210, via Travelzoo. Available daily through December.",w:"Oʻahu",end:"2026-12-31",u:"https://www.travelzoo.com/collectiondeals/?id=1983"},
+ {c:"Fun",t:"Go Tours Hawaii adventure tours",p:"$79",d:"Regularly $153, via Travelzoo.",w:"Waikīkī pickup",end:"2026-12-31",u:"https://www.travelzoo.com/collectiondeals/?id=1983"},
+ {c:"Delivery",t:"DoorDash: 50% off your next 3 orders",p:"50% off ×3",code:"50YUM",d:"Half off three orders of $15+, up to $10 saved per order. Codes can be limited to certain accounts, so check the Offers tab too.",w:"DoorDash app",end:"2026-12-31",u:"https://www.dealnews.com/features/doordash/promo-code-first-order/"},
+ {c:"Delivery",t:"DoorDash first order",p:"$0 delivery",d:"New customers pay no delivery fee on their first order. New accounts also usually get a free DashPass trial.",w:"DoorDash app",end:"2026-12-31",u:"https://www.dealnews.com/features/doordash/promo-code-first-order/"},
+ {c:"Delivery",t:"Uber Eats new account",p:"10% off + free delivery",d:"Signing up adds a 10% off and free delivery promo to your account automatically, no code needed.",w:"Uber Eats app",end:"2026-12-31",u:"https://daily.slickdeals.net/?p=224580"},
+ {c:"Delivery",t:"Instacart first 3 orders",p:"$0 delivery ×3",d:"New customers get no delivery fee on three orders of $10+. Place the first within 14 days of signing up, and the next two within 14 days of that.",w:"Instacart app",end:"2026-12-31",u:"https://www.dealnews.com/s57521/Instacart-Inc/21737065.html"},
+ {c:"Delivery",t:"Instacart welcome code",p:"$15 off",code:"WELCOME15",d:"$15 off an Instacart order. Pairs well with a free 14-day Instacart+ trial.",w:"Instacart app",end:"2026-12-31",u:"https://www.dealnews.com/c213/Home-Garden/Food-Drink/t2/Coupons/?start=20"},
+ {c:"Delivery",t:"Walmart+ student price",p:"$49/yr",d:"College and grad students get 50% off: $49 a year or $6.47 a month. Free delivery, video streaming and more. Includes a 30-day free trial.",w:"Walmart app",end:"",u:"https://www.walmart.com/plus/student"},
+ {c:"Rides & Transit",t:"Uber first ride",p:"30% off",code:"FTUBERUS2026",d:"New riders save 30% on the first ride, up to $8. May not apply during surge pricing.",w:"Uber app, statewide",end:"2026-12-31",u:"https://dealnews.com/features/uber-one"},
+ {c:"Rides & Transit",t:"Lyft airport on-time promise",p:"Up to $100 credit",d:"Schedule an airport ride up to 90 days out. If the driver isn't there within 10 minutes of pickup time, you get up to $100 in Lyft credits.",w:"Honolulu · HNL",end:"",u:"https://www.lyft.com/cities/honolulu-hi"},
+ {c:"Drive & Earn",t:"Spark Driver Rewards",p:"Free Walmart+ month",d:"Drivers who qualify for a rewards tier get a free month of Walmart+, including up to 10¢ off per gallon of gas, plus phone plan discounts.",w:"Spark app",end:"",u:"https://www.sparkdriverapp.com/en_us/rewards"},
+ {c:"Drive & Earn",t:"DoorDash Dasher sign-on guarantee",p:"Guaranteed pay",d:"New Dashers can get a Guaranteed Earnings Incentive in 2026. Existing Dashers earn referral bonuses. Check the offer for your zone before you sign up.",w:"DoorDash Dasher app",end:"",u:"https://therideshareguy.com/doordash-promo-code/"},
+ {c:"Delivery",t:"Amazon Prime × Uber Eats",p:"$0 delivery",d:"Prime now includes $0 delivery fees on Uber Eats orders of $25+, and you don't need an Uber account. To start the partnership, Prime members get $20 off each of their first two Uber Eats orders.",w:"Amazon / Uber Eats",end:"",u:"https://www.nrn.com/restaurant-technology/amazon-switches-to-uber-eats-for-restaurant-delivery-perks"},
+ {c:"Rides & Transit",t:"Biki Everybody Rides",p:"$10/mo",d:"Eligible kamaʻāina get unlimited 30-minute Biki rides for $10 a month. Apply on the Biki site.",w:"Honolulu",end:"",u:"https://gobiki.org/everybody-rides/"},
+ {fav:1,c:"Fun",t:"HiClimb day pass with Biki",p:"$25 (reg $38)",d:"35% off a climbing day pass with all rental gear. Show your Biki card or active membership in the Biki app.",w:"Honolulu",end:"",u:"https://gobiki.org/"},
+ {fav:1,c:"Food",t:"100 Sails Biki discount",p:"15% off",d:"Breakfast and dinner discount. Mention code Biki or show your Biki pass or app.",w:"Prince Waikiki",end:"",u:"https://gobiki.org/blog/page/5/"},
+ {c:"Food",t:"Zippy's Zipster Rewards",p:"Free food",d:"Order in the Zippy's app to earn Zipcoins on every order and redeem them for free Zippy's favorites. Members also get member-only promos during the year.",w:"All Zippy's",end:"",u:"https://apps.apple.com/in/app/zippys/id1615939856"},
+ {c:"Gas",t:"Walmart+ gas savings",p:"10¢/gal off",d:"Walmart+ members (or Spark drivers with the rewards month) save up to 10¢ a gallon at participating stations.",w:"Participating stations",end:"",u:"https://www.sparkdriverapp.com/en_us/rewards"},
+ {c:"Students",t:"Amazon Prime Student",p:"6 months free",d:"Students get a free 6-month trial, then $7.49/month (half price). Includes Prime Video and free shipping.",w:"Online",end:"",u:"https://thecollegeinvestor.com/20189/get-student-discounts-spotify-apple-music/"},
+ {c:"Students",t:"Spotify Premium Student + Hulu",p:"$5.99/mo",d:"Spotify Premium plus ad-supported Hulu for $5.99 a month.",w:"Online",end:"",u:"https://www.consumeraffairs.com/news/student-discounts-101-the-guide-to-help-you-save-money-this-semester-and-beyond-010826.html"},
+ {c:"Students",t:"Apple Music Student + Apple TV",p:"$5.99/mo",d:"One free month, then $5.99 a month, with Apple TV included.",w:"Online",end:"",u:"https://www.consumeraffairs.com/news/student-discounts-101-the-guide-to-help-you-save-money-this-semester-and-beyond-010826.html"},
+ {c:"Students",t:"Hulu student plan",p:"$1.99/mo",d:"Ad-supported Hulu at a student price.",w:"Online",end:"",u:"https://www.consumeraffairs.com/news/student-discounts-101-the-guide-to-help-you-save-money-this-semester-and-beyond-010826.html"},
+ {c:"Memberships",t:"Costco membership + Shop Card",p:"$40–$60 card",d:"New members who join through Groupon get a $40 (Gold Star) or $60 (Executive) digital Costco Shop Card. StackSocial runs the same deal through Dec 31.",w:"Groupon · StackSocial",end:"2026-12-21",u:"https://www.moneytalksnews.com/slideshows/memberships-on-sale/"},
+ {fav:1,c:"Fun",t:"Honolulu Zoo kamaʻāina",p:"$10 adults",d:"Kamaʻāina pay $10 for adults and $6 for keiki (3–12), vs. $21 general admission.",w:"Waikīkī",end:"",u:"https://www.honolulumagazine.com/?p=802504"},
+ {fav:1,c:"Fun",t:"Waikīkī Aquarium kamaʻāina",p:"$8",d:"$8 admission for kamaʻāina instead of $12. Buy tickets when you arrive.",w:"Waikīkī",end:"",u:"https://www.honolulumagazine.com/?p=802504"},
+ {fav:1,c:"Fun",t:"Hawaiʻi Cat Cafe kamaʻāina",p:"$17",d:"$17 for 30 minutes in the cat lounge (reg $23), or $21 for an hour (reg $28).",w:"Kapahulu",end:"",u:"https://www.honolulumagazine.com/?p=802504"},
+ {c:"Delivery",t:"Walmart+ half-price annual sale",p:"$49/yr",d:"50% off a new annual Walmart+ membership. Ended Dec 2. Students can still get $49/yr.",w:"Walmart app",end:"2026-12-02",u:"https://www.nbcnews.com/shopping/lifestyle/what-walmart-plus-n1239895"},
+ {c:"Travel",t:"Alaska/Hawaiian $49 Honolulu–Maui",p:"$49",d:"Cyber Week one-way Saver fare for Jan–Mar 2027 Tue/Wed travel. Booking closed Dec 3.",w:"HNL · OGG",end:"2026-12-03",u:"https://hawaiisbesttravel.com/?p=258125"},
+ {c:"Travel",t:"Southwest Cyber Week sale",p:"Up to 30% off",d:"Base fares for Jan–Mar 2027 travel; interisland excluded. Booking closed Dec 3.",w:"Mainland ↔ Hawaiʻi",end:"2026-12-03",u:"https://hawaiisbesttravel.com/?p=258117"},
+ {c:"Staycation",t:"Royal Lahaina Resort",p:"40% off",d:"Eligible stays through 2027. Booking closed Dec 3.",w:"Maui",end:"2026-12-03",u:"https://hawaiisbesttravel.com/?p=258125"},
+ {c:"Fashion",t:"Ala Moana kamaʻāina discounts",p:"Show your ID",d:"Dozens of Ala Moana stores give kamaʻāina discounts. Bring a current Hawaiʻi ID, driver's license, or student/teacher school ID. Each store sets its own discount.",w:"Ala Moana Center",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/kamaainadiscounts"},
+ {c:"Fashion",t:"Ala Moana free gift wrapping",p:"FREE wrap",d:"Guest Services wraps up to three gifts per person with a same-day receipt from Ala Moana stores, 10am–8pm daily.",w:"Ala Moana, Street Level 1",end:"2026-12-24",u:"https://www.alamoanacenter.com/en/events/29594"},
+ {fav:1,c:"Fashion",t:"Waikele Outlets receipts reward",p:"Free tote + mug",d:"Spend $500 or more in same-day receipts and get a tote by local artist Candice Soon plus a 16 oz campfire mug, while supplies last.",w:"Waikele Premium Outlets",end:"2026-12-24",u:"https://www.premiumoutlets.com/outlet/waikele/stores/management-office/stream/turn-your-receipts-to-rewards-this-holiday-season-6292832"},
+ {c:"Shipping",t:"Target Circle Card ships free",p:"No HI surcharge",d:"Pay with a Target Circle Card (credit, debit or reloadable) and Hawaiʻi orders can still qualify for free standard shipping with no surcharge.",w:"Target.com",end:"",u:"https://www.target.com/help/article/000120303"},
+ {c:"Cars",t:"Car rental bonus coupons",p:"15% off extras",d:"Discount Hawaii Car Rental posts free coupons for local businesses, like 15% off Oʻahu Photography Tours with code DCROPT.",code:"DCROPT",w:"Oʻahu",end:"",u:"https://www.discounthawaiicarrental.com/free-hawaii-activity-coupons/"},
+ {c:"Cars",t:"Hyundai Santa Fe 0% APR",p:"0% APR",d:"2026 Santa Fe with 0% financing, one of KBB's top November deals. Offers vary by region, so confirm with a Hawaiʻi dealer.",w:"Dealers",end:"",u:"https://www.kbb.com/best-cars/top-10-best-car-deals/?PSID=CSTW1"},
+ {c:"Cars",t:"Mazda CX-50 0% APR",p:"0% APR",d:"0% financing on the 2026 CX-50. Check what local dealers are offering first.",w:"Dealers",end:"",u:"https://www.kbb.com/best-cars/top-10-best-car-deals/?PSID=CSTW1"},
+ {c:"Cars",t:"Honda Accord lease",p:"$229/mo",d:"2026 Accord for $3,999 down and $229/month for 36 months, per KBB. Offers vary by region.",w:"Dealers",end:"",u:"https://www.kbb.com/best-cars/top-10-best-car-deals/?PSID=CSTW1"},
+ {c:"Services",t:"Mint home internet + phone bundle",p:"$40/mo",d:"New customers bundle 5G Home Internet with an unlimited phone plan for $40/month for the first 3 months.",w:"Where 5G is available",end:"",u:"https://comparecellular.whistleout.com/Internet/United-States/Hawaii"},
+ {c:"Services",t:"Boost Mobile unlimited",p:"$10/mo",d:"Unlimited plan at $10/month for the first 3 months with AutoPay. Phone not included.",w:"Statewide",end:"",u:"https://www.whistleout.com/CellPhones/United-States/Hawaii"},
+ {c:"Services",t:"US Mobile free trial",p:"30 days free",d:"Try US Mobile for 30 days before you switch.",w:"Statewide",end:"",u:"https://www.whistleout.com/CellPhones/United-States/Hawaii"}
+];
+const I={
+"All":"M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z",
+"Delivery":"M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10",
+"Rides & Transit":"M6 3h12a2 2 0 012 2v11H4V5a2 2 0 012-2z M4 10h16 M4 16v3h3v-3 M17 16v3h3v-3 M8 13h.01 M16 13h.01",
+"Drive & Earn":"M12 3a9 9 0 100 18 9 9 0 000-18z M12 7v10 M15 9.5c0-1.3-1.3-2-3-2s-3 .8-3 2 1.3 1.8 3 2 3 .9 3 2.2-1.3 2.3-3 2.3-3-.8-3-2",
+"Food":"M3 11h18a9 9 0 01-18 0z M8 7c0-1 1-1 1-2 M12 7c0-1 1-1 1-2 M16 7c0-1 1-1 1-2",
+"Grocery":"M3 4h2l2.5 11h11L21 7H6.5 M9 20h.01 M18 20h.01",
+"Gas":"M4 21V5a2 2 0 012-2h6a2 2 0 012 2v16 M3 21h12 M6 8h6 M14 10h2a2 2 0 012 2v5a1.5 1.5 0 003 0V9l-3-3",
+"Fashion":"M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z","Beauty":"M9 21h6V11H9zM10 11V6l4-3v8M8 21h8","Accessories":"M6 3h12l3 6-9 12L3 9zM3 9h18M12 21L8 9l4-6 4 6z",
+"Markets":"M3 9l2-5h14l2 5z M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0 M5 12v9h14v-9 M10 21v-5h4v5",
+"Shipping":"M2 6h12v10H2z M14 10h4l3 3v3h-7 M6 19a2 2 0 100-4 2 2 0 000 4z M17 19a2 2 0 100-4 2 2 0 000 4z",
+"Services":"M2 9a15 15 0 0120 0 M5 12.5a10 10 0 0114 0 M8.5 16a5 5 0 017 0 M12 19.5h.01",
+"Cars":"M3 13l2-5a2 2 0 012-1h10a2 2 0 012 1l2 5v5H3z M3 13h18 M7 18v2 M17 18v2 M7 15.5h.01 M17 15.5h.01",
+"Travel":"M21 15l-8-5V4.5a1.5 1.5 0 00-3 0V10l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-4.5l8 2.5z",
+"Military":"M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z M12 8l1.2 2.5 2.8.4-2 1.9.5 2.7-2.5-1.3-2.5 1.3.5-2.7-2-1.9 2.8-.4z",
+"Staycation":"M3 19V7 M3 15h18v4 M21 15v-2a3 3 0 00-3-3h-7v5 M7 12.5a1.5 1.5 0 100-.01",
+"Students":"M2 9l10-5 10 5-10 5z M6 11v5c3 2 9 2 12 0v-5 M22 9v6",
+"Memberships":"M3 6h18v12H3z M3 10h18 M7 15h4",
+"Fun":"M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z",
+"Free":"M4 10h16v11H4z M3 7h18v3H3z M12 7v14 M12 7C10 3 7 4 8 6s4 1 4 1 3 1 4-1-2-3-4 1"
+};
+const C={"All":"#ff6a4d","Delivery":"#f0532d","Rides & Transit":"#1f7ae0","Drive & Earn":"#13924a","Food":"#e88a00","Grocery":"#5c9a12","Gas":"#d6322f","Fashion":"#d63d8f","Beauty":"#e0457b","Accessories":"#b7791f","Markets":"#9a4fd6","Shipping":"#0a8fc8","Services":"#5458e0","Cars":"#3f5568","Travel":"#0897a8","Military":"#2f5d3a","Staycation":"#0f9b8e","Students":"#7c4fe0","Memberships":"#c27400","Fun":"#e43a5c","Free":"#1f9d50"};
+const CATS=Object.keys(I);
+const AFFK=Object.keys(AFF).filter(k=>/^https:\/\//.test(AFF[k])).sort((a,b)=>b.length-a.length);
+const affFor=x=>{const s=x.t+" "+x.d;const k=AFFK.find(k=>s.includes(k));return k?AFF[k]:""};
+const link=x=>affFor(x)||x.u;
+const CP=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>`;
+const icon=c=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[c]||I.All}"/></svg>`;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const fmt=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:d.getFullYear()!==today.getFullYear()?"numeric":undefined});
+D.forEach((x,i)=>{x.i=i;const e=pd(x.end);x.days=e?Math.round((e-today)/864e5):null;x.gone=x.days!==null&&x.days<0});
+const live=D.filter(x=>!x.gone),gone=D.filter(x=>x.gone);
+
+/* ===== LOCATION: island -> county -> area -> city ===== */
+const GEO=[
+ {is:"Oʻahu",co:"City & County of Honolulu",areas:{
+  "Honolulu (Town)":["Ala Moana","Downtown","Kakaʻako","Kalihi","Kāhala","Kaimukī","Kapahulu","Makiki","Mānoa","McCully","Waikīkī","Ward","Hawaiʻi Kai"],
+  "Central":["ʻAiea","Hālawa","Mililani","Pearl City","Schofield","Wahiawā","Waikele","Waipahu"],
+  "West Side":["ʻEwa Beach","Kapolei","Ko Olina","Mākaha","Nānākuli","Waiʻanae"],
+  "Windward":["Kailua","Kāneʻohe","Waimānalo","Kualoa"],
+  "North Shore":["Haleʻiwa","Lāʻie","Waimea"]}},
+ {is:"Maui",co:"Maui County",areas:{"Central Maui":["Kahului","Wailuku"],"South Maui":["Kīhei","Wailea"],"West Maui":["Lahaina","Kāʻanapali","Kapalua"],"Upcountry":["Makawao","Pukalani","Kula"]}},
+ {is:"Hawaiʻi Island",co:"Hawaiʻi County",areas:{"Kona":["Kailua-Kona","Kona"],"Hilo":["Hilo"],"Kohala":["Waimea (Big Island)","Waikoloa"]}},
+ {is:"Kauaʻi",co:"Kauaʻi County",areas:{"East":["Līhuʻe","Kapaʻa"],"South":["Kōloa","Poʻipū"],"North":["Princeville","Hanalei"]}},
+ {is:"Molokaʻi",co:"Maui County",areas:{"Molokaʻi":["Kaunakakai"]}},
+ {is:"Lānaʻi",co:"Maui County",areas:{"Lānaʻi":["Lānaʻi City"]}}
+];
+const norm=t=>t.normalize("NFD").replace(/[\u0300-\u036f\u02bb\u2018\u2019']/g,"").toLowerCase();
+const CITYIDX=[];GEO.forEach(g=>Object.entries(g.areas).forEach(([a,cs])=>cs.forEach(c=>CITYIDX.push({is:g.is,ar:a,city:c,k:norm(c)}))));
+const ALIAS={"royal hawaiian center":"Waikīkī","international market place":"Waikīkī","prince waikiki":"Waikīkī","ala moana":"Ala Moana","ward":"Ward","honolulu hale":"Downtown","kapolei hale":"Kapolei","hnl":"Downtown","honolulu":"Downtown","tamura":"Waiʻanae","the kahala":"Kāhala","waikele":"Waikele","big island":"*Hawaiʻi Island","ogg":"*Maui","maui":"*Maui","oahu":"*Oʻahu"};
+function locate(x){
+ const w=norm(x.w+" "+x.t);const L=[];
+ CITYIDX.forEach(c=>{if(c.k.length>3&&new RegExp("\\b"+c.k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b").test(w))L.push(c)});
+ Object.entries(ALIAS).forEach(([k,v])=>{if(w.includes(k)){if(v[0]==="*")L.push({is:v.slice(1),ar:null,city:null});else L.push(CITYIDX.find(c=>c.city===v))}});
+ x.loc=L.filter(Boolean);
+ x.sw=!x.loc.length||/statewide|online|app|all |stations|dealers|any |where 5g|mainland/.test(w);
+}
+D.forEach(locate);
+let LOC={is:"",ar:"",city:""};try{LOC=Object.assign(LOC,JSON.parse(localStorage.getItem("hdb-loc")||"{}"))}catch(e){}
+function fillLoc(){
+ $("isl").innerHTML=`<option value="">All islands</option>`+GEO.map(g=>`<option value="${esc(g.is)}"${g.is===LOC.is?" selected":""}>${esc(g.is)} · ${esc(g.co)}</option>`).join("");
+ const g=GEO.find(g=>g.is===LOC.is);
+ $("area").hidden=!g;$("area").innerHTML=g?`<option value="">All of ${esc(g.is)}</option>`+Object.keys(g.areas).map(a=>`<option${a===LOC.ar?" selected":""}>${esc(a)}</option>`).join(""):"";
+ const cs=g&&LOC.ar?g.areas[LOC.ar]:null;
+ $("city").hidden=!cs;$("city").innerHTML=cs?`<option value="">All of ${esc(LOC.ar)}</option>`+cs.map(c=>`<option${c===LOC.city?" selected":""}>${esc(c)}</option>`).join(""):"";
+}
+const inLoc=x=>{
+ if(!LOC.is)return true;
+ if(x.sw)return $("swOn").checked;
+ return x.loc.some(l=>l.is===LOC.is&&(!LOC.ar||!l.ar||l.ar===LOC.ar)&&(!LOC.city||!l.city||l.city===LOC.city));
+};
+const saveLoc=()=>{try{localStorage.setItem("hdb-loc",JSON.stringify(LOC))}catch(e){};fillLoc();shown=24;render();gtag("event","location_filter",{island:LOC.is,area:LOC.ar,city:LOC.city})};
+let cat="All";try{cat=localStorage.getItem("hdb-cat2")||"All"}catch(e){}
+if(!CATS.includes(cat))cat="All";
+
+const cnt=c=>c==="All"?live.length:live.filter(x=>x.c===c).length;
+$("tiles").innerHTML=CATS.filter(c=>cnt(c)).map(c=>`<button class="tile" style="--c:${C[c]}" data-c="${esc(c)}" aria-pressed="${c===cat}"><span class="ic">${icon(c)}</span><b>${esc(c==="All"?"All deals":c)}</b><span class="n">${cnt(c)}</span></button>`).join("");
+
+const status=x=>{
+ if(x.days===null)return`<span class="pill ok">Ongoing</span>`;
+ if(x.gone)return`<span class="pill">Ended ${fmt(pd(x.end))}</span>`;
+ if(x.days===0)return`<span class="pill hot">Ends today</span>`;
+ if(x.days<=7)return`<span class="pill hot">${x.days} day${x.days>1?"s":""} left · ${fmt(pd(x.end))}</span>`;
+ return`<span class="pill">Through ${fmt(pd(x.end))}</span>`;
+};
+const card=x=>`<article class="card" data-v="${x.i}" style="--c:${C[x.c]||C.All}">
+ <div class="ct"><span class="ic">${icon(x.c)}</span><span>${esc(x.c)}</span></div>
+ <span class="price">${esc(x.p)}</span>
+ <div class="cb"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>
+ ${x.code?`<button class="code" data-code="${esc(x.code)}" aria-label="Copy code ${esc(x.code)}"><span>TAP TO COPY</span>${esc(x.code)}</button>`:""}
+ <div class="meta">${x.feat?`<span class="pill spon">Sponsored</span>`:""}${affFor(x)?`<span class="pill aff">Partner link</span>`:""}${x.fav?`<span class="pill fav">★ Local fave</span>`:""}<span class="pill">${esc(x.w)}</span>${status(x)}</div>
+ <div class="acts"><a class="go2" data-k="${x.i}" href="${esc(link(x))}" target="_blank" rel="noopener${affFor(x)?" sponsored":""}">See deal</a>${x.gone?"":`<button class="side" data-i="${x.i}" aria-label="Copy deal" title="Copy deal">${CP}</button>`}</div></div>
+</article>`;
+const disc=x=>`${x.t} — ${x.p}\n${x.d}\n${x.code?`Code: ${x.code}\n`:""}${x.w}${x.days===null?"":` · until ${fmt(pd(x.end))}`}\n${link(x)}`;
+
+const hot=live.filter(x=>x.days!==null&&x.days<=31).sort((a,b)=>a.days-b.days).slice(0,10);
+$("rail").innerHTML=hot.map(x=>`<div class="hc" data-v="${x.i}" style="--c:${C[x.c]}"><div class="cd">${x.days===0?"Today":x.days}<small>${x.days===0?"last day":x.days===1?"day left":"days left"}</small></div><span class="pp">${esc(x.p)}</span><h3>${esc(x.t)}</h3><button class="side" data-i="${x.i}" aria-label="Copy deal" title="Copy deal">${CP}</button><a class="hget" data-k="${x.i}" href="${esc(link(x))}" target="_blank" rel="noopener">See deal</a></div>`).join("");
+const rail=$("rail");const step=()=>Math.max(260,rail.clientWidth*.8);
+$("prev").addEventListener("click",()=>rail.scrollBy({left:-step(),behavior:"smooth"}));
+$("next").addEventListener("click",()=>rail.scrollBy({left:step(),behavior:"smooth"}));
+rail.addEventListener("keydown",e=>{if(e.key==="ArrowRight")rail.scrollBy({left:step()});if(e.key==="ArrowLeft")rail.scrollBy({left:-step()})});rail.tabIndex=0;
+
+let shown=24;
+function render(){
+ const q=$("q").value.trim().toLowerCase(),s=$("sort").value;
+ let L=live.filter(x=>inLoc(x)&&(cat==="All"||x.c===cat)&&(!$("favOnly").checked||x.fav)&&(!q||(x.t+x.d+x.w+x.c+x.p+(x.code||"")).toLowerCase().includes(q)));
+ const key=x=>x.days===null?9999:x.days;
+ if(s==="soon")L.sort((a,b)=>key(a)-key(b));
+ if(s==="cat")L.sort((a,b)=>CATS.indexOf(a.c)-CATS.indexOf(b.c)||key(a)-key(b));
+ if(s==="az")L.sort((a,b)=>a.t.localeCompare(b.t));
+ L.sort((a,b)=>(b.feat||0)-(a.feat||0));
+ $("more").hidden=L.length<=shown;$("more").textContent=`Show more deals (${L.length-shown} left)`;
+ $("grid").innerHTML=L.length?L.slice(0,shown).map(card).join(""):`<p class="empty">No live deals match that. Try another category or clear the search.</p>`;
+ $("now").style.setProperty("--c",C[cat]);$("now").lastElementChild.textContent=`${cat==="All"?"All deals":cat}${LOC.is?" in "+(LOC.city||LOC.ar||LOC.is):""} · ${L.length}`;
+ window._shown=L;
+ watch();
+}
+if(AFFK.length)$("affNote").hidden=false;
+$("nLive").textContent=live.length;
+$("nSoon").textContent=live.filter(x=>x.days!==null&&x.days<=7).length;
+$("nCode").textContent=live.filter(x=>x.code).length;
+$("nCats").textContent=CATS.filter(c=>c!=="All"&&cnt(c)).length;
+$("nGone").textContent=gone.length;
+$("goneGrid").innerHTML=gone.map(card).join("");
+
+let tt;const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1800)};
+const copy=async txt=>{try{await navigator.clipboard.writeText(txt);toast("Copied!")}catch(e){toast("Copy blocked here, so select the text instead")}};
+$("tiles").addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;cat=b.dataset.c;
+ document.querySelectorAll(".tile").forEach(t=>t.setAttribute("aria-pressed",t===b));
+ try{localStorage.setItem("hdb-cat2",cat)}catch(e){}shown=24;render();
+ document.querySelector("main").scrollIntoView({behavior:"smooth",block:"start"})});
+fillLoc();
+$("isl").addEventListener("change",e=>{LOC={is:e.target.value,ar:"",city:""};saveLoc()});
+$("area").addEventListener("change",e=>{LOC.ar=e.target.value;LOC.city="";saveLoc()});
+$("city").addEventListener("change",e=>{LOC.city=e.target.value;saveLoc()});
+$("swOn").addEventListener("change",()=>{shown=24;render()});
+$("q").addEventListener("input",()=>{shown=24;render()});$("favOnly").addEventListener("change",()=>{shown=24;render()});$("sort").addEventListener("change",()=>{shown=24;render()});
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)copy(disc(D[+b.dataset.i]));
+ const k=e.target.closest("button[data-code]");if(k)copy(k.dataset.code)});
+
+/* ---------- Socials ---------- */
+$("socs").innerHTML=Object.entries(SOCIALS).filter(([k,v])=>/^https:\/\//.test(v)).map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("");
+/* ---------- Pricing ---------- */
+$("rateList").innerHTML=RATES.map(r=>`<li><i>✓</i><div><b>${esc(r.n)}: <em>FREE</em></b><span>${esc(r.d)}</span></div></li>`).join("");
+$("perkList").innerHTML=RATES.map(r=>`<li><b>${esc(r.n)}, ${esc(r.p)}</b>${esc(r.d)}</li>`).join("");
+$("planList").innerHTML=`<label><input type="radio" name="plan" value="Free listing" checked> Free listing (everything included)</label>`;
+
+/* ---------- View + click counting ---------- */
+let gtag=()=>{};
+const hasGA=/^G-[A-Z0-9]+$/.test(GA_ID);
+const ckGet=()=>{try{return localStorage.getItem("hdb-ck")}catch(e){return null}};
+const ckSet=v=>{try{localStorage.setItem("hdb-ck",v)}catch(e){}};
+function loadGA(){if(!hasGA||window.dataLayer)return;window.dataLayer=[];gtag=function(){dataLayer.push(arguments)};
+ gtag("js",new Date());gtag("config",GA_ID,{anonymize_ip:true});
+ const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s)}
+if(hasGA){const c=ckGet();if(c==="yes")loadGA();else if(c!=="no")$("ck").hidden=false}
+$("ckYes").onclick=()=>{ckSet("yes");$("ck").hidden=true;loadGA()};
+$("ckNo").onclick=()=>{ckSet("no");$("ck").hidden=true};
+$("ckReset").onclick=()=>{if(!hasGA){toast("This site isn't using analytics cookies right now.");return}if(ckGet()==="yes"){ckSet("no");toast("Analytics turned off. It stops on your next page load.")}else{$("ck").hidden=false}};
+const ev=(name,x,extra)=>gtag("event",name,Object.assign({deal_name:x.t,deal_category:x.c,deal_sponsored:x.feat?"yes":"no"},extra||{}));
+let seen;try{seen=new Set(JSON.parse(sessionStorage.getItem("hdb-seen")||"[]"))}catch(e){seen=new Set()}
+const timers=new Map();
+const io=("IntersectionObserver" in window)?new IntersectionObserver(es=>{for(const e of es){const el=e.target,i=+el.dataset.v;
+ if(e.isIntersecting){if(!timers.has(el))timers.set(el,setTimeout(()=>{timers.delete(el);io.unobserve(el);const x=D[i];
+   if(seen.has(x.t))return;seen.add(x.t);try{sessionStorage.setItem("hdb-seen",JSON.stringify([...seen]))}catch(err){}
+   ev("deal_impression",x)},1000))}
+ else if(timers.has(el)){clearTimeout(timers.get(el));timers.delete(el)}}},{threshold:.5}):null;
+const watch=()=>{if(io)document.querySelectorAll("[data-v]").forEach(el=>{if(!el.dataset.w){el.dataset.w=1;io.observe(el)}})};
+document.addEventListener("click",e=>{const a=e.target.closest("[data-k]");if(a)ev("deal_click",D[+a.dataset.k],{link_url:a.href});
+ const c=e.target.closest("button[data-i]");if(c)ev("deal_share",D[+c.dataset.i])});
+
+const summary=f=>[...new FormData(f)].filter(([k,v])=>v&&k!=="form-name"&&k!=="bot-field").map(([k,v])=>k.replace(/_/g," ")+": "+v).join("\n");
+async function send(f,done){
+ const msg=f.querySelector(".fmsg");msg.textContent="";
+ const btn=f.querySelector(".send"),label=btn.textContent;btn.disabled=true;btn.textContent="Sending…";
+ let ok=false;
+ try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()});ok=r.ok}catch(e){}
+ btn.disabled=false;btn.textContent=label;
+ const pre=done.querySelector("pre");
+ done.querySelector("h3").textContent=ok?done.dataset.ok:"Preview mode";
+ done.querySelector("p").textContent=ok?done.dataset.okp:"Forms go live once this site is on Netlify. Here's what would be sent:";
+ pre.hidden=ok;pre.textContent=ok?"":summary(f);
+ f.hidden=true;done.hidden=false;if(ok)f.reset();
+}
+$("bizForm").addEventListener("submit",e=>{e.preventDefault();send($("bizForm"),$("bDone"))});
+$("dropForm").addEventListener("submit",e=>{e.preventDefault();send($("dropForm"),$("dDone"))});
+$("bAgain").addEventListener("click",()=>{$("bizForm").hidden=false;$("bDone").hidden=true});
+document.querySelectorAll(".cpy").forEach(b=>b.addEventListener("click",()=>copy(b.parentNode.querySelector("pre").textContent)));
+
+/* ---------- Load more (fast on phones) ---------- */
+$("more").addEventListener("click",()=>{shown+=24;render()});
+render();
+}
+</script>
+</body>
+</html>

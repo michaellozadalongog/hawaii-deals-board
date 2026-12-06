@@ -1,0 +1,78 @@
+HAWAII DEALS BOARD: SETUP
+
+To update the live site: drag this folder onto your Netlify site's Deploys page
+(snazzy-entremet-928a82). Do this every time you edit index.html.
+
+------------------------------------------------------------
+1) TURN ON VIEW COUNTING (Google Analytics 4, free, ~10 min)
+------------------------------------------------------------
+a. Go to analytics.google.com > Admin > Create > Property. Name it "Hawaii Deals Board".
+b. Choose Web, then enter your Netlify URL. Copy the Measurement ID (G-XXXXXXXXXX).
+c. Open index.html, search for  const GA_ID=""  and paste it:  const GA_ID="G-XXXXXXXXXX";
+d. Save and redeploy.
+e. In GA4: Admin > Custom definitions > Create custom dimension.
+   Make 3 of them, all with Scope = Event:
+     Dimension name "Deal name"      Event parameter: deal_name
+     Dimension name "Deal category"  Event parameter: deal_category
+     Dimension name "Sponsored"      Event parameter: deal_sponsored
+   They only collect data from the day you create them, so do this right away.
+
+WHAT GETS COUNTED
+  deal_impression = a deal card was at least half on screen for 1 second.
+                    Counted once per visitor per deal per visit.
+  deal_click      = someone tapped "See deal".
+  deal_share      = someone tapped the copy button.
+
+SEE A BUSINESS'S NUMBERS
+  GA4 > Explore > Free form.
+  Dimensions: add "Deal name" and "Event name". Metric: "Event count".
+  Rows: Deal name. Columns: Event name. Set the date range to last month.
+  You now have views (deal_impression) and clicks (deal_click) for every deal.
+  Data shows up 24 to 48 hours after it happens.
+
+BILLING
+  Bill = views / 1,000 x rate.   Example: 8,400 views on Featured ($12) = $100.80
+  Screenshot or export the Explore table and send it with the invoice.
+
+------------------------------------------------------------
+1b) WOD SOCIALS
+------------------------------------------------------------
+Search index.html for  const SOCIALS=  and paste West Oahu Digital's profile links.
+They show up as buttons in the footer. Empty ones stay hidden.
+If you move the site to a new web address, also search for
+hawaiidealsboard.com and replace it (it's the link-preview image address).
+
+------------------------------------------------------------
+2) YOUR PRICES
+------------------------------------------------------------
+In index.html, search for  const RATES=  and change the numbers or names.
+They update the pricing box and the signup form automatically.
+
+------------------------------------------------------------
+3) MAKE A PAID DEAL "FEATURED"
+------------------------------------------------------------
+Find the deal's line (starts with  {c:"Food",t:"...  ) and add  feat:1,  at the front:
+   {feat:1,c:"Food",t:"Kono's kamaʻāina discount", ...
+It moves to the top of every list and gets a "Sponsored" tag.
+
+------------------------------------------------------------
+4) FORMS (business signups + weekly deals drop)
+------------------------------------------------------------
+Netlify > Forms shows two forms:
+  "business-listing" = businesses that want to advertise
+  "deals-drop"       = people signing up for the weekly deals message
+Set an email notification for both under Forms > Form notifications.
+Export "deals-drop" as CSV any time to get your list.
+Texting the list: your Twilio number needs A2P 10DLC registration first.
+Until then, send the weekly drop by email only.
+
+------------------------------------------------------------
+5) AFFILIATE / REFERRAL LINKS
+------------------------------------------------------------
+Search index.html for "YOUR AFFILIATE" and paste your links between the quotes.
+
+------------------------------------------------------------
+6) ADD OR UPDATE DEALS
+------------------------------------------------------------
+Deals are the lines inside  const D=[ . Copy a line, change it, and set
+end:"YYYY-MM-DD" (or "" for ongoing). Expired deals move to "Just missed" on their own.
