@@ -1,3 +1,7 @@
+HOW UPDATES GO LIVE (since Dec 6, 2026)
+The site deploys automatically from GitHub: github.com/michaellozadalongog/hawaii-deals-board (branch main).
+Any change pushed to main is live on hawaiidealsboard.com in about a minute. No more dragging zip files into Netlify.
+
 HAWAII DEALS BOARD: SETUP
 
 To update the live site: drag this folder onto your Netlify site's Deploys page
