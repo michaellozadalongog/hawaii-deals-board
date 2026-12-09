@@ -368,6 +368,42 @@ a{color:var(--reef)}button,input,select{font:inherit;font-size:16px}
 <div class="toast" id="toast" role="status"></div>
 <div class="ck" id="ck" role="dialog" aria-label="Cookie choice" hidden><p>We'd like to use Google Analytics cookies to count visits and deal views. No ads tracking. <a href="/privacy.html#cookies">Learn more</a></p><div><button type="button" id="ckNo">Decline</button><button type="button" id="ckYes">Accept</button></div></div>
 
+<style>
+.kai-btn{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border:0;border-radius:999px;background:var(--coral);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 12px 30px -10px rgba(120,40,10,.6)}
+.kai-btn svg{width:24px;height:24px}
+.kai{position:fixed;right:16px;bottom:16px;z-index:35;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:20px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);overflow:hidden}
+.kai[hidden],.kai-btn[hidden]{display:none}
+.kai-hd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(120deg,var(--coral),var(--gold));color:#10232e}
+.kai-hd b{font:400 22px/1 "Bowlby One",Impact,sans-serif}.kai-hd small{display:block;font-size:13px;font-weight:600}
+.kai-x{margin-left:auto;width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.55);color:#10232e;font-size:22px;cursor:pointer}
+.kai-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.km{max-width:88%;padding:10px 12px;border-radius:16px;font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.km.u{align-self:flex-end;background:var(--reef);color:#fff;border-bottom-right-radius:4px}
+.km.a{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.km.typing{color:var(--soft);font-style:italic}
+.kd{display:block;align-self:stretch;margin-top:2px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);border-left:5px solid var(--c,var(--coral));background:var(--card);color:var(--ink);text-decoration:none}
+.kd b{display:block;font-size:15px}.kd span{display:inline-block;margin:4px 6px 0 0;font-size:13px;color:var(--soft)}
+.kd .kp{color:#fff;background:var(--c,var(--coral));padding:1px 8px;border-radius:999px;font-weight:700}
+.kd em{display:block;margin-top:6px;font-style:normal;font-weight:700;color:var(--reef);font-size:14px}
+.kai-chips{display:flex;gap:6px;overflow-x:auto;padding:0 14px 8px}
+.kai-chips button{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;cursor:pointer}
+.kai-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.kai-f input{flex:1;min-width:0;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.kai-f button{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--reef);color:#fff;font-weight:800;cursor:pointer}
+.kai-note{margin:0;padding:0 14px 10px;font-size:12px;color:var(--soft)}
+@media (prefers-reduced-motion:no-preference){.kai{animation:kaiUp .2s ease-out}@keyframes kaiUp{from{transform:translateY(16px);opacity:0}}}
+</style>
+<button type="button" class="kai-btn" id="kaiBtn" aria-controls="kai" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>Ask Kai</button>
+<section class="kai" id="kai" role="dialog" aria-label="Kai, the deals helper" hidden>
+  <div class="kai-hd"><div><b>Kai</b><small>Your deals helper. Ask me anything on the board.</small></div><button type="button" class="kai-x" id="kaiX" aria-label="Close chat">×</button></div>
+  <div class="kai-log" id="kaiLog" aria-live="polite"></div>
+  <div class="kai-chips" id="kaiChips">
+    <button type="button">Food deals</button><button type="button">Ending this week</button><button type="button">Gifts for her</button><button type="button">Military deals</button><button type="button">Student deals</button><button type="button">Free stuff</button>
+  </div>
+  <form class="kai-f" id="kaiForm"><input id="kaiIn" maxlength="300" autocomplete="off" placeholder="Try: cheap lunch in Kapolei" aria-label="Ask Kai about deals"><button type="submit">Send</button></form>
+  <p class="kai-note">Kai only knows deals on this board. Always check details with the store. <a href="/privacy.html#chat">Privacy</a></p>
+</section>
+
 <script>
 {
 /* ===================== WEST OAHU DIGITAL SOCIALS =====================
@@ -719,6 +755,62 @@ document.querySelectorAll(".cpy").forEach(b=>b.addEventListener("click",()=>copy
 /* ---------- Load more (fast on phones) ---------- */
 $("more").addEventListener("click",()=>{shown+=24;render()});
 render();
+
+/* ===== KAI: deals chat helper ===== */
+{
+const SYN={food:["Food"],eat:["Food"],lunch:["Food"],dinner:["Food"],breakfast:["Food"],plate:["Food"],poke:["Food"],coffee:["Food"],drink:["Food"],pizza:["Food"],burger:["Food"],restaurant:["Food"],grocery:["Grocery"],groceries:["Grocery"],gas:["Gas"],fuel:["Gas"],clothes:["Fashion"],clothing:["Fashion"],shoe:["Fashion"],sneaker:["Fashion"],running:["Fashion"],makeup:["Beauty"],skincare:["Beauty"],beauty:["Beauty"],jewelry:["Accessories"],ring:["Accessories"],necklace:["Accessories"],bag:["Accessories"],purse:["Accessories"],gift:["Accessories","Beauty","Fashion"],girlfriend:["Accessories","Beauty"],her:["Accessories","Beauty"],hotel:["Staycation"],staycation:["Staycation"],resort:["Staycation"],anniversary:["Staycation","Accessories"],flight:["Travel"],travel:["Travel"],trip:["Travel"],military:["Military"],veteran:["Military"],student:["Students"],college:["Students"],ride:["Rides & Transit"],bus:["Rides & Transit"],uber:["Rides & Transit","Drive & Earn"],lyft:["Rides & Transit","Drive & Earn"],delivery:["Delivery"],doordash:["Delivery"],car:["Cars"],oil:["Cars"],tire:["Cars"],free:["Free"],fun:["Fun"],movie:["Fun"],kids:["Fun"],membership:["Memberships"],costco:["Memberships"],ship:["Shipping"],shipping:["Shipping"],phone:["Services"],internet:["Services"],market:["Markets"],earn:["Drive & Earn"],job:["Drive & Earn"]};
+const STOP=new Set("a an and any are at be best can cheap cheapest da deal deals do find for from get give good got have i im in is it its me my near need of on or please show some that the there this to wat what whats where who with you your yo bro brah kai any anything stuff thing things like want".split(" "));
+const stem=w=>w.length>4&&w.endsWith("s")?w.slice(0,-1):w;
+const toks=q=>norm(q).split(/[^a-z0-9$]+/).filter(w=>w.length>1&&!STOP.has(w)).map(stem);
+const HAY=new Map(live.map(x=>[x,{all:norm([x.t,x.d,x.w,x.c,x.p,x.code||""].join(" ")),t:norm(x.t)}]));
+function search(q){
+  const ws=toks(q),want=new Set(ws.flatMap(w=>SYN[w]||[])),soon=/\b(soon|week|today|tonight|ending|expir|last chance)/i.test(q);
+  const sc=live.map(x=>{const h=HAY.get(x);let s=0;
+    ws.forEach(w=>{if(h.t.includes(w))s+=3;else if(h.all.includes(w))s+=1.5;(SYN[w]||[]).forEach(c=>{if(c===x.c)s+=2.5});if(norm(x.c).startsWith(w))s+=2.5});
+    if(want.size&&!want.has(x.c))s*=.4;
+    if(soon&&x.days!==null&&x.days<=7)s+=ws.length?2:3;
+    if(s>0&&LOC.is&&inLoc(x))s+=.75;
+    if(s>0&&x.fav)s+=.25;
+    return{x,s}}).filter(o=>o.s>0);
+  sc.sort((a,b)=>b.s-a.s||((a.x.days??999)-(b.x.days??999)));
+  return sc.slice(0,12).map(o=>o.x);
+}
+const log=$("kaiLog"),inp=$("kaiIn"),hist=[];let busy=false;
+const scroll=()=>{log.scrollTop=log.scrollHeight};
+function say(r,t){const d=document.createElement("div");d.className="km "+r;d.textContent=t;log.appendChild(d);scroll();return d}
+function cards(L){L.forEach(x=>{const a=document.createElement("a");a.className="kd";a.href=link(x);a.target="_blank";a.rel="noopener sponsored";a.style.setProperty("--c",C[x.c]||"#ff6a4d");
+  a.innerHTML=`<b>${esc(x.t)}</b><span class="kp">${esc(x.p)}</span><span>${esc(x.w)}</span><span>${x.days===null?"Ongoing":x.days===0?"Ends today":`Ends ${fmt(pd(x.end))}`}</span>${x.code?`<span>Code: <strong>${esc(x.code)}</strong></span>`:""}<em>See deal →</em>`;
+  a.addEventListener("click",()=>gtag("event","kai_deal_click",{deal:x.t}));log.appendChild(a)});scroll()}
+function local(q,L){
+  if(L.length){say("a",L.length>1?`Here's what I found on the board for “${q}”:`:`Found one for “${q}”:`);cards(L.slice(0,4))}
+  else say("a","I couldn't find a deal for that yet. Try other words (like a store, a city or a category), or tap one of the buttons below.");
+}
+async function ask(q){
+  q=q.trim().slice(0,300);if(!q||busy)return;busy=true;inp.value="";
+  say("u",q);const L=search(q);const t=say("a typing","Kai is looking…");
+  gtag("event","kai_question",{q_len:q.length});
+  let used=false;
+  try{
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000);
+    const r=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json"},signal:ctl.signal,
+      body:JSON.stringify({q,history:hist.slice(-6),place:[LOC.city,LOC.ar,LOC.is].filter(Boolean).join(", "),
+        deals:L.map(x=>({t:x.t,p:x.p,d:x.d,w:x.w,c:x.c,code:x.code||"",end:x.end||""}))})});
+    clearTimeout(to);
+    if(r.ok){const j=await r.json();if(j.reply){t.remove();say("a",j.reply);cards((j.ids||[]).map(n=>L[n-1]).filter(Boolean));hist.push({r:"u",t:q},{r:"a",t:j.reply});used=true}}
+  }catch(e){}
+  if(!used){t.remove();local(q,L);hist.push({r:"u",t:q},{r:"a",t:L.slice(0,4).map(x=>x.t).join("; ")||"no match"})}
+  busy=false;inp.focus();
+}
+let greeted=false;
+function open(){$("kai").hidden=false;$("kaiBtn").hidden=true;$("kaiBtn").setAttribute("aria-expanded","true");
+  if(!greeted){greeted=true;say("a",`Aloha! I'm Kai. I know all ${live.length} live deals on the board. What are you looking for?`)}
+  inp.focus();gtag("event","kai_open")}
+function close(){$("kai").hidden=true;$("kaiBtn").hidden=false;$("kaiBtn").setAttribute("aria-expanded","false");$("kaiBtn").focus()}
+$("kaiBtn").addEventListener("click",open);$("kaiX").addEventListener("click",close);
+$("kai").addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+$("kaiForm").addEventListener("submit",e=>{e.preventDefault();ask(inp.value)});
+$("kaiChips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ask(b.textContent)});
+}
 }
 </script>
 </body>

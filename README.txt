@@ -80,3 +80,13 @@ Search index.html for "YOUR AFFILIATE" and paste your links between the quotes.
 ------------------------------------------------------------
 Deals are the lines inside  const D=[ . Copy a line, change it, and set
 end:"YYYY-MM-DD" (or "" for ongoing). Expired deals move to "Just missed" on their own.
+
+
+KAI DEALS CHAT (added Dec 8, 2026)
+- Chat bubble "Ask Kai" on the home page. Code: bottom of index.html + netlify/functions/chat.mjs (served at /api/chat).
+- Without an API key, Kai still works: it searches the deals on the page and shows the best matches (free).
+- To turn on AI answers: create an API key at console.anthropic.com, then in Netlify go to
+  Site configuration > Environment variables > Add a variable: ANTHROPIC_API_KEY = (your key). Then trigger a redeploy.
+  Set a monthly spend limit in the Anthropic console.
+- Optional: CHAT_MODEL variable to change the model (default claude-haiku-5-5).
+- Kai only recommends deals that are on the board (the page sends it the top 12 matches).
