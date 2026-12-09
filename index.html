@@ -432,6 +432,17 @@ const AFF={
 };
 /* ========================================================================== */
 const D=[
+ {fav:1,c:"Food",t:"Monkeypod Kitchen happy hour",p:"½ off apps",d:"Happy hour every day 3:30–5 PM with half-off appetizers. Not on select holidays.",w:"Ko Olina · Kapolei",end:"",u:"https://www.monkeypodkitchen.com/"},
+ {c:"Food",t:"Cheesecake Factory happy hour",p:"Happy hour",d:"Food and drink specials in the bar area, Monday–Friday 4–6 PM.",w:"Ka Makana Aliʻi · Kapolei",end:"",u:"https://locations.thecheesecakefactory.com/hi/kapolei-202.html"},
+ {fav:1,c:"Food",t:"Moani Island Bistro happy hour",p:"Happy hour",d:"Daily happy hour 3–5 PM, with live music every night. Locally owned.",w:"Ka Makana Aliʻi · Kapolei",end:"",u:"https://www.moanikapolei.com/"},
+ {c:"Food",t:"DB Grill happy hour",p:"Happy hour",d:"Food and drink specials seven days a week, 3–6 PM. Locally owned, local food with an Asian twist.",w:"Kapolei Commons · Kapolei",end:"",u:"https://www.khon2.com/living-808/kapolei-commons-happy-hour/"},
+ {c:"Food",t:"Doraku Sushi Kapolei happy hour",p:"Happy hour",d:"Sushi and bar happy hour menu, Monday–Friday 4–6 PM. Not on holidays. Kapolei location only.",w:"Kapolei Shopping Center · Kapolei",end:"",u:"https://travelhawaii.org/happy-hours/"},
+ {c:"Food",t:"West Side Bar & Grill",p:"Happy hour + 10% military",d:"Happy hour Monday–Friday 2–5 PM. Military get 10% off food every day with ID.",w:"Kapolei",end:"",u:"https://www.shopkapolei.com/deals"},
+ {c:"Food",t:"Pho & Company rewards",p:"$9.98 off 11th visit",d:"Get a stamp card: after 10 visits, take $9.98 off your 11th. Check in on Yelp or like them on Facebook for a free soft drink with $11.50+. Dine-in only.",w:"Kapolei",end:"",u:"https://www.shopkapolei.com/deals"},
+ {c:"Food",t:"Olive Garden military discount",p:"10% off",d:"10% off for military with valid ID.",w:"Ka Makana Aliʻi · Kapolei · Military",end:"",u:"https://www.opentable.com/r/olive-garden-ka-makana-alii-kapolei"},
+ {c:"Military",t:"Ka Makana Aliʻi Military Mondays",p:"Monday deals",d:"Discounts at participating stores and restaurants every Monday with military ID. Ask at each shop.",w:"Ka Makana Aliʻi · Kapolei",end:"",u:"https://www.kamakanaalii.com/"},
+ {c:"Fun",t:"Pars & Brews online booking",p:"$25 off",d:"$25 off when you book online with code KM26. One per group per visit.",w:"Kapolei",end:"",code:"KM26",u:"https://www.shopkapolei.com/deals"},
+ {c:"Staycation",t:"Kapolei Hilton hotels kamaʻāina rate",p:"Up to 25% off",d:"Embassy Suites and Hampton Inn & Suites Oahu/Kapolei give Hawaiʻi residents up to 25% off on select dates. Show Hawaiʻi ID.",w:"Kapolei",end:"",u:"https://www.hilton.com/en/hotels/jrfokes-embassy-suites-oahu-kapolei/offers/"},
  {c:"Fashion",t:"American Eagle military discount",p:"10% off",d:"10% off with a valid U.S. military ID. Ala Moana location only.",w:"Ala Moana Center · Military",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/militarydiscounts/"},
  {c:"Fashion",t:"PacSun military discount",p:"10% off",d:"10% off with a valid U.S. military ID. Ala Moana location only.",w:"Ala Moana Center · Military",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/militarydiscounts/"},
  {c:"Fashion",t:"Vans military discount",p:"10% off",d:"10% off regular-priced and first-markdown shoes, apparel and accessories with military ID. Ala Moana location only.",w:"Ala Moana Center · Military",end:"2026-12-31",u:"https://www.alamoanacenter.com/en/shopping/militarydiscounts/"},
@@ -764,10 +775,11 @@ const stem=w=>w.length>4&&w.endsWith("s")?w.slice(0,-1):w;
 const toks=q=>norm(q).split(/[^a-z0-9$]+/).filter(w=>w.length>1&&!STOP.has(w)).map(stem);
 const HAY=new Map(live.map(x=>[x,{all:norm([x.t,x.d,x.w,x.c,x.p,x.code||""].join(" ")),t:norm(x.t)}]));
 function search(q){
-  const ws=toks(q),want=new Set(ws.flatMap(w=>SYN[w]||[])),soon=/\b(soon|week|today|tonight|ending|expir|last chance)/i.test(q);
+  const ws=toks(q),want=new Set(ws.flatMap(w=>SYN[w]||[])),places=ws.filter(w=>w.length>3&&CITYIDX.some(c=>c.k.split(/\s+/).includes(w))),soon=/\b(soon|week|today|tonight|ending|expir|last chance)/i.test(q);
   const sc=live.map(x=>{const h=HAY.get(x);let s=0;
     ws.forEach(w=>{if(h.t.includes(w))s+=3;else if(h.all.includes(w))s+=1.5;(SYN[w]||[]).forEach(c=>{if(c===x.c)s+=2.5});if(norm(x.c).startsWith(w))s+=2.5});
-    if(want.size&&!want.has(x.c))s*=.4;
+    if(want.size&&!want.has(x.c)&&!ws.some(w=>SYN[w]&&h.all.includes(w)))s*=.4;
+    if(places.length&&!places.some(w=>h.all.includes(w)))s*=x.sw?.7:.45;
     if(soon&&x.days!==null&&x.days<=7)s+=ws.length?2:3;
     if(s>0&&LOC.is&&inLoc(x))s+=.75;
     if(s>0&&x.fav)s+=.25;
