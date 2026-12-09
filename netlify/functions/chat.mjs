@@ -84,7 +84,7 @@ Rules:
       },
       body: JSON.stringify({
         model: MODEL,
-        max_tokens: 400,
+        max_tokens: 2000,
         system,
         messages: [{ role: "user", content: user }],
       }),
@@ -102,9 +102,13 @@ Rules:
       ids = (m[1].match(/\d+/g) || []).map(Number).filter((n) => n >= 1 && n <= deals.length);
       text = text.replace(m[0], "").trim();
     }
-    if (!text) return json({ fallback: true }, 502);
+    if (data.stop_reason === "max_tokens") {
+      const cut = text.lastIndexOf(". ");
+      text = cut > 40 ? text.slice(0, cut + 1) : text;
+    }
+    if (!text) return json({ fallback: true, stop: data.stop_reason, kinds: (data.content || []).map((b) => b.type) }, 502);
     text = text.replace(/\*\*?|__|^#+\s*/gm, "").replace(/\n{3,}/g, "\n\n").trim();
-    return json({ reply: text.slice(0, 1200), ids: [...new Set(ids)].slice(0, 4) });
+    return json({ reply: text.slice(0, 1200), ids: [...new Set(ids)].slice(0, 4), stop: data.stop_reason, kinds: (data.content || []).map((b) => b.type), usage: data.usage && { in: data.usage.input_tokens, out: data.usage.output_tokens } });
   } catch (e) {
     return json({ fallback: true, why: clip(e?.message, 200) }, 502);
   }
