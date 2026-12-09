@@ -432,6 +432,20 @@ const AFF={
 };
 /* ========================================================================== */
 const D=[
+ {c:"Staycation",t:"Royal Sonesta Kauaʻi kamaʻāina rate",p:"From $299",d:"Garden view rooms from $299 a night with free parking and a reduced resort fee. Use promo code KAMA and show Hawaiʻi ID.",w:"Līhuʻe · Kauaʻi",end:"",code:"KAMA",u:"https://www.sonesta.com/offers/kamaaina"},
+ {c:"Staycation",t:"Hilton Garden Inn Wailua Bay kamaʻāina",p:"Up to 25% off",d:"Up to 25% off the best rate on select dates. Book by Dec 31 and show Hawaiʻi ID at check-in.",w:"Wailua · Kapaʻa · Kauaʻi",end:"2026-12-31",u:"https://www.hilton.com/en/hotels/lihwbgi-hilton-garden-inn-kauai-wailua-bay/offers/hawaii-resident-rate-2000000990/"},
+ {c:"Staycation",t:"Plantation Hale kamaʻāina rate",p:"25% off",d:"25% off your stay, the $30 daily amenity fee waived, plus early check-in and late check-out when available.",w:"Kapaʻa · Kauaʻi",end:"",u:"https://www.plantation-hale.com/offers/kamaaina-rate/"},
+ {c:"Staycation",t:"Kauai Shores Hotel kamaʻāina rate",p:"15% off",d:"15% off the best rate for Hawaiʻi residents with a valid state ID at check-in.",w:"Kapaʻa · Kauaʻi",end:"2026-12-31",u:"https://www.kauaishoreshotel.com/specials"},
+ {c:"Staycation",t:"Sheraton Kauai Coconut Beach kamaʻāina",p:"From $259",d:"Resident rates as low as $259 a night with Marriott promo code Z43.",w:"Kapaʻa · Kauaʻi",end:"",code:"Z43",u:"https://royalcoconutcoast.com/kamaaina-specials/"},
+ {c:"Staycation",t:"Grand Hyatt Kauai kamaʻāina rate",p:"Up to 50% off",d:"Up to 50% off rates plus 15% off food, spa treatments and products for Hawaiʻi residents.",w:"Kōloa · Poʻipū · Kauaʻi",end:"",u:"https://hawaiitravelsecrets.com/kamaaina/"},
+ {c:"Staycation",t:"Koloa Landing kamaʻāina rate",p:"30% off",d:"30% off nightly rates for Hawaiʻi residents.",w:"Kōloa · Poʻipū · Kauaʻi",end:"",u:"https://hawaiitravelsecrets.com/kamaaina/"},
+ {c:"Food",t:"Common Ground farm dinner kamaʻāina",p:"33% off",d:"Four-course, all-local farm dinner, weekdays at 7 PM: $97.15 for kamaʻāina instead of $145. Use code kamaaina33 and bring Hawaiʻi ID.",w:"Kīlauea, near Princeville · Kauaʻi",end:"",code:"kamaaina33",u:"https://commongroundkauai.com/kamaaina-dinner-rate-discount/"},
+ {c:"Food",t:"Jo2 early bird prix fixe",p:"$35 3 courses",d:"Early bird three-course prix fixe dinner for $35, 5–6 PM. Open Tuesday–Saturday.",w:"Kapaʻa · Kauaʻi",end:"",u:"https://hawaiiislander.com/where-to-find-the-best-happy-hour-on-kauais-central-coast/"},
+ {c:"Food",t:"Duke's Kauaʻi happy hour",p:"Happy hour",d:"Beachfront happy hour daily 3:30–5:30 PM at the Marriott on Kalapakī Bay.",w:"Līhuʻe · Kauaʻi",end:"",u:"https://alohacalendar.com/happy-hours"},
+ {c:"Food",t:"Lava's on Poipu Beach happy hour",p:"$4 beers",d:"Daily 3–5 PM: $3 off specialty cocktails and $4 16 oz beers, steps from Poʻipū Beach.",w:"Poʻipū · Kauaʻi",end:"",u:"https://localgetaways.com/hawaii/best-happy-hour-on-kauai/"},
+ {c:"Food",t:"Brennecke's Beach Broiler happy hour",p:"Happy hour",d:"Oceanfront happy hour Tuesday–Saturday 3–5 PM.",w:"Poʻipū · Kauaʻi",end:"",u:"https://localgetaways.com/hawaii/best-happy-hour-on-kauai/"},
+ {c:"Fun",t:"Captain Andy's kamaʻāina discount",p:"20% off",d:"20% off sailing tours for Hawaiʻi residents with ID.",w:"Kauaʻi · Līhuʻe",end:"",u:"https://hawaiitravelsecrets.com/kamaaina/"},
+ {c:"Fun",t:"Blue Dolphin Charters kamaʻāina",p:"Up to 20% off",d:"20% off for Kauaʻi residents and 15% off for neighbor-island kamaʻāina.",w:"Kauaʻi · Līhuʻe",end:"",u:"https://hawaiitravelsecrets.com/kamaaina/"},
  {c:"Staycation",t:"Grand Wailea kamaʻāina offer",p:"25% off rooms",d:"Hawaiʻi residents get 25% off the best rate with plan code KAM, plus 20% off at all Grand Wailea restaurants and 10% off Kilolani Spa.",w:"Wailea · Maui",end:"",code:"KAM",u:"https://www.grandwailea.com/grand-wailea-offers/kamaaina"},
  {c:"Food",t:"Sea House kamaʻāina discount",p:"15% off",d:"15% off for kamaʻāina. Show your server your Hawaiʻi driver's license.",w:"Kapalua · West Maui",end:"",u:"https://www.mauinuifirst.com/mauinuifirst/eat-local"},
  {c:"Food",t:"Mala Ocean Tavern kamaʻāina discount",p:"20% off",d:"20% off restaurant-wide with a valid Hawaiʻi ID.",w:"Lahaina · Maui",end:"",u:"https://mauihappyhours.net/search/kama+aina/"},
@@ -655,7 +669,7 @@ function locate(x){
  CITYIDX.forEach(c=>{if(c.k.length>3&&new RegExp("\\b"+c.k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b").test(w))L.push(c)});
  Object.entries(ALIAS).forEach(([k,v])=>{if(w.includes(k)){if(v[0]==="*")L.push({is:v.slice(1),ar:null,city:null});else L.push(CITYIDX.find(c=>c.city===v))}});
  x.loc=L.filter(Boolean);
- x.sw=!x.loc.length||/statewide|online|app|all |stations|dealers|any |where 5g|mainland/.test(w);
+ x.sw=!x.loc.length||/statewide|online|\bapps?\b|\ball\s|stations|dealers|\bany\b|where 5g|mainland/.test(w);
 }
 D.forEach(locate);
 let LOC={is:"",ar:"",city:""};try{LOC=Object.assign(LOC,JSON.parse(localStorage.getItem("hdb-loc")||"{}"))}catch(e){}
@@ -828,7 +842,8 @@ function search(q){
     if(s>0&&x.fav)s+=.25;
     return{x,s}}).filter(o=>o.s>0);
   sc.sort((a,b)=>b.s-a.s||((a.x.days??999)-(b.x.days??999)));
-  return sc.slice(0,12).map(o=>o.x);
+  const top=sc.length?sc[0].s:0;
+  return sc.filter(o=>o.s>=top*.3).slice(0,12).map(o=>o.x);
 }
 const log=$("kaiLog"),inp=$("kaiIn"),hist=[];let busy=false;
 const scroll=()=>{log.scrollTop=log.scrollHeight};
