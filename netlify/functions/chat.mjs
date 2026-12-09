@@ -88,7 +88,11 @@ Rules:
         messages: [{ role: "user", content: user }],
       }),
     });
-    if (!r.ok) return json({ fallback: true }, 502);
+    if (!r.ok) {
+      let why = "";
+      try { const e = await r.json(); why = clip(`${e?.error?.type || ""}: ${e?.error?.message || ""}`, 200); } catch {}
+      return json({ fallback: true, status: r.status, why }, 502);
+    }
     const data = await r.json();
     let text = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("").trim();
     let ids = [];
@@ -99,7 +103,7 @@ Rules:
     }
     if (!text) return json({ fallback: true }, 502);
     return json({ reply: text.slice(0, 1200), ids: [...new Set(ids)].slice(0, 4) });
-  } catch {
-    return json({ fallback: true }, 502);
+  } catch (e) {
+    return json({ fallback: true, why: clip(e?.message, 200) }, 502);
   }
 };
