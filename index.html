@@ -432,6 +432,13 @@ const AFF={
 };
 /* ========================================================================== */
 const D=[
+ {c:"Food",t:"Chili's happy hour",p:"$8.08 menu",d:"Everything on the happy hour menu is $8.08, Monday–Friday 2–5 PM. Monthly margarita special all day.",w:"Waikele · Kapolei · Pearlridge · Mililani · Kāhala",end:"",u:"https://www.chilis808.com/"},
+ {c:"Food",t:"The LookOut happy hour",p:"Happy hour",d:"Waterfront happy hour specials with sunset views and live music. Open to the public Thursday–Sunday; check hours before you go.",w:"Hoakalei · ʻEwa Beach",end:"",u:"https://www.yelp.com/biz/the-lookout-food-and-drink-ewa-beach-2"},
+ {c:"Food",t:"Fairway Tavern happy hour",p:"Happy hour",d:"Happy hour specials at the new tavern on the city's ʻEwa Villages golf course. Opens 7 AM; ask for happy hour times.",w:"ʻEwa Villages · ʻEwa Beach",end:"",u:"https://www.yelp.com/search?find_desc=Best+Happy+Hour&find_loc=Ewa%2C+HI"},
+ {c:"Fun",t:"360° Ewa Beach CC tee-time deals",p:"Up to 50% off",d:"Up to 50% off last-minute tee times, plus twilight specials and restaurant happy hour. Sign up for their emails for more.",w:"ʻEwa Beach",end:"",u:"https://360ewabeachcc.com/"},
+ {c:"Fashion",t:"Waikele Outlets VIP member deals",p:"Up to 15% off",d:"Free Simon VIP sign-up unlocks member coupons, like 15% off $75+ at Vans Outlet and 15% off $100 at Kipling.",w:"Waikele Premium Outlets · Waipahu",end:"",u:"https://www.premiumoutlets.com/outlet/waikele"},
+ {c:"Food",t:"A & G Bar & Grill lunch specials",p:"Lunch specials",d:"Cheap daily lunch plate specials. Ask what today's is.",w:"Pacific Shopping Mall · Nānākuli",end:"",u:"https://www.yelp.com/search?find_desc=Lunch+Specials&find_loc=Waianae,+HI+96792"},
+ {c:"Food",t:"808 Xpress Kitchen certificate",p:"$10 off $20+",d:"Restaurant.com certificates: $10 off $20+, $15 off $30+ or $25 off $50+. Buy the certificate first and check its rules.",w:"Waiʻanae",end:"",u:"https://www.restaurant.com/best-restaurant-deals-near-waianae-hi-us"},
  {fav:1,c:"Food",t:"Monkeypod Kitchen happy hour",p:"½ off apps",d:"Happy hour every day 3:30–5 PM with half-off appetizers. Not on select holidays.",w:"Ko Olina · Kapolei",end:"",u:"https://www.monkeypodkitchen.com/"},
  {c:"Food",t:"Cheesecake Factory happy hour",p:"Happy hour",d:"Food and drink specials in the bar area, Monday–Friday 4–6 PM.",w:"Ka Makana Aliʻi · Kapolei",end:"",u:"https://locations.thecheesecakefactory.com/hi/kapolei-202.html"},
  {fav:1,c:"Food",t:"Moani Island Bistro happy hour",p:"Happy hour",d:"Daily happy hour 3–5 PM, with live music every night. Locally owned.",w:"Ka Makana Aliʻi · Kapolei",end:"",u:"https://www.moanikapolei.com/"},
@@ -774,12 +781,25 @@ const STOP=new Set("a an and any are at be best can cheap cheapest da deal deals
 const stem=w=>w.length>4&&w.endsWith("s")?w.slice(0,-1):w;
 const toks=q=>norm(q).split(/[^a-z0-9$]+/).filter(w=>w.length>1&&!STOP.has(w)).map(stem);
 const HAY=new Map(live.map(x=>[x,{all:norm([x.t,x.d,x.w,x.c,x.p,x.code||""].join(" ")),t:norm(x.t)}]));
+const CITYK=[...CITYIDX].sort((a,b)=>b.k.length-a.k.length);
+function placesIn(q){
+  let t=" "+norm(q).replace(/[^a-z0-9 ]+/g," ")+" ";const hit=[];
+  CITYK.forEach(c=>{const first=c.k.split(" ")[0];
+    const re=new RegExp(" "+c.k.replace(/[^a-z0-9 ]/g,"")+" ");
+    const re1=c.k.includes(" ")&&first.length>=3&&!["pearl","waimea","hawaii","lanai"].includes(first)?new RegExp(" "+first+" "):null;
+    if(re.test(t)){hit.push(c);t=t.replace(re," ")}else if(re1&&re1.test(t)){hit.push(c);t=t.replace(re1," ")}});
+  return{hit,rest:t};
+}
 function search(q){
-  const ws=toks(q),want=new Set(ws.flatMap(w=>SYN[w]||[])),places=ws.filter(w=>w.length>3&&CITYIDX.some(c=>c.k.split(/\s+/).includes(w))),soon=/\b(soon|week|today|tonight|ending|expir|last chance)/i.test(q);
+  const P=placesIn(q),cities=P.hit.map(c=>c.city),areas=P.hit.map(c=>c.ar);q=P.rest;
+  const ws=toks(q),want=new Set(ws.flatMap(w=>SYN[w]||[])),soon=/\b(soon|week|today|tonight|ending|expir|last chance)/i.test(q);
   const sc=live.map(x=>{const h=HAY.get(x);let s=0;
     ws.forEach(w=>{if(h.t.includes(w))s+=3;else if(h.all.includes(w))s+=1.5;(SYN[w]||[]).forEach(c=>{if(c===x.c)s+=2.5});if(norm(x.c).startsWith(w))s+=2.5});
     if(want.size&&!want.has(x.c)&&!ws.some(w=>SYN[w]&&h.all.includes(w)))s*=.4;
-    if(places.length&&!places.some(w=>h.all.includes(w)))s*=x.sw?.7:.45;
+    if(cities.length){const L=x.loc||[];
+      if(L.some(l=>l&&cities.includes(l.city)))s+=s>0?2:(ws.length?0:2);
+      else if(L.some(l=>l&&areas.includes(l.ar)))s=s>0?s*.75:(ws.length?0:1);
+      else s*=x.sw?.6:.3;}
     if(soon&&x.days!==null&&x.days<=7)s+=ws.length?2:3;
     if(s>0&&LOC.is&&inLoc(x))s+=.75;
     if(s>0&&x.fav)s+=.25;
