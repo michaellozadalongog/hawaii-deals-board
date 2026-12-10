@@ -2,7 +2,7 @@
 import { getStore } from "@netlify/blobs";
 
 export const MAX_PER_OWNER = 3;            // active watches per shopper
-export const MAX_ACTIVE = Number(process.env.WATCH_MAX_ACTIVE || 40); // whole site, caps API cost
+export const MAX_ACTIVE = Number(process.env.WATCH_MAX_ACTIVE || 10); // whole site, caps API cost
 export const DAYS = 30;                    // a watch lasts this long
 export const EVERY_MS = 6 * 3600 * 1000;   // check every 6 hours
 export const MODEL = process.env.WATCH_MODEL || process.env.CHAT_MODEL || "claude-haiku-5-5";

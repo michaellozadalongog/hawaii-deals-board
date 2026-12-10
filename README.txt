@@ -97,5 +97,5 @@ PRICE WATCH (added Dec 9, 2026)
 - netlify/functions/watch.mjs = API at /api/watch. netlify/functions/watch-cron.mjs runs every 6 hours and
   starts netlify/functions/watch-check-background.mjs, which asks Claude (with web search) for current prices.
 - Data is stored in Netlify Blobs (store "price-watch"). Uses the same ANTHROPIC_API_KEY as Kai.
-- Cost cap: WATCH_MAX_ACTIVE env var (default 40 active watches site-wide). Each check is roughly 2-5 cents.
+- Cost cap: WATCH_MAX_ACTIVE env var (default 10 active watches site-wide). Each check is roughly 2-5 cents.
 - Web search must be allowed for your Anthropic org (Claude Console > Settings > Privacy / Web search).
