@@ -90,3 +90,12 @@ KAI DEALS CHAT (added Dec 8, 2026)
   Set a monthly spend limit in the Anthropic console.
 - Optional: CHAT_MODEL variable to change the model (default claude-haiku-5-5).
 - Kai only recommends deals that are on the board (the page sends it the top 12 matches).
+
+PRICE WATCH (added Dec 9, 2026)
+- Page: /watch.html (button "Price Watch" on the home page).
+- Shoppers enter an item, their target price and island. Max 3 active watches per shopper, each lasts 30 days.
+- netlify/functions/watch.mjs = API at /api/watch. netlify/functions/watch-cron.mjs runs every 6 hours and
+  starts netlify/functions/watch-check-background.mjs, which asks Claude (with web search) for current prices.
+- Data is stored in Netlify Blobs (store "price-watch"). Uses the same ANTHROPIC_API_KEY as Kai.
+- Cost cap: WATCH_MAX_ACTIVE env var (default 40 active watches site-wide). Each check is roughly 2-5 cents.
+- Web search must be allowed for your Anthropic org (Claude Console > Settings > Privacy / Web search).

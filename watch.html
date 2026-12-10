@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price Watch · Hawaiʻi Deals Board</title>
+<meta name="description" content="Tell us what you want to buy and the price you want to pay. We check the big stores that serve Hawaiʻi every 6 hours and show you when it hits your price.">
+<meta property="og:title" content="Price Watch · Hawaiʻi Deals Board">
+<meta property="og:description" content="Name your item and your price. We check Target, Walmart, Costco and more every 6 hours.">
+<meta property="og:image" content="https://hawaiidealsboard.com/og.png">
+<meta name="theme-color" content="#ff6a4d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7ec,#0d1b24);--ink:light-dark(#10232e,#f4ece2);--soft:light-dark(#4f5f68,#a9b6bd);--card:light-dark(#ffffff,#152733);--line:light-dark(#f0e2cf,#23394a);--coral:#ff6a4d;--gold:#ffc23d;--reef:#0b7f86;--good:light-dark(#0f7a3d,#5fd68e);--shadow:light-dark(0 10px 30px -12px rgba(120,60,20,.35),0 10px 30px -12px rgba(0,0,0,.6))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif}
+h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+a{color:var(--reef)}button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{background:linear-gradient(180deg,#ff5f6d,#ff8a4c 55%,#ffc23d);color:#fff;padding:28px max(5vw,16px) 36px}
+.top a.home{color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+.top h1{font-size:clamp(34px,6vw,58px);margin-top:14px;text-shadow:0 3px 0 rgba(120,30,20,.35)}
+.top p{max-width:56ch;margin:10px 0 0;font-weight:500;font-size:17px}
+main{max-width:860px;margin:0 auto;padding:0 max(4vw,16px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px;margin-top:-22px;position:relative}
+.card+.card,section .card{margin-top:18px}
+form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input,select{width:100%;min-height:48px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.go{grid-column:1/-1;min-height:52px;border:0;border-radius:14px;background:#10232e;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+:root .go{background:light-dark(#10232e,#ffc23d);color:light-dark(#fff,#10232e)}
+.go[disabled]{opacity:.6;cursor:wait}
+.fine{color:var(--soft);font-size:14px;margin:12px 0 0}
+.msg{margin-top:12px;font-weight:600}.msg.err{color:#c0392b}
+h2{font-size:26px;margin:34px 0 4px}
+.w{display:grid;gap:6px}
+.w-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.w-item{font-weight:700;font-size:19px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--line)}
+.pill.hit{background:var(--good);color:light-dark(#fff,#0d1b24)}
+.pill.wait{background:var(--gold);color:#10232e}
+.best{font-size:15px}.best b{font-size:22px}
+.offers{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.offers li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.offers .pr{font-weight:800;font-size:18px}.offers .pr.ok{color:var(--good)}
+.offers small{display:block;color:var(--soft)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.row a,.row button{min-height:40px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.empty{color:var(--soft)}
+@media(max-width:640px){form{grid-template-columns:minmax(0,1fr)}.offers li{grid-template-columns:auto minmax(0,1fr)}.offers li .st{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="/">← Hawaiʻi Deals Board</a>
+  <h1>Price Watch</h1>
+  <p>Tell us what you want and the price you want to pay. We check the big stores that serve Hawaiʻi every 6 hours and show you here when it hits your price.</p>
+</header>
+<main>
+  <div class="card">
+    <form id="f">
+      <div><label for="item">What do you want to buy?</label><input id="item" maxlength="140" placeholder="e.g. Room Essentials 5 shelf bookcase" required></div>
+      <div><label for="target">Your price ($)</label><input id="target" inputmode="decimal" placeholder="40" required></div>
+      <div><label for="island">Island</label><select id="island"><option>Oʻahu</option><option>Maui</option><option>Hawaiʻi Island</option><option>Kauaʻi</option><option>Molokaʻi</option><option>Lānaʻi</option></select></div>
+      <button class="go" id="go" type="submit">Start watching</button>
+    </form>
+    <p class="fine">Up to 3 items at a time, each watched for 30 days. We check Target, Walmart, Costco, Sam's Club, Best Buy, Home Depot, Lowe's, Macy's, Longs and more using public web prices, so always confirm on the store's page before you buy. Bookmark this page to come back.</p>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  </div>
+  <section aria-labelledby="mine"><h2 id="mine">Your watches</h2><div id="list"><p class="empty">Nothing yet. Add an item above.</p></div></section>
+</main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const API="/api/watch";
+let owner="";try{owner=localStorage.getItem("hdb_owner")||"";if(!owner){owner=crypto.randomUUID();localStorage.setItem("hdb_owner",owner)}}catch(e){owner=owner||crypto.randomUUID()}
+let ids=new URLSearchParams(location.search).get("id");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+Number(n).toFixed(2);
+const when=t=>t?new Date(t).toLocaleString("en-US",{timeZone:"Pacific/Honolulu",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
+let mine=[];
+
+function card(w){
+  const hit=w.best&&w.best.price<=w.target;
+  const pill=w.status==="stopped"?'<span class="pill">Stopped</span>':w.status==="expired"?'<span class="pill">Ended</span>':hit?'<span class="pill hit">Hit your price!</span>':!w.lastChecked?'<span class="pill wait">First check running…</span>':'<span class="pill">Watching</span>';
+  const best=w.best?`<div class="best">Best price now: <b>${money(w.best.price)}</b> at ${esc(w.best.store)} · your price ${money(w.target)}</div>`:(w.lastChecked?`<div class="best">No reliable prices found yet. Your price ${money(w.target)}.</div>`:`<div class="best">Your price ${money(w.target)}. Results show here in a minute or two.</div>`);
+  const offers=(w.offers||[]).map(o=>`<li><span class="pr ${o.price<=w.target?"ok":""}">${money(o.price)}</span><span><b>${esc(o.store)}</b> · ${esc(o.product)}<small>${esc(o.pickup)}${o.note?" · "+esc(o.note):""}</small></span><span class="st">${o.url?`<a href="${esc(o.url)}" target="_blank" rel="noopener nofollow">View</a>`:""}</span></li>`).join("");
+  const meta=w.lastChecked?`Checked ${when(w.lastChecked)}${w.status==="watching"?` · next around ${when(w.nextCheck)}`:""} · watching until ${when(w.expires)}`:"";
+  const err=w.error?`<p class="fine">Last check hit a snag, we'll retry next round.</p>`:"";
+  return `<div class="card w" data-id="${esc(w.id)}"><div class="w-head"><span class="w-item">${esc(w.item)}</span>${pill}</div>${best}${w.summary?`<p class="fine" style="margin:0">${esc(w.summary)}</p>`:""}${offers?`<ul class="offers">${offers}</ul>`:""}<p class="fine" style="margin:4px 0 0">${meta}</p>${err}<div class="row"><a href="/watch.html?id=${esc(w.id)}">Share link</a>${w.status==="watching"&&mine.some(m=>m.id===w.id)?`<button data-stop="${esc(w.id)}">Stop watching</button>`:""}</div></div>`;
+}
+
+async function load(){
+  try{
+    if(ids){const r=await fetch(API+"?id="+encodeURIComponent(ids));const w=await r.json();const m=await (await fetch(API+"?owner="+encodeURIComponent(owner))).json();mine=m.watches||[];$("#list").innerHTML=r.ok?card(w):'<p class="empty">That watch wasn\'t found.</p>';return w}
+    const r=await fetch(API+"?owner="+encodeURIComponent(owner));const d=await r.json();mine=d.watches||[];
+    $("#list").innerHTML=mine.length?mine.map(card).join(""):'<p class="empty">Nothing yet. Add an item above.</p>';
+    return mine;
+  }catch(e){$("#list").innerHTML='<p class="empty">Couldn\'t load your watches. Refresh to try again.</p>'}
+}
+function poll(){load().then(x=>{const arr=Array.isArray(x)?x:x?[x]:[];if(arr.some(w=>w.status==="watching"&&!w.lastChecked||w.status==="checking"))setTimeout(poll,15000)})}
+
+$("#f").addEventListener("submit",async e=>{
+  e.preventDefault();const b=$("#go");b.disabled=true;$("#msg").className="msg";$("#msg").textContent="Adding…";
+  try{
+    const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({item:$("#item").value,target:$("#target").value,island:$("#island").value,owner})});
+    const d=await r.json();
+    if(!r.ok){$("#msg").className="msg err";$("#msg").textContent=d.error||"Something went wrong. Try again.";}
+    else{$("#msg").textContent="Watching! First prices show up in a minute or two.";$("#f").reset();if(ids){ids=null;history.replaceState(null,"","/watch.html")}setTimeout(poll,800)}
+  }catch(err){$("#msg").className="msg err";$("#msg").textContent="Couldn't reach the server. Try again."}
+  b.disabled=false;
+});
+$("#list").addEventListener("click",async e=>{
+  const id=e.target.dataset&&e.target.dataset.stop;if(!id)return;
+  await fetch(API+"?id="+encodeURIComponent(id)+"&owner="+encodeURIComponent(owner),{method:"DELETE"});load();
+});
+poll();
+})();
+</script>
+</body>
+</html>

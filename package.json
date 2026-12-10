@@ -1,0 +1,7 @@
+{
+  "name": "hawaii-deals-board",
+  "private": true,
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}
