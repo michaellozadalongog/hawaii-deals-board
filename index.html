@@ -88,16 +88,18 @@ a{color:var(--reef)}button,input,select{font:inherit;font-size:16px}
   <div class="wrap">
     <div>
       <h1>Hawaiʻi Deals Board<small>Kamaʻāina hookups, all in one place</small></h1>
-      <p>Delivery apps, rides, gigs, gas, fashion, flights, cars, phone plans, food and free stuff around the islands. Checked and updated weekly. Local business? Get your deal in front of shoppers.</p>
-      <div class="ctas"><a class="cta1" href="#deals">Browse deals</a><a class="cta2" href="/watch.html">Price Watch</a><a class="cta2" href="#drop">Get weekly deals</a><a class="cta2" href="#biz">Advertise with us</a></div>
+      <p>Food, gas, delivery codes, flights, fashion and free stuff around the islands, checked weekly.</p>
+      <div class="ctas"><a class="cta1" href="#deals">Browse deals</a><a class="cta2" href="/watch.html">Price Watch</a></div>
+      <p class="sublinks"><a href="#drop">Get weekly deals</a> · <a href="#biz">List your business free</a></p>
       <span class="checked">By West Oahu Digital · checked Dec 4, 2026</span>
     </div>
-    <div class="stickers" aria-label="Deal counts">
-      <div class="stk" style="--r:-4deg;--c:#ff6a4d"><b id="nLive">0</b><small>live deals</small></div>
-      <div class="stk" style="--r:3deg;--c:#d9480f"><b id="nSoon">0</b><small>ending in 7 days</small></div>
-      <div class="stk" style="--r:2deg;--c:#0b7f86"><b id="nCode">0</b><small>promo codes</small></div>
-      <div class="stk" style="--r:-2deg;--c:#16a34a"><b id="nCats">0</b><small>categories</small></div>
-    </div>
+    <ul class="stats" aria-label="Deal counts">
+      <li><b id="nLive">0</b> live deals</li>
+      <li><b id="nSoon">0</b> ending this week</li>
+      <li><b id="nCode">0</b> promo codes</li>
+      <li><b id="nCats">0</b> categories</li>
+    </ul>
+  </div>
   </div>
 </header>
 
@@ -186,43 +188,7 @@ a{color:var(--reef)}button,input,select{font:inherit;font-size:16px}
 .fl .ic2 input{width:18px;height:18px;min-height:0;padding:0;flex:none;accent-color:var(--coral)}
 @media(max-width:860px){.drop .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band drop" id="drop" aria-labelledby="dropT">
-  <div class="wrap">
-    <div>
-      <h2 id="dropT">Get the weekly deals drop</h2>
-      <p class="lead">One message a week with the best new kamaʻāina deals, codes and free events, picked for your side of the island. Free. Stop anytime.</p>
-    </div>
-    <div class="fbox">
-      <form name="deals-drop" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" id="dropForm">
-        <input type="hidden" name="form-name" value="deals-drop">
-        <p class="hp"><label>Leave blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <div class="frow">
-          <label class="fl">Phone or email<input name="contact" required placeholder="808-555-1234 or you@email.com"></label>
-          <label class="fl">Your area<select name="area" required><option value="">Choose…</option><option>West Side (Kapolei / ʻEwa / Makakilo)</option><option>Waiʻanae Coast</option><option>Central (Mililani / Wahiawā / Waipahu)</option><option>Pearl City / ʻAiea</option><option>Honolulu / Waikīkī</option><option>East (Hawaiʻi Kai / Kāhala)</option><option>Windward (Kailua / Kāneʻohe)</option><option>North Shore</option><option>Neighbor island</option></select></label>
-        </div>
-        <div class="fl">What do you want? <small>(optional)</small><div class="ints"><label class="ic2"><input type="checkbox" name="interests" value="Food"> Food</label><label class="ic2"><input type="checkbox" name="interests" value="Gas"> Gas</label><label class="ic2"><input type="checkbox" name="interests" value="Delivery apps"> Delivery apps</label><label class="ic2"><input type="checkbox" name="interests" value="Military"> Military</label><label class="ic2"><input type="checkbox" name="interests" value="Free events"> Free events</label><label class="ic2"><input type="checkbox" name="interests" value="Fashion"> Fashion</label><label class="ic2"><input type="checkbox" name="interests" value="Travel"> Travel</label></div></div>
-        <label class="chk"><input type="checkbox" name="consent" value="yes" required> Yes, send me the weekly Hawaiʻi Deals Board deals drop by text or email at the contact above. Texts are recurring marketing messages that may be sent by automated means, about 4 per month. Consent is not a condition of any purchase. Msg &amp; data rates may apply. Reply STOP to cancel or HELP for help; every email has an unsubscribe link. See our <a href="/privacy.html">Privacy Policy</a> and <a href="/terms.html">Terms</a>.</label>
-        <button class="send" type="submit">Sign me up</button>
-        <p class="fmsg" role="status"></p>
-      </form>
-      <div class="done" id="dDone" hidden data-ok="You're in!" data-okp="Look out for your first deals drop this week. Mahalo!"><h3></h3><p></p><pre class="pv" hidden></pre><button class="send cpy" type="button">Copy it</button></div>
-    </div>
-  </div>
-</section>
 
-<section class="band how" id="how" aria-labelledby="howT">
-  <div class="wrap">
-    <div class="head"><div><h2 id="howT" style="font-size:clamp(26px,3.4vw,38px)">List your deal for FREE</h2><p>Local businesses post deals here at no cost. No contracts, no fees.</p></div></div>
-    <div class="cols">
-      <div class="hbox"><h3>How it works</h3><ol class="steps">
-        <li><i>1</i><div><b>Send us your deal</b><span>Kamaʻāina discount, special, happy hour, new opening: anything.</span></div></li>
-        <li><i>2</i><div><b>We put it on the board</b><span>In its category, searchable, and shareable by everyone who visits.</span></div></li>
-        <li><i>3</i><div><b>We count every view</b><span>A view is counted when your deal is on someone's screen. You get a free monthly report of views and clicks.</span></div></li>
-      </ol></div>
-      <div class="hbox b"><h3>What you get, free</h3><ul class="steps" id="rateList"></ul><a class="go" href="#biz">Get started</a></div>
-    </div>
-  </div>
-</section>
 
 <nav class="bar" aria-label="Search and sort">
   <div class="wrap">
@@ -263,9 +229,9 @@ a{color:var(--reef)}button,input,select{font:inherit;font-size:16px}
 </style>
 <main class="band" id="deals">
   <div class="wrap">
-    <p class="note"><span id="affNote" hidden>Some links are affiliate or referral links, so we may earn a commission at no extra cost to you. </span>★ Local fave = a local business with 100+ Google reviews (checked Dec 4, 2026). Prices and dates come from the linked sources as of Dec 4, 2026. Restrictions, blackout dates and availability apply. Bring your Hawaiʻi ID for kamaʻāina rates. Promo codes may only work on some accounts.</p>
     <div class="grid" id="grid" aria-live="polite"></div>
     <div style="text-align:center;margin-top:26px"><button class="more" id="more" hidden>Show more deals</button></div>
+    <p class="note"><span id="affNote" hidden>Some links are affiliate or referral links, so we may earn a commission at no extra cost to you. </span>★ Local fave = a local business with 100+ Google reviews (checked Dec 4, 2026). Prices and dates come from the linked sources as of Dec 4, 2026. Restrictions, blackout dates and availability apply. Bring your Hawaiʻi ID for kamaʻāina rates. Promo codes may only work on some accounts.</p>
   </div>
 </main>
 
@@ -310,6 +276,32 @@ a{color:var(--reef)}button,input,select{font:inherit;font-size:16px}
 @media(max-width:860px){.biz .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.frow,.plans{grid-template-columns:minmax(0,1fr)}}
 </style>
+<section class="band gone"><div class="wrap"><details id="goneBox"><summary>Just missed: expired deals (<span id="nGone">0</span>)</summary><div class="grid" id="goneGrid"></div></details></div></section>
+
+<section class="band drop" id="drop" aria-labelledby="dropT">
+  <div class="wrap">
+    <div>
+      <h2 id="dropT">Get the weekly deals drop</h2>
+      <p class="lead">One message a week with the best new kamaʻāina deals, codes and free events, picked for your side of the island. Free. Stop anytime.</p>
+    </div>
+    <div class="fbox">
+      <form name="deals-drop" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" id="dropForm">
+        <input type="hidden" name="form-name" value="deals-drop">
+        <p class="hp"><label>Leave blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="frow">
+          <label class="fl">Phone or email<input name="contact" required placeholder="808-555-1234 or you@email.com"></label>
+          <label class="fl">Your area<select name="area" required><option value="">Choose…</option><option>West Side (Kapolei / ʻEwa / Makakilo)</option><option>Waiʻanae Coast</option><option>Central (Mililani / Wahiawā / Waipahu)</option><option>Pearl City / ʻAiea</option><option>Honolulu / Waikīkī</option><option>East (Hawaiʻi Kai / Kāhala)</option><option>Windward (Kailua / Kāneʻohe)</option><option>North Shore</option><option>Neighbor island</option></select></label>
+        </div>
+        <div class="fl">What do you want? <small>(optional)</small><div class="ints"><label class="ic2"><input type="checkbox" name="interests" value="Food"> Food</label><label class="ic2"><input type="checkbox" name="interests" value="Gas"> Gas</label><label class="ic2"><input type="checkbox" name="interests" value="Delivery apps"> Delivery apps</label><label class="ic2"><input type="checkbox" name="interests" value="Military"> Military</label><label class="ic2"><input type="checkbox" name="interests" value="Free events"> Free events</label><label class="ic2"><input type="checkbox" name="interests" value="Fashion"> Fashion</label><label class="ic2"><input type="checkbox" name="interests" value="Travel"> Travel</label></div></div>
+        <label class="chk"><input type="checkbox" name="consent" value="yes" required> Yes, send me the weekly Hawaiʻi Deals Board deals drop by text or email at the contact above. Texts are recurring marketing messages that may be sent by automated means, about 4 per month. Consent is not a condition of any purchase. Msg &amp; data rates may apply. Reply STOP to cancel or HELP for help; every email has an unsubscribe link. See our <a href="/privacy.html">Privacy Policy</a> and <a href="/terms.html">Terms</a>.</label>
+        <button class="send" type="submit">Sign me up</button>
+        <p class="fmsg" role="status"></p>
+      </form>
+      <div class="done" id="dDone" hidden data-ok="You're in!" data-okp="Look out for your first deals drop this week. Mahalo!"><h3></h3><p></p><pre class="pv" hidden></pre><button class="send cpy" type="button">Copy it</button></div>
+    </div>
+  </div>
+</section>
+
 <section class="band biz" id="biz" aria-labelledby="bizT">
   <div class="wrap">
     <div>
@@ -355,10 +347,9 @@ a{color:var(--reef)}button,input,select{font:inherit;font-size:16px}
 </section>
 
 
-<section class="band gone"><div class="wrap"><details id="goneBox"><summary>Just missed: expired deals (<span id="nGone">0</span>)</summary><div class="grid" id="goneGrid"></div></details></div></section>
 <footer class="foot band"><div class="wrap">
   <strong>Hawaiʻi Deals Board is operated by West Oahu Digital, Kapolei, Hawaiʻi.</strong>
-  <span>Businesses: <a href="#biz" style="color:#ffc23d">list your deal here</a>. It's free.</span>
+  <span><a href="#drop" style="color:#ffc23d">Get the weekly deals drop</a> · Businesses: <a href="#biz" style="color:#ffc23d">list your deal here</a>. It's free.</span>
   <span>Call or text <a href="tel:+18083649303" style="color:#ffc23d">(808) 364-9303</a> · <a href="mailto:westoahudigital@gmail.com" style="color:#ffc23d">westoahudigital@gmail.com</a> · <a href="https://westoahudigital.netlify.app/" style="color:#ffc23d">westoahudigital.netlify.app</a></span>
   <span class="socs" id="socs"></span>
   <span>Not affiliated with any business listed unless marked Sponsored. Brand names and logos belong to their owners. Deals change fast, so always check the source link first.</span>
@@ -404,6 +395,84 @@ a{color:var(--reef)}button,input,select{font:inherit;font-size:16px}
   <p class="kai-note">Kai only knows deals on this board. Always check details with the store. <a href="/privacy.html#chat">Privacy</a></p>
 </section>
 
+<style>
+/* CLEAN UI (Dec 11, 2026): calmer, flatter, fewer competing elements. Overrides the styles above. */
+h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
+.band{padding:clamp(24px,3.5vw,44px) max(5vw,16px)}
+.hot h2,.cats h2,.drop h2,.biz h2{font-size:clamp(22px,2.6vw,30px)}
+.head{margin-bottom:12px}.head p{font-size:15px}
+/* hero */
+.hero{min-height:0;align-items:center}
+.hero .wrap{grid-template-columns:minmax(0,1fr);padding-bottom:clamp(60px,9vw,120px)}
+.hero h1{font-size:clamp(36px,5.2vw,62px);text-shadow:0 2px 0 rgba(120,30,20,.25)}
+.hero h1 small{font-size:clamp(17px,2vw,21px);margin-top:10px}
+.hero p{font-size:17px;max-width:46ch}
+.ctas{margin-top:18px}.ctas a{min-height:46px;border-radius:12px}
+.cta1,.cta2{box-shadow:none}
+.sublinks{margin:12px 0 0!important;font-size:15px!important}.sublinks a{color:#fff;font-weight:700}
+.checked{background:none;color:#fff;padding:0;margin-top:10px;font-weight:600;font-size:13px;opacity:.9;text-shadow:0 1px 2px rgba(100,30,10,.35)}
+.stats{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.stats li{background:rgba(255,255,255,.92);color:#10232e;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.stats b{color:#c2410c;font-weight:800}
+@media(max-width:760px){.scene{opacity:.55}.stats li{font-size:13px;padding:5px 11px}}
+/* ending soon */
+.hc{min-height:0;border-radius:16px;box-shadow:none;background:var(--c,#ff6a4d)}
+.hc .cd{font:800 30px/1 Outfit,sans-serif}
+.navs button{border-width:1px;border-color:var(--line);width:40px;height:40px}
+/* location + categories */
+.locrow{background:none;border:0;padding:0;margin-bottom:22px;gap:8px}
+.locl{flex:0 0 auto;font-weight:700;font-size:15px}
+.favt{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.favt input{accent-color:var(--coral)}
+.sel,.search{border-width:1px}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px}
+.tile{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:8px 12px 8px 8px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.tile:hover{transform:none;box-shadow:inset 0 0 0 1px var(--c)}
+.tile .ic{width:30px;height:30px;border-radius:8px;flex:none}.tile .ic svg{width:17px;height:17px}
+.tile b{font-size:14px;font-weight:600;flex:1}
+.tile span.n{position:static;font-size:12px;font-weight:600}
+.tile[aria-pressed=true]{box-shadow:none}
+@media(max-width:600px){
+ .tiles{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+ .tiles::-webkit-scrollbar{display:none}
+ .tile{flex:none;min-height:44px;padding:6px 12px 6px 6px;border-radius:999px}
+ .tile .ic{width:30px;height:30px;border-radius:50%}.tile b{font-size:14px;white-space:nowrap}.tile span.n{top:auto;right:auto}
+}
+/* search bar */
+.bar{border-block:1px solid var(--line)}
+/* deal cards */
+.grid{gap:16px}
+.card{border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);padding-bottom:16px}
+.card:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 50%,var(--line)),0 8px 24px -16px rgba(0,0,0,.35)}
+.ct{background:none;border-bottom:0;padding:16px 18px 0}
+.ct .ic{width:28px;height:28px;border-radius:8px}.ct .ic svg{width:16px;height:16px}
+.price{position:static;transform:none;align-self:flex-start;margin:12px 18px 0;max-width:calc(100% - 36px);background:color-mix(in srgb,var(--gold) 30%,var(--card));color:var(--ink);font:800 17px/1.2 Outfit,sans-serif;padding:6px 12px;border-radius:8px;box-shadow:none}
+.price::before{display:none}
+.cb{padding-top:10px}
+.cb h3{font-size:19px;font-weight:700}
+.code{border-width:1px;border-style:dashed}
+.pill{font-size:12px;padding:4px 10px}
+.acts button.get,.acts a.go2,.btn,.send{background:var(--coral);box-shadow:none}
+.acts a,.acts button.side{border-width:1px}
+.more{border-width:1px}
+.gone summary{font:700 20px/1.2 Outfit,sans-serif}
+.gone{border-top:1px solid var(--line)}
+/* sign-up + business */
+.drop{background:light-dark(#fff0e6,#1b2a34);color:var(--ink)}
+.drop h2{color:var(--ink)}.drop .lead{color:var(--soft)}
+.drop .fbox,.fbox{box-shadow:inset 0 0 0 1px var(--line);border-radius:16px}
+.biz{background:#10232e}
+.ic2,.plans label,.fl input,.fl select,.fl textarea{border-width:1px}
+.foot strong{font:700 18px/1.2 Outfit,sans-serif}
+.done h3{font:700 24px/1.2 Outfit,sans-serif}
+.kai-btn{box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+.kai-hd{background:var(--coral);color:#fff}.kai-hd b{font:800 20px/1 Outfit,sans-serif}.kai-x{background:rgba(255,255,255,.25);color:#fff}
+@media(max-width:760px){.hero .wrap{padding-bottom:56px}}
+@media(max-width:600px){.bar .wrap{gap:8px}.bar .search{flex:1 1 100%}.bar .favt,.bar .sel{flex:1 1 0;justify-content:center;font-size:15px}.now{min-height:0;flex:1 1 100%}}
+.note{margin:22px 0 0;font-size:12px}
+.chk{display:block;position:relative;padding-left:32px}.chk input{position:absolute;left:0;top:2px;margin:0}
+.drop .wrap{align-items:start}
+</style>
 <script>
 {
 /* ===================== WEST OAHU DIGITAL SOCIALS =====================
@@ -742,7 +811,7 @@ const card=x=>`<article class="card" data-v="${x.i}" style="--c:${C[x.c]||C.All}
 const disc=x=>`${x.t} — ${x.p}\n${x.d}\n${x.code?`Code: ${x.code}\n`:""}${x.w}${x.days===null?"":` · until ${fmt(pd(x.end))}`}\n${link(x)}`;
 
 const hot=live.filter(x=>x.days!==null&&x.days<=31).sort((a,b)=>a.days-b.days).slice(0,10);
-$("rail").innerHTML=hot.map(x=>`<div class="hc" data-v="${x.i}" style="--c:${C[x.c]}"><div class="cd">${x.days===0?"Today":x.days}<small>${x.days===0?"last day":x.days===1?"day left":"days left"}</small></div><span class="pp">${esc(x.p)}</span><h3>${esc(x.t)}</h3><button class="side" data-i="${x.i}" aria-label="Copy deal" title="Copy deal">${CP}</button><a class="hget" data-k="${x.i}" href="${esc(link(x))}" target="_blank" rel="noopener">See deal</a></div>`).join("");
+$("rail").innerHTML=hot.map(x=>`<div class="hc" data-v="${x.i}" style="--c:${C[x.c]||C.All}"><div class="cd">${x.days===0?"Today":x.days}<small>${x.days===0?"last day":x.days===1?"day left":"days left"}</small></div><span class="pp">${esc(x.p)}</span><h3>${esc(x.t)}</h3><button class="side" data-i="${x.i}" aria-label="Copy deal" title="Copy deal">${CP}</button><a class="hget" data-k="${x.i}" href="${esc(link(x))}" target="_blank" rel="noopener">See deal</a></div>`).join("");
 const rail=$("rail");const step=()=>Math.max(260,rail.clientWidth*.8);
 $("prev").addEventListener("click",()=>rail.scrollBy({left:-step(),behavior:"smooth"}));
 $("next").addEventListener("click",()=>rail.scrollBy({left:step(),behavior:"smooth"}));
@@ -789,7 +858,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button[data-i]")
 /* ---------- Socials ---------- */
 $("socs").innerHTML=Object.entries(SOCIALS).filter(([k,v])=>/^https:\/\//.test(v)).map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("");
 /* ---------- Pricing ---------- */
-$("rateList").innerHTML=RATES.map(r=>`<li><i>✓</i><div><b>${esc(r.n)}: <em>FREE</em></b><span>${esc(r.d)}</span></div></li>`).join("");
+$("rateList")&&($("rateList").innerHTML=RATES.map(r=>`<li><i>✓</i><div><b>${esc(r.n)}: <em>FREE</em></b><span>${esc(r.d)}</span></div></li>`).join(""));
 $("perkList").innerHTML=RATES.map(r=>`<li><b>${esc(r.n)}, ${esc(r.p)}</b>${esc(r.d)}</li>`).join("");
 $("planList").innerHTML=`<label><input type="radio" name="plan" value="Free listing" checked> Free listing (everything included)</label>`;
 
