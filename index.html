@@ -91,7 +91,7 @@ a{color:var(--reef)}button,input,select{font:inherit;font-size:16px}
       <p>Food, gas, delivery codes, flights, fashion and free stuff around the islands, updated daily.</p>
       <div class="ctas"><a class="cta1" href="#deals">Browse deals</a><a class="cta2" href="/watch.html">Price Watch</a></div>
       <p class="sublinks"><a href="#drop">Get weekly deals</a> · <a href="#biz">List your business free</a></p>
-      <span class="checked">By West Oahu Digital · checked Dec 12, 2026</span>
+      <span class="checked">By West Oahu Digital · checked Dec 13, 2026</span>
     </div>
     <ul class="stats" aria-label="Deal counts">
       <li><b id="nLive">0</b> live deals</li>
@@ -501,6 +501,15 @@ const AFF={
 };
 /* ========================================================================== */
 const D=[
+{c:"Staycation",t:"Maui Seaside Hotel Kamaʻāina Hot Deal",p:"Up to 25% off, from $219",d:"Hawaiʻi residents save up to 25% on the flexible rate and the amenity fee is waived. Book new reservations by Dec 17 with code NOKAOI; show photo ID with proof of residency at check-in. Blackout dates apply.",w:"Kahului · Maui",end:"2026-12-17",u:"https://www.mauiseasidehotel.com/hotel-deals-maui/kamaaina-hot-deal"},
+{c:"Staycation",t:"Maui Beach Hotel Kamaʻāina Hot Deal",p:"Up to 25% off, from $199",d:"Hawaiʻi residents save up to 25% on the flexible rate, with the $20/night amenity fee waived. Book by Dec 20 with code nokaoi; Hawaiʻi ID required at check-in. First night's deposit due at booking.",w:"Kahului · Maui",end:"2026-12-20",u:"https://www.mauibeachhotel.com/offers/kamaaina-hot-deal/"},
+{c:"Cars",t:"Makoa Rental Car Maui code",p:"10% off",d:"Enter code MAUIMILES for 10% off a rental. Open Mon–Fri 9am–3pm, Sat 9am–1pm.",w:"Kahului · Maui",end:"",u:"https://mauihappyhours.net/2026/12/02/makoa-rental-car-maui-kahului-hi/"},
+{c:"Food",t:"Makawao Public House happy hour",p:"$8–$12 pupus, $2 off drinks",d:"Daily happy hour, 4–6pm Mon–Thu and 4–5pm Fri–Sun. Wings and truffle veggies $12, rib-eye sliders $10, hurricane fries $8, plus $2 off all drinks.",w:"Makawao · Maui",end:"",u:"https://alohastatedaily.com/2026/10/27/makawao-public-house-has-a-new-happy-hour/"},
+{c:"Food",t:"Mento Bento happy hour",p:"20% off bentos 3–6pm",d:"20% off regular bentos from 3 to 6pm. Penne pasta is $10 on Wednesdays and Sundays. Closed Saturdays; one hour validated parking at Eaton Square.",w:"Waikīkī · Oʻahu",end:"",u:"https://alohastatedaily.com/2026/12/07/mento-bento-features-mini-bentos-with-local-style-flavors/"},
+{c:"Food",t:"Shingen kamaʻāina discount",p:"15% off",d:"15% off for Hawaiʻi residents, lunch combo included. Show a valid Hawaiʻi ID at the table.",w:"Waikīkī · Oʻahu",end:"",u:"https://nateeatshawaii.com/kamaaina-deals"},
+{c:"Food",t:"The Signature Prime happy hour",p:"50% off food menu",d:"Daily happy hour with 50% off the food menu 4:30–6:30pm; drinks until 7pm. 36th floor of the Ala Moana Hotel.",w:"Waikīkī · Oʻahu",end:"",u:"https://nateeatshawaii.com/kamaaina-deals"},
+{c:"Food",t:"SKY Waikiki Raw & Bar happy hour",p:"$4 oysters, $5 Modelo",d:"Daily 4–5pm on the 19th-floor rooftop: $4 oysters and $5 Modelo.",w:"Waikīkī · Oʻahu",end:"",u:"https://nateeatshawaii.com/kamaaina-deals"},
+{c:"Food",t:"Off The Wall Craft Beer & Wine happy hour",p:"15% off pours",d:"Mon–Fri 3–5pm, 15% off the self-serve beer and wine wall.",w:"Kakaʻako · Oʻahu",end:"",u:"https://nateeatshawaii.com/kamaaina-deals"},
 {c:"Food",t:"Sushi Tokiwa kamaʻāina omakase",p:"$20–$50 off",d:"Kamaʻāina pricing on omakase at Restaurant SUNTORY: Tokiwa dinner course $250 (reg. $300), Hakushu dinner course $160 (reg. $180), lunch course $100 (reg. $120). Show a valid Hawaiʻi State ID.",w:"Waikīkī · Oʻahu",end:"",u:"https://www.royalhawaiiancenter.com/instore-events/kamaaina-special-sushi-tokiwa-restaurant-suntory"},
 {c:"Food",t:"Hinahina weekend dinner buffet kamaʻāina",p:"20% off with HI ID",d:"New Friday and Saturday dinner buffet, 5–9pm ($95 adults, $48 ages 6–12). Hawaiʻi residents get 20% off with a valid Hawaiʻi State ID. Four hours validated self-parking.",w:"Waikīkī · Oʻahu",end:"",u:"https://alohastatedaily.com/2026/12/08/hinahina-on-the-beach-has-a-new-dinner-buffet/"},
 {c:"Staycation",t:"Koʻa Kea Resort kamaʻāina rate",p:"15% off + lower fees",d:"Kamaʻāina get 15% off rooms, a $15 resort fee (saves $35/night) and $15 parking (saves $25/night), plus 15% off the spa and resort dining including Red Salt. Book with promo code DISKAM.",w:"Poʻipū, Kōloa · Kauaʻi",end:"",u:"https://www.koakea.com/experience/kamaaina/"},
@@ -592,7 +601,7 @@ const D=[
  {c:"Staycation",t:"Grand Wailea kamaʻāina offer",p:"25% off rooms",d:"Hawaiʻi residents get 25% off the best rate with plan code KAM, plus 20% off at all Grand Wailea restaurants and 10% off Kilolani Spa.",w:"Wailea · Maui",end:"",code:"KAM",u:"https://www.grandwailea.com/grand-wailea-offers/kamaaina"},
  {c:"Food",t:"Sea House kamaʻāina discount",p:"15% off",d:"15% off for kamaʻāina. Show your server your Hawaiʻi driver's license.",w:"Kapalua · West Maui",end:"",u:"https://www.mauinuifirst.com/mauinuifirst/eat-local"},
  {c:"Food",t:"Mala Ocean Tavern kamaʻāina discount",p:"20% off",d:"20% off restaurant-wide with a valid Hawaiʻi ID.",w:"Lahaina · Maui",end:"",u:"https://mauihappyhours.net/search/kama+aina/"},
- {c:"Food",t:"Sergio's Cantina kamaʻāina discount",p:"10% off",d:"10% off for kamaʻāina at the Lahaina Cannery Mall location.",w:"Lahaina · Maui",end:"",u:"https://mauihappyhours.net/search/kama+aina/"},
+ {c:"Food",t:"Sergio's Cantina kamaʻāina discount + happy hour",p:"10% off; $5–$10 drinks",d:"10% off for kamaʻāina at the Lahaina Cannery Mall location. Happy hour Sun–Thu 2–4pm and Fri–Sat 2–6pm: $6 draft beer, $10 margaritas, $14.95 three tacos.",w:"Lahaina · Maui",end:"",u:"https://mauihappyhours.net/2026/12/09/sergios-cantina-lahaina-cannery-happy-hour/"},
  {c:"Food",t:"Kahului Ale House happy hour",p:"$1 off drafts",d:"Daily 3–6 PM: $1 off draft beer, $6 wine. Weekday food deals like $12.25 pizza and $8.75 sliders. Near the airport.",w:"Kahului · Maui",end:"",u:"https://mauihappyhours.net/2026/10/30/kahului-ale-house-happy-hour/"},
  {c:"Food",t:"Three's Bar & Grill happy hour",p:"$5 bao",d:"Daily 2–5 PM: $5 pork belly bao, $6 ahi poke tacos, $5 drafts and $8 craft cocktails.",w:"Kīhei · Maui",end:"",u:"https://www.luxemauiproperties.com/best-maui-happy-hour-deals-sunset-sips-south-maui-specials/"},
  {c:"Food",t:"Moose McGillycuddy's happy hour",p:"$6 drafts",d:"Daily 4–7 PM: $7 specialty cocktails, $6 premium liquors, $6 house wine and $6 draft beer.",w:"Kīhei · Maui",end:"",u:"https://www.aliiresorts.com/happy-hour-7-days-a-week/"},
