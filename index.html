@@ -500,6 +500,7 @@ const AFF={
  "Spotify":"", "Apple Music":"", "Hulu":"", "Hele":"", "Zippy":"", "Foodland":""
 };
 /* ========================================================================== */
+/* Deal confirmed in person? Add ok:"YYYY-MM-DD" (the day the owner or manager said yes) and the card shows a check. */
 const D=[
 {c:"Staycation",t:"Kona Village kamaʻāina special",p:"Up to 40% off",d:"Hawaiʻi residents get up to 40% off select rooms plus 15% off dining at Moana and Kahuwai Cookhouse. Rate code PCKLOCAL; Hawaiʻi driver's license required at booking and check-in. Book up to 90 days ahead; blackout dates apply.",w:"Kailua-Kona · Big Island",end:"2027-09-27",code:"PCKLOCAL",u:"https://www.rosewoodhotels.com/en/kona-village/offers/kamaaina-offer"},
 {c:"Staycation",t:"Aston at Poipu Kai kamaʻāina deal",p:"Up to 30% off",d:"Hawaiʻi residents get up to 30% off room rates, waived amenity fees, free parking and a $20 Big Save gift card with code HOLOHOLO. Show a photo ID with proof of Hawaiʻi residency at check-in; some dates excluded.",w:"Kōloa · Kauaʻi",end:"",code:"HOLOHOLO",u:"https://aquaaston.com/hotels/aston-at-poipu-kai/offers/kamaaina-deal"},
@@ -847,10 +848,11 @@ const I={
 "Staycation":"M3 19V7 M3 15h18v4 M21 15v-2a3 3 0 00-3-3h-7v5 M7 12.5a1.5 1.5 0 100-.01",
 "Students":"M2 9l10-5 10 5-10 5z M6 11v5c3 2 9 2 12 0v-5 M22 9v6",
 "Memberships":"M3 6h18v12H3z M3 10h18 M7 15h4",
+"Shopping":"M5 8h14l1 13H4z M9 8V6a3 3 0 016 0v2",
 "Fun":"M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z",
 "Free":"M4 10h16v11H4z M3 7h18v3H3z M12 7v14 M12 7C10 3 7 4 8 6s4 1 4 1 3 1 4-1-2-3-4 1"
 };
-const C={"All":"#ff6a4d","Delivery":"#f0532d","Rides & Transit":"#1f7ae0","Drive & Earn":"#13924a","Food":"#e88a00","Grocery":"#5c9a12","Gas":"#d6322f","Fashion":"#d63d8f","Beauty":"#e0457b","Accessories":"#b7791f","Markets":"#9a4fd6","Shipping":"#0a8fc8","Services":"#5458e0","Cars":"#3f5568","Travel":"#0897a8","Military":"#2f5d3a","Staycation":"#0f9b8e","Students":"#7c4fe0","Memberships":"#c27400","Fun":"#e43a5c","Free":"#1f9d50"};
+const C={"All":"#ff6a4d","Delivery":"#f0532d","Rides & Transit":"#1f7ae0","Drive & Earn":"#13924a","Food":"#e88a00","Grocery":"#5c9a12","Gas":"#d6322f","Fashion":"#d63d8f","Beauty":"#e0457b","Accessories":"#b7791f","Markets":"#9a4fd6","Shipping":"#0a8fc8","Services":"#5458e0","Cars":"#3f5568","Travel":"#0897a8","Military":"#2f5d3a","Staycation":"#0f9b8e","Students":"#7c4fe0","Memberships":"#c27400","Shopping":"#b0408f","Fun":"#e43a5c","Free":"#1f9d50"};
 const CATS=Object.keys(I);
 const AFFK=Object.keys(AFF).filter(k=>/^https:\/\//.test(AFF[k])).sort((a,b)=>b.length-a.length);
 const affFor=x=>{const s=x.t+" "+x.d;const k=AFFK.find(k=>s.includes(k));return k?AFF[k]:""};
@@ -862,7 +864,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const pd=s=>{if(!s)return null;const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const fmt=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:d.getFullYear()!==today.getFullYear()?"numeric":undefined});
-D.forEach((x,i)=>{x.i=i;const e=pd(x.end);x.days=e?Math.round((e-today)/864e5):null;x.gone=x.days!==null&&x.days<0});
+D.forEach((x,i)=>{x.i=i;if(x.c==="Activities")x.c="Fun";const e=pd(x.end);x.days=e?Math.round((e-today)/864e5):null;x.gone=x.days!==null&&x.days<0});
 const live=D.filter(x=>!x.gone),gone=D.filter(x=>x.gone);
 
 /* ===== LOCATION: island -> county -> area -> city ===== */
@@ -870,7 +872,8 @@ const GEO=[
  {is:"Oʻahu",co:"City & County of Honolulu",areas:{
   "Honolulu (Town)":["Ala Moana","Downtown","Kakaʻako","Kalihi","Kāhala","Kaimukī","Kapahulu","Makiki","Mānoa","McCully","Waikīkī","Ward","Hawaiʻi Kai"],
   "Central":["ʻAiea","Hālawa","Mililani","Pearl City","Schofield","Wahiawā","Waikele","Waipahu"],
-  "West Side":["ʻEwa Beach","Kapolei","Ko Olina","Mākaha","Nānākuli","Waiʻanae"],
+  "West Side":["ʻEwa Beach","Kapolei","Ko Olina"],
+  "Waiʻanae Coast":["Mākaha","Māʻili","Nānākuli","Waiʻanae"],
   "Windward":["Kailua","Kāneʻohe","Waimānalo","Kualoa"],
   "North Shore":["Haleʻiwa","Lāʻie","Waimea"]}},
  {is:"Maui",co:"Maui County",areas:{"Central Maui":["Kahului","Wailuku"],"South Maui":["Kīhei","Wailea"],"West Maui":["Lahaina","Kāʻanapali","Kapalua"],"Upcountry":["Makawao","Pukalani","Kula"]}},
@@ -886,11 +889,20 @@ function locate(x){
  const w=norm(x.w+" "+x.t);const L=[];
  CITYIDX.forEach(c=>{if(c.k.length>3&&new RegExp("\\b"+c.k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b").test(w))L.push(c)});
  Object.entries(ALIAS).forEach(([k,v])=>{if(w.includes(k)){if(v[0]==="*")L.push({is:v.slice(1),ar:null,city:null});else L.push(CITYIDX.find(c=>c.city===v))}});
- x.loc=L.filter(Boolean);
+ /* a deal in a known town is not also "island-wide", so other areas don't show it */
+ const all=L.filter(Boolean);x.loc=all.filter(l=>l.ar||!all.some(m=>m.ar&&m.is===l.is));
  x.sw=!x.loc.length||/statewide|online|\bapps?\b|\ball\s|stations|dealers|\bany\b|where 5g|mainland/.test(w);
 }
 D.forEach(locate);
 let LOC={is:"",ar:"",city:""};try{LOC=Object.assign(LOC,JSON.parse(localStorage.getItem("hdb-loc")||"{}"))}catch(e){}
+{const g=GEO.find(g=>g.is===LOC.is),cs=g&&g.areas[LOC.ar];if(LOC.city&&!(cs&&cs.includes(LOC.city))){LOC.city="";LOC.ar=""}}
+/* Shareable area links: hawaiidealsboard.com/?place=waianae-coast (any area or town name works, spaces become dashes) */
+const PLACE=(()=>{const slug=t=>norm(t).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ let p="";try{p=slug(new URLSearchParams(window.location.search).get("place")||"")}catch(e){}
+ if(!p)return null;
+ for(const g of GEO)for(const a of Object.keys(g.areas))if(slug(a)===p)return{is:g.is,ar:a,city:""};
+ const c=CITYIDX.find(c=>slug(c.city)===p);return c?{is:c.is,ar:c.ar,city:c.city}:null})();
+if(PLACE){LOC=PLACE;$("swOn").checked=false}
 function fillLoc(){
  $("isl").innerHTML=`<option value="">All islands</option>`+GEO.map(g=>`<option value="${esc(g.is)}"${g.is===LOC.is?" selected":""}>${esc(g.is)} · ${esc(g.co)}</option>`).join("");
  const g=GEO.find(g=>g.is===LOC.is);
@@ -905,7 +917,7 @@ const inLoc=x=>{
 };
 const saveLoc=()=>{try{localStorage.setItem("hdb-loc",JSON.stringify(LOC))}catch(e){};fillLoc();shown=24;render();gtag("event","location_filter",{island:LOC.is,area:LOC.ar,city:LOC.city})};
 let cat="All";try{cat=localStorage.getItem("hdb-cat2")||"All"}catch(e){}
-if(!CATS.includes(cat))cat="All";
+if(PLACE||!CATS.includes(cat))cat="All";
 
 const cnt=c=>c==="All"?live.length:live.filter(x=>x.c===c).length;
 $("tiles").innerHTML=CATS.filter(c=>cnt(c)).map(c=>`<button class="tile" style="--c:${C[c]}" data-c="${esc(c)}" aria-pressed="${c===cat}"><span class="ic">${icon(c)}</span><b>${esc(c==="All"?"All deals":c)}</b><span class="n">${cnt(c)}</span></button>`).join("");
@@ -922,7 +934,7 @@ const card=x=>`<article class="card" data-v="${x.i}" style="--c:${C[x.c]||C.All}
  <span class="price">${esc(x.p)}</span>
  <div class="cb"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>
  ${x.code?`<button class="code" data-code="${esc(x.code)}" aria-label="Copy code ${esc(x.code)}"><span>TAP TO COPY</span>${esc(x.code)}</button>`:""}
- <div class="meta">${x.feat?`<span class="pill spon">Sponsored</span>`:""}${affFor(x)?`<span class="pill aff">Partner link</span>`:""}${x.fav?`<span class="pill fav">★ Local fave</span>`:""}<span class="pill">${esc(x.w)}</span>${status(x)}</div>
+ <div class="meta">${x.feat?`<span class="pill spon">Sponsored</span>`:""}${affFor(x)?`<span class="pill aff">Partner link</span>`:""}${x.fav?`<span class="pill fav">★ Local fave</span>`:""}${x.ok?`<span class="pill ok">✓ Confirmed with shop ${fmt(pd(x.ok))}</span>`:""}<span class="pill">${esc(x.w)}</span>${status(x)}</div>
  <div class="acts"><a class="go2" data-k="${x.i}" href="${esc(link(x))}" target="_blank" rel="noopener${affFor(x)?" sponsored":""}">See deal</a>${x.gone?"":`<button class="side" data-i="${x.i}" aria-label="Copy deal" title="Copy deal">${CP}</button>`}</div></div>
 </article>`;
 const disc=x=>`${x.t} — ${x.p}\n${x.d}\n${x.code?`Code: ${x.code}\n`:""}${x.w}${x.days===null?"":` · until ${fmt(pd(x.end))}`}\n${link(x)}`;
@@ -942,6 +954,7 @@ function render(){
  if(s==="soon")L.sort((a,b)=>key(a)-key(b));
  if(s==="cat")L.sort((a,b)=>CATS.indexOf(a.c)-CATS.indexOf(b.c)||key(a)-key(b));
  if(s==="az")L.sort((a,b)=>a.t.localeCompare(b.t));
+ if(LOC.ar){const near=x=>x.loc.some(l=>l.ar===LOC.ar&&(!LOC.city||l.city===LOC.city))?0:1;L.sort((a,b)=>near(a)-near(b))}
  L.sort((a,b)=>(b.feat||0)-(a.feat||0));
  $("more").hidden=L.length<=shown;$("more").textContent=`Show more deals (${L.length-shown} left)`;
  $("grid").innerHTML=L.length?L.slice(0,shown).map(card).join(""):`<p class="empty">No live deals match that. Try another category or clear the search.</p>`;
