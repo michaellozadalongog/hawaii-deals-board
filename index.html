@@ -232,7 +232,7 @@ a{color:var(--reef)}button,input,select{font:inherit;font-size:16px}
   <div class="wrap">
     <div class="grid" id="grid" aria-live="polite"></div>
     <div style="text-align:center;margin-top:26px"><button class="more" id="more" hidden>Show more deals</button></div>
-    <p class="note"><span id="affNote" hidden>Some links are affiliate or referral links, so we may earn a commission at no extra cost to you. </span>★ Local fave = a local business with 100+ Google reviews (checked Dec 4, 2026). Prices and dates come from the linked sources as of Dec 4, 2026. Restrictions, blackout dates and availability apply. Bring your Hawaiʻi ID for kamaʻāina rates. Promo codes may only work on some accounts.</p>
+    <p class="note"><span id="affNote" hidden>Some links are affiliate or referral links, so we may earn a commission at no extra cost to you. </span><span id="amzNote" hidden>As an Amazon Associate, we earn from qualifying purchases. </span>★ Local fave = a local business with 100+ Google reviews (checked Dec 4, 2026). Prices and dates come from the linked sources as of Dec 4, 2026. Restrictions, blackout dates and availability apply. Bring your Hawaiʻi ID for kamaʻāina rates. Promo codes may only work on some accounts.</p>
   </div>
 </main>
 
@@ -1013,6 +1013,7 @@ function render(){
  watch();
 }
 if(AFFK.length||D.some(x=>/^https:\/\//.test(x.aff||"")))$("affNote").hidden=false;
+if(live.some(x=>/^https:\/\/([a-z0-9-]+\.)*(amazon\.com|amzn\.to)\//i.test(affFor(x))))$("amzNote").hidden=false;
 $("nLive").textContent=live.length;
 $("nSoon").textContent=live.filter(x=>x.days!==null&&x.days<=7).length;
 $("nCode").textContent=live.filter(x=>x.code).length;

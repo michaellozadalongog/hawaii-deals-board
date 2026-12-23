@@ -112,3 +112,11 @@ TIKTOK SHOP DEALS + PER-DEAL AFFILIATE LINKS (added Dec 23, 2026)
   Example:
   {c:"TikTok Shop",t:"Product name flash deal",p:"$12.99 (reg. $29.99)",d:"What it is. Ships to Hawaiʻi.",w:"Online · TikTok Shop",end:"2027-01-05",u:"https://www.tiktok.com/...",aff:"https://vt.tiktok.com/YOURLINK/"},
 - Only add products that ship to Hawaiʻi, and set end for flash sales.
+
+AMAZON ASSOCIATES LINKS (added Dec 23, 2026)
+- Per product: add  aff:"https://amzn.to/XXXX"  (your SiteStripe link) to the deal line, category "Shopping" (or what fits),
+  w:"Online · Amazon". Brand-wide: paste your tagged link into AFF "Amazon".
+- The footer automatically shows "As an Amazon Associate, we earn from qualifying purchases." when an Amazon link is live.
+- Amazon's rules: don't type Amazon prices on the card (they change and Amazon doesn't allow static prices).
+  Use p:"Deal on Amazon" or "Lightning deal" instead. Don't put Amazon affiliate links in the weekly email/text drop.
+- Check it ships to Hawaiʻi (many Prime items don't ship free here).
