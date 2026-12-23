@@ -104,3 +104,11 @@ FLIP-WORTHY TAG (added Dec 23, 2026)
 - Add  flip:1,  at the front of a deal line to tag it "⇄ Flip-worthy" (an item people could resell for more:
   BOGO shoes, 40–50% off goods, lucky bags). Shoppers can tap the "⇄ Flip-worthy" toggle to see only those.
 - Don't tag food, hotel/kamaʻāina rates, memberships, flights or small (10–15%) discounts.
+
+TIKTOK SHOP DEALS + PER-DEAL AFFILIATE LINKS (added Dec 23, 2026)
+- Category "TikTok Shop" is ready. Its tile shows up once the first TikTok Shop deal is added.
+- Any deal can carry its own affiliate link: add  aff:"https://..."  to the line. The "See deal" button then uses
+  that link, the card shows "Partner link", and the commission note appears in the footer.
+  Example:
+  {c:"TikTok Shop",t:"Product name flash deal",p:"$12.99 (reg. $29.99)",d:"What it is. Ships to Hawaiʻi.",w:"Online · TikTok Shop",end:"2027-01-05",u:"https://www.tiktok.com/...",aff:"https://vt.tiktok.com/YOURLINK/"},
+- Only add products that ship to Hawaiʻi, and set end for flash sales.
