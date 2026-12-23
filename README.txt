@@ -114,6 +114,7 @@ TIKTOK SHOP DEALS + PER-DEAL AFFILIATE LINKS (added Dec 23, 2026)
 - Only add products that ship to Hawaiʻi, and set end for flash sales.
 
 AMAZON ASSOCIATES LINKS (added Dec 23, 2026)
+- Store ID: hawaiidealsb-20. Any amazon.com product link + ?tag=hawaiidealsb-20 is an affiliate link.
 - Per product: add  aff:"https://amzn.to/XXXX"  (your SiteStripe link) to the deal line, category "Shopping" (or what fits),
   w:"Online · Amazon". Brand-wide: paste your tagged link into AFF "Amazon".
 - The footer automatically shows "As an Amazon Associate, we earn from qualifying purchases." when an Amazon link is live.
