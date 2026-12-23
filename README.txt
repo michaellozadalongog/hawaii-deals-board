@@ -99,3 +99,8 @@ PRICE WATCH (added Dec 9, 2026)
 - Data is stored in Netlify Blobs (store "price-watch"). Uses the same ANTHROPIC_API_KEY as Kai.
 - Cost cap: WATCH_MAX_ACTIVE env var (default 10 active watches site-wide). Each check is roughly 2-5 cents.
 - Web search must be allowed for your Anthropic org (Claude Console > Settings > Privacy / Web search).
+
+FLIP-WORTHY TAG (added Dec 23, 2026)
+- Add  flip:1,  at the front of a deal line to tag it "⇄ Flip-worthy" (an item people could resell for more:
+  BOGO shoes, 40–50% off goods, lucky bags). Shoppers can tap the "⇄ Flip-worthy" toggle to see only those.
+- Don't tag food, hotel/kamaʻāina rates, memberships, flights or small (10–15%) discounts.
