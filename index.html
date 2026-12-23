@@ -231,6 +231,7 @@ a{color:var(--reef)}button,input,select{font:inherit;font-size:16px}
 <main class="band" id="deals">
   <div class="wrap">
     <p class="note" id="suppNote" hidden style="margin:0 0 16px"><b>As an Amazon Associate, we earn from qualifying purchases.</b> These are third-party tested picks, not always on sale. The price shown on Amazon is the one that counts. This isn't medical advice: check with your doctor or pharmacist first, especially if you're pregnant, nursing, under 18 or take medication. Supplements aren't FDA-approved and aren't meant to diagnose, treat, cure or prevent any disease.</p>
+    <p class="note" id="hairNote" hidden style="margin:0 0 16px"><b>As an Amazon Associate, we earn from qualifying purchases. The owner of this site is also paid by Keeps as a creator.</b> These are product picks, not always on sale. The price shown on Amazon is the one that counts. Minoxidil is an over-the-counter drug: it doesn't work for everyone, so read and follow the full label, and keep it away from children and pets. This isn't medical advice.</p>
     <div class="grid" id="grid" aria-live="polite"></div>
     <div style="text-align:center;margin-top:26px"><button class="more" id="more" hidden>Show more deals</button></div>
     <p class="note"><span id="affNote" hidden>Some links are affiliate or referral links, so we may earn a commission at no extra cost to you. </span><span id="amzNote" hidden>As an Amazon Associate, we earn from qualifying purchases. </span>★ Local fave = a local business with 100+ Google reviews (checked Dec 4, 2026). Prices and dates come from the linked sources as of Dec 4, 2026. Restrictions, blackout dates and availability apply. Bring your Hawaiʻi ID for kamaʻāina rates. Promo codes may only work on some accounts.</p>
@@ -504,6 +505,21 @@ const AFF={
 /* ========================================================================== */
 /* Deal confirmed in person? Add ok:"YYYY-MM-DD" (the day the owner or manager said yes) and the card shows a check. */
 const D=[
+/* Keeps men's hair care. To use a TikTok Shop affiliate link instead, replace aff and change w and p to match. */
+{c:"Men's Hair",t:"Keeps Minoxidil 5% Solution, 3-month supply",p:"See price on Amazon",d:"Three 2 fl oz bottles of the over-the-counter liquid. For men 18+, top of the scalp only, not for a receding hairline. Ask a doctor first if you have heart disease. Flammable.",w:"Online · Amazon",end:"",u:"https://www.amazon.com/dp/B099HVJRZ1",aff:"https://www.amazon.com/dp/B099HVJRZ1?tag=hawaiidealsb-20"},
+{c:"Men's Hair",t:"Keeps Minoxidil 5% Foam, 3-month supply",p:"See price on Amazon",d:"Three 2.11 oz cans of the over-the-counter foam. For men 18+, top of the scalp only, not for a receding hairline. Ask a doctor first if you have heart disease. Flammable.",w:"Online · Amazon",end:"",u:"https://www.amazon.com/dp/B099J7MY37",aff:"https://www.amazon.com/dp/B099J7MY37?tag=hawaiidealsb-20"},
+{c:"Men's Hair",t:"Keeps Thickening Shampoo",p:"See price on Amazon",d:"8 oz. Color-safe, made with biotin, caffeine and saw palmetto. For fuller-looking hair.",w:"Online · Amazon",end:"",u:"https://www.amazon.com/dp/B0994WXS42",aff:"https://www.amazon.com/dp/B0994WXS42?tag=hawaiidealsb-20"},
+{c:"Men's Hair",t:"Keeps Thickening Conditioner",p:"See price on Amazon",d:"8 oz. Color-safe, made with biotin, caffeine and saw palmetto. For fuller-looking hair.",w:"Online · Amazon",end:"",u:"https://www.amazon.com/dp/B0994YMK1Z",aff:"https://www.amazon.com/dp/B0994YMK1Z?tag=hawaiidealsb-20"},
+{c:"Men's Hair",t:"Keeps Thickening Pomade",p:"See price on Amazon",d:"3 oz travel size. Matte finish, medium hold, for fuller-looking hair.",w:"Online · Amazon",end:"",u:"https://www.amazon.com/dp/B09WDXPZY1",aff:"https://www.amazon.com/dp/B09WDXPZY1?tag=hawaiidealsb-20"},
+{c:"Men's Hair",t:"Keeps Shampoo + Conditioner set",p:"See price on Amazon",d:"One 8 oz thickening shampoo and one 8 oz thickening conditioner.",w:"Online · Amazon",end:"",u:"https://www.amazon.com/dp/B0B1Q9VC7Q",aff:"https://www.amazon.com/dp/B0B1Q9VC7Q?tag=hawaiidealsb-20"},
+{c:"Men's Hair",t:"Keeps Shampoo + Conditioner + Pomade bundle",p:"See price on Amazon",d:"The full wash-and-style set, no minoxidil.",w:"Online · Amazon",end:"",u:"https://www.amazon.com/dp/B0BS6W5L9J",aff:"https://www.amazon.com/dp/B0BS6W5L9J?tag=hawaiidealsb-20"},
+{c:"Men's Hair",t:"Keeps Shampoo + Pomade bundle",p:"See price on Amazon",d:"Thickening shampoo and matte thickening pomade.",w:"Online · Amazon",end:"",u:"https://www.amazon.com/dp/B0D1GJDY7Q",aff:"https://www.amazon.com/dp/B0D1GJDY7Q?tag=hawaiidealsb-20"},
+{c:"Men's Hair",t:"Keeps Conditioner + Pomade bundle",p:"See price on Amazon",d:"Thickening conditioner and matte thickening pomade.",w:"Online · Amazon",end:"",u:"https://www.amazon.com/dp/B0D1GHXY7P",aff:"https://www.amazon.com/dp/B0D1GHXY7P?tag=hawaiidealsb-20"},
+{c:"Men's Hair",t:"Keeps Minoxidil Foam + Shampoo + Conditioner bundle",p:"See price on Amazon",d:"5% minoxidil foam with thickening shampoo and conditioner. For men 18+, top of the scalp only, not for a receding hairline. Ask a doctor first if you have heart disease. Flammable.",w:"Online · Amazon",end:"",u:"https://www.amazon.com/dp/B0BS6Z5BDH",aff:"https://www.amazon.com/dp/B0BS6Z5BDH?tag=hawaiidealsb-20"},
+{c:"Men's Hair",t:"Keeps Minoxidil Foam + Shampoo bundle",p:"See price on Amazon",d:"Three 2.11 oz cans of 5% minoxidil foam and one 8 oz shampoo. For men 18+, top of the scalp only, not for a receding hairline. Ask a doctor first if you have heart disease. Flammable.",w:"Online · Amazon",end:"",u:"https://www.amazon.com/dp/B0BS6ZV8YF",aff:"https://www.amazon.com/dp/B0BS6ZV8YF?tag=hawaiidealsb-20"},
+{c:"Men's Hair",t:"Keeps Minoxidil Foam + Conditioner bundle",p:"See price on Amazon",d:"Three 2.11 oz cans of 5% minoxidil foam and one 8 oz conditioner. For men 18+, top of the scalp only, not for a receding hairline. Ask a doctor first if you have heart disease. Flammable.",w:"Online · Amazon",end:"",u:"https://www.amazon.com/dp/B0BS6YBMX5",aff:"https://www.amazon.com/dp/B0BS6YBMX5?tag=hawaiidealsb-20"},
+{c:"Men's Hair",t:"Keeps Minoxidil Solution + Shampoo bundle",p:"See price on Amazon",d:"5% minoxidil solution with thickening shampoo. For men 18+, top of the scalp only, not for a receding hairline. Ask a doctor first if you have heart disease. Flammable.",w:"Online · Amazon",end:"",u:"https://www.amazon.com/dp/B0D1GH83YV",aff:"https://www.amazon.com/dp/B0D1GH83YV?tag=hawaiidealsb-20"},
+{c:"Men's Hair",t:"Keeps Minoxidil Solution + Pomade bundle",p:"See price on Amazon",d:"5% minoxidil solution with thickening pomade. For men 18+, top of the scalp only, not for a receding hairline. Ask a doctor first if you have heart disease. Flammable.",w:"Online · Amazon",end:"",u:"https://www.amazon.com/dp/B0D1GJ6TD4",aff:"https://www.amazon.com/dp/B0D1GJ6TD4?tag=hawaiidealsb-20"},
 /* Supplements: no typed-in Amazon prices, star ratings or reviews (Amazon Associates rules), and no health claims. */
 {c:"Supplements",t:"Amazon Subscribe & Save on vitamins",p:"Up to 15% off",d:"Set eligible vitamins and supplements to auto-deliver and save, with up to 15% off when five or more subscriptions arrive in one delivery. The discount varies by item. Skip or cancel anytime, and check that each item ships to Hawaiʻi.",w:"Online · Amazon",end:"",u:"https://aboutamazon.com/news/retail/how-you-can-save-time-and-money-with-amazon-subscribe-save",aff:"https://www.amazon.com/s?k=usp+verified+vitamins&tag=hawaiidealsb-20"},
 {c:"Supplements",t:"Thorne Creatine, 90 servings",p:"See price on Amazon",d:"Unflavored creatine monohydrate powder, 5 g per serving. Listed as NSF Certified for Sport.",w:"Online · Amazon",end:"",u:"https://www.amazon.com/dp/B07978VPPH",aff:"https://www.amazon.com/dp/B07978VPPH?tag=hawaiidealsb-20"},
@@ -909,12 +925,13 @@ const I={
 "Students":"M2 9l10-5 10 5-10 5z M6 11v5c3 2 9 2 12 0v-5 M22 9v6",
 "Memberships":"M3 6h18v12H3z M3 10h18 M7 15h4",
 "Shopping":"M5 8h14l1 13H4z M9 8V6a3 3 0 016 0v2",
+"Men's Hair":"M3 7h18v4H3z M5 11v7 M8 11v7 M11 11v7 M14 11v7 M17 11v7 M20 11v7",
 "Supplements":"M10.5 20.5a5 5 0 01-7-7l7-7a5 5 0 017 7z M7 10l7 7",
 "TikTok Shop":"M9 12a4 4 0 104 4V3c0 2.5 2.5 5 5 5",
 "Fun":"M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z",
 "Free":"M4 10h16v11H4z M3 7h18v3H3z M12 7v14 M12 7C10 3 7 4 8 6s4 1 4 1 3 1 4-1-2-3-4 1"
 };
-const C={"All":"#ff6a4d","Delivery":"#f0532d","Rides & Transit":"#1f7ae0","Drive & Earn":"#13924a","Food":"#e88a00","Grocery":"#5c9a12","Gas":"#d6322f","Fashion":"#d63d8f","Beauty":"#e0457b","Accessories":"#b7791f","Markets":"#9a4fd6","Shipping":"#0a8fc8","Services":"#5458e0","Cars":"#3f5568","Travel":"#0897a8","Military":"#2f5d3a","Staycation":"#0f9b8e","Students":"#7c4fe0","Memberships":"#c27400","Shopping":"#b0408f","Supplements":"#2e7d5b","TikTok Shop":"#111827","Fun":"#e43a5c","Free":"#1f9d50"};
+const C={"All":"#ff6a4d","Delivery":"#f0532d","Rides & Transit":"#1f7ae0","Drive & Earn":"#13924a","Food":"#e88a00","Grocery":"#5c9a12","Gas":"#d6322f","Fashion":"#d63d8f","Beauty":"#e0457b","Accessories":"#b7791f","Markets":"#9a4fd6","Shipping":"#0a8fc8","Services":"#5458e0","Cars":"#3f5568","Travel":"#0897a8","Military":"#2f5d3a","Staycation":"#0f9b8e","Students":"#7c4fe0","Memberships":"#c27400","Shopping":"#b0408f","Men's Hair":"#2f5f9e","Supplements":"#2e7d5b","TikTok Shop":"#111827","Fun":"#e43a5c","Free":"#1f9d50"};
 const CATS=Object.keys(I);
 const AFFK=Object.keys(AFF).filter(k=>/^https:\/\//.test(AFF[k])).sort((a,b)=>b.length-a.length);
 const affFor=x=>{if(/^https:\/\//.test(x.aff||""))return x.aff;const s=x.t+" "+x.d;const k=AFFK.find(k=>s.includes(k));return k?AFF[k]:""};
@@ -1020,6 +1037,7 @@ function render(){
  L.sort((a,b)=>(b.feat||0)-(a.feat||0));
  $("more").hidden=L.length<=shown;$("more").textContent=`Show more deals (${L.length-shown} left)`;
  $("grid").innerHTML=L.length?L.slice(0,shown).map(card).join(""):`<p class="empty">No live deals match that. Try another category or clear the search.</p>`;
+ $("hairNote").hidden=!L.slice(0,shown).some(x=>x.c==="Men's Hair");
  $("suppNote").hidden=!L.slice(0,shown).some(x=>x.c==="Supplements");
  $("now").style.setProperty("--c",C[cat]);$("now").lastElementChild.textContent=`${cat==="All"?"All deals":cat}${LOC.is?" in "+(LOC.city||LOC.ar||LOC.is):""} · ${L.length}`;
  window._shown=L;
