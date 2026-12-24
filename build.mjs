@@ -1,44 +1,50 @@
-// Runs on Netlify at every deploy. Reads the deals in index.html (const D=[...]) and writes to dist/:
+// Runs on Netlify at every deploy. Reads the deals from the Postgres database and writes to dist/:
 //   /deals/<deal-name>/  one page per deal      /deals/  list of every live deal
-//   /sitemap.xml, /robots.txt, /404.html        index.html with real deals and counts in its HTML
-// Nothing to edit here when deals change. If a deal line has a typo the build stops and the old site stays up.
+//   /sitemap.xml, /robots.txt, /404.html        index.html with the deals and counts filled in
+//   /build-info.json  how many deals, and whether they came from the database
+// Nothing to edit here when deals change (see deal-changes.json). If anything is wrong the build stops and the old site stays up.
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { slugify, syncAndLoad, replay, today as hawaiiToday } from "./deals.mjs";
 
 const SITE = "https://hawaiidealsboard.com", OUT = "dist";
-const PRIVATE = new Set([OUT, "netlify", "node_modules", "build.mjs", "netlify.toml", "package.json", "package-lock.json", "README.txt"]);
+const PRIVATE = new Set([OUT, "netlify", "node_modules", "build.mjs", "netlify.toml", "package.json", "package-lock.json", "README.txt", "deals.mjs", "deal-changes.json"]);
 const src = fs.readFileSync("index.html", "utf8");
 
+// Only the live site writes new batches to the database.
+let rows, source = "database";
+try {
+  if (!process.env.NETLIFY_DB_URL) throw Object.assign(new Error("no database connection"), { code: "42P01" });
+  rows = await syncAndLoad({ write: process.env.CONTEXT === "production" });
+} catch (e) {
+  // Before the first deploy creates the tables (42P01 = table missing), use the same deals from the files.
+  if (e.code !== "42P01") throw e;
+  source = "files";
+  console.warn(`Database not ready (${e.message}). Building from the files instead.`);
+  rows = [...replay().deals.values()].filter((d) => !d.removed).reverse();
+}
+if (rows.length < 50) throw new Error(`Only ${rows.length} deals found, so something is wrong. Keeping the old site.`);
+// Short names, as the home page script uses them.
+const D = rows.map((r) => ({
+  c: r.category, t: r.title, p: r.price, d: r.details, w: r.location, end: r.ends_on || "", u: r.source_url, slug: r.slug,
+  ...(r.affiliate_url && { aff: r.affiliate_url }), ...(r.promo_code && { code: r.promo_code }), ...(r.confirmed_on && { ok: r.confirmed_on }),
+  ...(r.featured && { feat: 1 }), ...(r.local_fave && { fav: 1 }), ...(r.flip && { flip: 1 }),
+}));
 const from = src.indexOf("const AFF={"), to = src.indexOf("const CP=");
-if (from < 0 || to < from) throw new Error("Could not find the deals data in index.html");
-const { D, C, CATS, GA_ID, affFor, link } = vm.runInNewContext(
-  `${src.match(/const GA_ID="[^"]*";/)[0]}\n${src.slice(from, to)}\n;({D,C,CATS,GA_ID,affFor,link})`);
+if (from < 0 || to < from || !src.includes("const D=[];")) throw new Error("index.html is missing its settings or the const D=[]; line");
+const { C, CATS, GA_ID, affFor, link } = vm.runInNewContext(
+  `${src.match(/const GA_ID="[^"]*";/)[0]}\n${src.slice(from, to)}\n;({C,CATS,GA_ID,affFor,link})`);
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const slugify = (s) => s.normalize("NFD").replace(/[\u0300-\u036f\u02bb\u2018\u2019']/g, "").toLowerCase()
-  .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
-const today = new Date().toLocaleDateString("en-CA", { timeZone: "Pacific/Honolulu" });
+const today = hawaiiToday();
 const nice = (s) => new Date(s + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
 const clip = (s, n) => (s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, "") + "…");
 const jsonld = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 const https = (u) => /^https?:\/\//.test(u || "");
 const isAmazon = (u) => /^https:\/\/([a-z0-9-]+\.)*(amazon\.com|amzn\.to|audible\.com)\//i.test(u);
 
-const used = new Set();
-D.forEach((x, i) => {
-  if (!x || !x.t || !x.c || !x.p || !x.d || !x.w) throw new Error(`Deal ${i + 1} is missing something: ${JSON.stringify(x)}`);
-  if (x.end && !/^\d{4}-\d{2}-\d{2}$/.test(x.end)) throw new Error(`Deal "${x.t}" has a bad end date: ${x.end}`);
-  if (x.c === "Activities") x.c = "Fun";
-  x.gone = !!x.end && x.end < today;
-});
-// Live deals pick their address first, so an expired deal with the same name never takes it.
-for (const x of [...D.filter((x) => !x.gone), ...D.filter((x) => x.gone)]) {
-  const tries = [slugify(x.t), slugify(`${x.t} ${x.w}`), slugify(`${x.t} ${x.p}`)];
-  let s = tries.find((t) => t && !used.has(t));
-  for (let n = 2; !s; n++) if (!used.has(`${tries[0] || "deal"}-${n}`)) s = `${tries[0] || "deal"}-${n}`;
-  used.add(s); x.slug = s; x.href = `/deals/${s}/`;
-}
+for (const x of D) { x.gone = !!x.end && x.end < today; x.href = `/deals/${x.slug}/`; }
 const live = D.filter((x) => !x.gone);
 
 const css = `:root{color-scheme:light dark;--bg:light-dark(#fff7ec,#0d1b24);--ink:light-dark(#10232e,#f4ece2);--soft:light-dark(#4f5f68,#a9b6bd);--card:light-dark(#ffffff,#152733);--line:light-dark(#f0e2cf,#23394a);--link:light-dark(#0b6f76,#6fd3d8)}
@@ -134,6 +140,8 @@ let home = src;
 const swap = (a, b) => { if (!(a instanceof RegExp ? a.test(home) : home.includes(a))) { console.warn("Home page: could not find", String(a)); return; } home = home.replace(a, () => b); };
 for (const [id, n] of Object.entries(counts)) home = home.replace(new RegExp(`(id="${id}"[^>]*>)[^<]*`), (_, a) => a + n);
 swap(`id="grid" aria-live="polite"></div>`, `id="grid" aria-live="polite">${live.slice(0, 24).map((x) => `<article class="card" style="--c:${C[x.c] || C.All}"><div class="ct"><span>${esc(x.c)}</span></div><span class="price">${esc(x.p)}</span><div class="cb"><h3><a class="dl" href="${x.href}">${esc(x.t)}</a></h3><p>${esc(x.d)}</p></div></article>`).join("")}</div>`);
+swap("const D=[];", `const D=[\n${D.map(({ gone, href, slug, ...x }) => jsonld(x)).join(",\n")}\n];`);
 swap("</head>", `<link rel="canonical" href="${SITE}/">\n<script>window.HDB_PAGES=${jsonld(D.map((x) => x.href))}</script>\n</head>`);
 write("index.html", home);
-console.log(`Built ${live.length} live and ${D.length - live.length} expired deal pages.`);
+write("build-info.json", JSON.stringify({ source, live: live.length, expired: D.length - live.length, built: new Date().toISOString() }));
+console.log(`Built ${live.length} live and ${D.length - live.length} expired deal pages from the ${source}.`);

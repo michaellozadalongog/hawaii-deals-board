@@ -76,10 +76,26 @@ Until then, send the weekly drop by email only.
 Search index.html for "YOUR AFFILIATE" and paste your links between the quotes.
 
 ------------------------------------------------------------
-6) ADD OR UPDATE DEALS
+6) ADD OR UPDATE DEALS (database since Dec 23, 2026)
 ------------------------------------------------------------
-Deals are the lines inside  const D=[ . Copy a line, change it, and set
-end:"YYYY-MM-DD" (or "" for ongoing). Expired deals move to "Just missed" on their own.
+Deals live in a Postgres database on Netlify (tables: deals, categories, applied_changes), not in index.html.
+Add a batch to the end of the list in deal-changes.json and push. The deploy puts it in the database, then builds the pages.
+
+  {"id":"2026-12-24-daily",
+   "add":[{"category":"Food","title":"Name of the deal","price":"20% off","details":"Plain sentences with the conditions.",
+           "location":"Kapolei · Oʻahu","ends_on":"2027-01-31","source_url":"https://..."}],
+   "update":[{"slug":"tamuras-energy-drink-specials","ends_on":"2027-01-15"}],
+   "remove":["some-deal-slug"]}
+
+- Every batch needs its own new "id". Each one is applied once. Never edit or delete old batches; add a new one.
+- Optional: affiliate_url, promo_code, confirmed_on (dates like 2027-01-31), featured, local_fave, flip (true or false).
+- "slug" is the end of the deal's web address. It stays the same even if you change the title.
+- Find a deal:          node deals.mjs find zippys
+- Test before pushing:  node deals.mjs check
+- See what's live:      hawaiidealsboard.com/build-info.json ("source" should say "database")
+- New table or column = a new file in netlify/database/migrations. Never edit one that already deployed.
+- Older notes in this file say to add  feat:1, flip:1, aff: or ok:  to a deal line. Those are now
+  featured, flip, affiliate_url and confirmed_on, set with "update" in deal-changes.json.
 
 
 KAI DEALS CHAT (added Dec 8, 2026)
@@ -126,9 +142,9 @@ AMAZON ASSOCIATES LINKS (added Dec 23, 2026)
 
 ONE PAGE PER DEAL (added Dec 23, 2026)
 - Every deal now gets its own page, like hawaiidealsboard.com/deals/tsurutontan-kamaaina-lunch/
-- It's automatic: keep adding deals to const D in index.html. On each deploy Netlify runs build.mjs, which makes
+- It's automatic: keep adding deals (section 6). On each deploy Netlify runs build.mjs, which makes
   the deal pages, the /deals/ list, sitemap.xml and robots.txt.
-- The page address comes from the deal's title, so changing a title changes its address.
+- The page address comes from the deal's first title and never changes after that.
 - Expired deals say "This deal has ended" and are hidden from Google.
-- If a deal line has a typo, the deploy fails and the old site stays up. The error is in Netlify > Deploys.
+- If a deal has a mistake the database won't accept, the deploy fails and the old site stays up. The error is in Netlify > Deploys.
 - Don't drag the folder into Netlify anymore. Push to GitHub so the build runs.
