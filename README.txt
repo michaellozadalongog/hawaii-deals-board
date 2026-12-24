@@ -89,6 +89,8 @@ KAI DEALS CHAT (added Dec 8, 2026)
   Site configuration > Environment variables > Add a variable: ANTHROPIC_API_KEY = (your key). Then trigger a redeploy.
   Set a monthly spend limit in the Anthropic console.
 - Optional: CHAT_MODEL variable to change the model (default claude-haiku-5-5).
+- Limits per person: 8 questions a minute and 60 AI answers a day (change the daily one with a CHAT_MAX_PER_DAY
+  variable). Past that, Kai still answers with the free deal search.
 - Kai only recommends deals that are on the board (the page sends it the top 12 matches).
 
 PRICE WATCH (added Dec 9, 2026)

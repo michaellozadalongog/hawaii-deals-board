@@ -3,7 +3,33 @@
 // Netlify > Site configuration > Environment variables. Without a key it
 // answers 503 {fallback:true} and the page uses its built-in deal search.
 
-export const config = { path: "/api/chat" };
+import { getStore } from "@netlify/blobs";
+import { createHmac } from "node:crypto";
+
+// Limits per person (by IP address). Past either one Kai still answers, using the page's free deal search.
+export const config = {
+  path: "/api/chat",
+  rateLimit: { windowLimit: 8, windowSize: 60, aggregateBy: ["ip", "domain"] }, // 8 questions a minute
+};
+const MAX_PER_DAY = Number(process.env.CHAT_MAX_PER_DAY) || 60; // AI answers a day, Hawaiʻi time
+
+// Counts this question. Stores a scrambled code instead of the IP, and clears earlier days.
+async function overDailyLimit(ip, secret) {
+  if (!ip) return false;
+  try {
+    const store = getStore({ name: "kai-limits", consistency: "strong" });
+    const day = new Date().toLocaleDateString("en-CA", { timeZone: "Pacific/Honolulu" });
+    const id = `${day}/${createHmac("sha256", secret).update(`${day}:${ip}`).digest("hex").slice(0, 24)}`;
+    const n = Number(await store.get(id)) || 0;
+    if (n >= MAX_PER_DAY) return true;
+    await store.set(id, String(n + 1));
+    if (!n) {
+      const { blobs } = await store.list();
+      await Promise.all(blobs.filter((b) => !b.key.startsWith(`${day}/`)).slice(0, 50).map((b) => store.delete(b.key)));
+    }
+  } catch (e) { console.warn("Kai daily limit skipped:", e?.message); }
+  return false;
+}
 
 const MODEL = process.env.CHAT_MODEL || "claude-haiku-5-5";
 const ALLOWED = /(^|\.)hawaiidealsboard\.com$|\.netlify\.app$|^localhost$/;
@@ -16,7 +42,7 @@ const json = (obj, status = 200) =>
 
 const clip = (v, n) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 
-export default async (req) => {
+export default async (req, context) => {
   if (req.method !== "POST") return json({ error: "method" }, 405);
 
   const origin = req.headers.get("origin");
@@ -34,6 +60,7 @@ export default async (req) => {
 
   const q = clip(body.q, 300);
   if (!q) return json({ error: "empty" }, 400);
+  if (await overDailyLimit(context?.ip, key)) return json({ fallback: true, limit: true }, 429);
 
   const deals = (Array.isArray(body.deals) ? body.deals : []).slice(0, 12).map((d, i) => ({
     n: i + 1,
