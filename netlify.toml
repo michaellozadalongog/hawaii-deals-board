@@ -1,0 +1,5 @@
+# Builds one page per deal (see build.mjs), then publishes the dist folder.
+[build]
+  command = "node build.mjs"
+  publish = "dist"
+  functions = "netlify/functions"

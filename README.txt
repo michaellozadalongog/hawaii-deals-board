@@ -121,3 +121,12 @@ AMAZON ASSOCIATES LINKS (added Dec 23, 2026)
 - Amazon's rules: don't type Amazon prices on the card (they change and Amazon doesn't allow static prices).
   Use p:"Deal on Amazon" or "Lightning deal" instead. Don't put Amazon affiliate links in the weekly email/text drop.
 - Check it ships to Hawaiʻi (many Prime items don't ship free here).
+
+ONE PAGE PER DEAL (added Dec 23, 2026)
+- Every deal now gets its own page, like hawaiidealsboard.com/deals/tsurutontan-kamaaina-lunch/
+- It's automatic: keep adding deals to const D in index.html. On each deploy Netlify runs build.mjs, which makes
+  the deal pages, the /deals/ list, sitemap.xml and robots.txt.
+- The page address comes from the deal's title, so changing a title changes its address.
+- Expired deals say "This deal has ended" and are hidden from Google.
+- If a deal line has a typo, the deploy fails and the old site stays up. The error is in Netlify > Deploys.
+- Don't drag the folder into Netlify anymore. Push to GitHub so the build runs.

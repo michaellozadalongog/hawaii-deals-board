@@ -240,6 +240,7 @@ a{color:var(--reef)}button,input,select{font:inherit;font-size:16px}
 .gone{border-top:2px dashed var(--line)}
 .gone summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:400 26px/1.1 "Bowlby One",Impact,sans-serif}
 .gone .card{opacity:.6;filter:grayscale(.6)}.gone .grid{margin-top:16px}
+.dl{color:inherit;text-decoration:none}.dl:hover{text-decoration:underline}
 .foot{background:#10232e;color:#f4ece2;font-size:14px;position:relative;overflow:hidden}
 .foot .wrap{display:grid;gap:8px;position:relative}
 .socs{display:flex;gap:10px;flex-wrap:wrap}.socs:empty{display:none}.socs a{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:700}
@@ -350,7 +351,7 @@ a{color:var(--reef)}button,input,select{font:inherit;font-size:16px}
 
 <footer class="foot band"><div class="wrap">
   <strong>Hawaiʻi Deals Board is operated by West Oahu Digital, Kapolei, Hawaiʻi.</strong>
-  <span><a href="#drop" style="color:#ffc23d">Get the weekly deals drop</a> · Businesses: <a href="#biz" style="color:#ffc23d">list your deal here</a>. It's free.</span>
+  <span><a href="/deals/" style="color:#ffc23d">See all deals</a> · <a href="#drop" style="color:#ffc23d">Get the weekly deals drop</a> · Businesses: <a href="#biz" style="color:#ffc23d">list your deal here</a>. It's free.</span>
   <span>Call or text <a href="tel:+18083649303" style="color:#ffc23d">(808) 364-9303</a> · <a href="mailto:westoahudigital@gmail.com" style="color:#ffc23d">westoahudigital@gmail.com</a> · <a href="https://westoahudigital.netlify.app/" style="color:#ffc23d">westoahudigital.netlify.app</a></span>
   <span class="socs" id="socs"></span>
   <span>Not affiliated with any business listed unless marked Sponsored. Brand names and logos belong to their owners. Deals change fast, so always check the source link first.</span>
@@ -990,10 +991,12 @@ const status=x=>{
  if(x.days<=7)return`<span class="pill hot">${x.days} day${x.days>1?"s":""} left · ${fmt(pd(x.end))}</span>`;
  return`<span class="pill">Through ${fmt(pd(x.end))}</span>`;
 };
+/* Each deal has its own page. build.mjs fills in window.HDB_PAGES when the site deploys. */
+const dealPage=x=>{const p=(window.HDB_PAGES||[])[x.i];return p?`<a class="dl" href="${esc(p)}">${esc(x.t)}</a>`:esc(x.t)};
 const card=x=>`<article class="card" data-v="${x.i}" style="--c:${C[x.c]||C.All}">
  <div class="ct"><span class="ic">${icon(x.c)}</span><span>${esc(x.c)}</span></div>
  <span class="price">${esc(x.p)}</span>
- <div class="cb"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>
+ <div class="cb"><h3>${dealPage(x)}</h3><p>${esc(x.d)}</p>
  ${x.code?`<button class="code" data-code="${esc(x.code)}" aria-label="Copy code ${esc(x.code)}"><span>TAP TO COPY</span>${esc(x.code)}</button>`:""}
  <div class="meta">${x.feat?`<span class="pill spon">Sponsored</span>`:""}${affFor(x)?`<span class="pill aff">Partner link</span>`:""}${x.fav?`<span class="pill fav">★ Local fave</span>`:""}${x.flip?`<span class="pill flip" title="An item you could resell for more. Buy one or two and follow store limits.">⇄ Flip-worthy</span>`:""}${x.ok?`<span class="pill ok">✓ Confirmed with shop ${fmt(pd(x.ok))}</span>`:""}<span class="pill">${esc(x.w)}</span>${status(x)}</div>
  <div class="acts"><a class="go2" data-k="${x.i}" href="${esc(link(x))}" target="_blank" rel="noopener${affFor(x)?" sponsored":""}">See deal</a>${x.gone?"":`<button class="side" data-i="${x.i}" aria-label="Copy deal" title="Copy deal">${CP}</button>`}</div></div>
