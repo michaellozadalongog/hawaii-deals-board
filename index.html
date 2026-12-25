@@ -90,7 +90,7 @@ a{color:var(--reef)}button,input,select{font:inherit;font-size:16px}
       <h1>Hawaiʻi Deals Board<small>Kamaʻāina hookups, all in one place</small></h1>
       <p>Food, gas, delivery codes, flights, fashion and free stuff around the islands, updated daily.</p>
       <div class="ctas"><a class="cta1" href="#deals">Browse deals</a><a class="cta2" href="/watch.html">Price Watch</a></div>
-      <p class="sublinks"><a href="#drop">Get weekly deals</a> · <a href="#biz">List your business free</a></p>
+      <p class="sublinks"><a href="#used">Search used stuff</a> · <a href="#drop">Get weekly deals</a> · <a href="#biz">List your business free</a></p>
       <span class="checked">By West Oahu Digital · checked Dec 24, 2026</span>
     </div>
     <ul class="stats" aria-label="Deal counts">
@@ -235,6 +235,32 @@ a{color:var(--reef)}button,input,select{font:inherit;font-size:16px}
     <p class="note"><span id="affNote" hidden>Some links are affiliate or referral links, so we may earn a commission at no extra cost to you. </span><span id="amzNote" hidden>As an Amazon Associate, we earn from qualifying purchases. </span>★ Local fave = a local business with 100+ Google reviews (checked Dec 4, 2026). Prices and dates come from the linked sources as of Dec 4, 2026. Restrictions, blackout dates and availability apply. Bring your Hawaiʻi ID for kamaʻāina rates. Promo codes may only work on some accounts.</p>
   </div>
 </main>
+
+<style>
+.used h2{font-size:clamp(26px,3.4vw,38px)}.used .lead{margin:8px 0 18px;color:var(--soft);max-width:60ch}
+.ubox{background:var(--card);border-radius:22px;padding:clamp(16px,3vw,26px);box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
+.urow{display:flex;flex-wrap:wrap;gap:10px}.urow .search{flex:1 1 260px;min-height:50px;font-size:17px}.urow .sel{flex:1 1 140px;min-height:50px}
+.uchips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}.uchips button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}.uchips button[aria-pressed=true]{background:#10232e;border-color:#10232e;color:var(--gold)}
+.ugo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ugo a{display:flex;flex-direction:column;justify-content:center;min-height:68px;padding:10px 16px;border-radius:14px;background:var(--gold);color:#10232e;text-decoration:none;font-weight:700;font-size:17px;line-height:1.25}.ugo a small{font-weight:500;font-size:14px}
+.used .note{margin:16px 0 0;font-size:14px}
+@media(max-width:700px){.ugo{grid-template-columns:minmax(0,1fr)}.urow .search{flex-basis:100%}}
+</style>
+<section class="band used" id="used" aria-labelledby="usedT">
+  <div class="wrap">
+    <h2 id="usedT">Find it used in Hawaiʻi</h2>
+    <p class="lead">Search once, then open live local listings on Facebook Marketplace, Craigslist or eBay.</p>
+    <div class="ubox">
+      <div class="urow">
+        <input class="search" id="uq" type="search" maxlength="80" placeholder="Surfboard, couch, iPhone…" aria-label="What are you looking for?">
+        <select class="sel" id="uisl" aria-label="Island"></select>
+        <select class="sel" id="umax" aria-label="Highest price"><option value="">Any price</option><option value="50">Under $50</option><option value="100">Under $100</option><option value="250">Under $250</option><option value="500">Under $500</option><option value="1000">Under $1,000</option></select>
+      </div>
+      <div class="uchips" id="uchips" role="group" aria-label="Popular searches"></div>
+      <div class="ugo" id="ugo"></div>
+      <p class="note"><span id="ebayNote" hidden>eBay links are partner links, so we may earn a commission at no extra cost to you. </span>These listings are posted by other people, and we don't check them. Meet in a public place, look at the item first, and never send a deposit. Not affiliated with Facebook, Craigslist or eBay.</p>
+    </div>
+  </div>
+</section>
 
 <style>
 .gone{border-top:2px dashed var(--line)}
@@ -683,6 +709,36 @@ if(hasGA){const c=ckGet();if(c==="yes")loadGA();else if(c!=="no")$("ck").hidden=
 $("ckYes").onclick=()=>{ckSet("yes");$("ck").hidden=true;loadGA()};
 $("ckNo").onclick=()=>{ckSet("no");$("ck").hidden=true};
 $("ckReset").onclick=()=>{if(!hasGA){toast("This site isn't using analytics cookies right now.");return}if(ckGet()==="yes"){ckSet("no");toast("Analytics turned off. It stops on your next page load.")}else{$("ck").hidden=false}};
+/* ===================== USED SEARCH (Facebook Marketplace, Craigslist, eBay) =====================
+   Links only: we never copy other people's listings onto the board.
+   eBay Partner Network: paste your 10-digit campaign ID here to earn on eBay links. */
+const EBAY_CAMPAIGN="";
+{
+ // Craigslist area, eBay zip and miles for each island. "" = all islands.
+ const PLACE={"":["",96813,500],"Oʻahu":["oah",96813,50],"Maui":["mau",96732,50],"Hawaiʻi Island":["big",96743,75],"Kauaʻi":["kau",96766,50],"Molokaʻi":["mol",96748,25],"Lānaʻi":["mau",96763,25]};
+ const CHIPS=["Furniture","Surfboard","iPhone","Bike","Tools","PS5","Washer dryer","Truck"];
+ const camp=/^\d{10}$/.test(EBAY_CAMPAIGN)?EBAY_CAMPAIGN:"";
+ const url=(b,o)=>b+"?"+new URLSearchParams(Object.entries(o).filter(([,v])=>v!==""));
+ const draw=()=>{
+  const q=$("uq").value.trim(),is=$("uisl").value,max=$("umax").value,[cl,zip,mi]=PLACE[is],oahu=!is||is==="Oʻahu",where=is||"all islands";
+  // Facebook only takes a city in the address. Off Oʻahu we leave it out, so it uses the shopper's own Facebook location.
+  const fb="https://www.facebook.com/marketplace/"+(oahu?"honolulu/":"");
+  const L=[
+   ["Facebook Marketplace",oahu?"Honolulu area · login needed":"Your Facebook location · login needed",url(fb+(q||max||!oahu?"search":""),{query:q,maxPrice:max,sortBy:"creation_time_descend"})],
+   ["Craigslist",(is==="Lānaʻi"?"Maui area":where)+" · newest first",url(`https://honolulu.craigslist.org/search/${cl?cl+"/":""}sss`,{query:q,max_price:max,sort:"date"})],
+   ["eBay","New and used · sellers near "+(is||"Hawaiʻi"),url("https://www.ebay.com/sch/i.html",Object.assign({_nkw:q||"hawaii",_stpos:zip,_sadis:mi,LH_PrefLoc:99,_fspt:1,_udhi:max,_sop:10},camp?{mkevt:1,mkcid:1,mkrid:"711-53200-19255-0",campid:camp,toolid:10001,customid:"used"}:{}))]
+  ];
+  $("ugo").innerHTML=L.map(([n,s,u])=>`<a href="${esc(u)}" data-u="${n}" target="_blank" rel="noopener${n==="eBay"&&camp?" sponsored":""}">${n}<small>${esc(s)}</small></a>`).join("");
+  $("uchips").innerHTML=CHIPS.map(c=>`<button type="button" aria-pressed="${c.toLowerCase()===q.toLowerCase()}">${c}</button>`).join("");
+ };
+ $("uisl").innerHTML=`<option value="">All islands</option>`+GEO.map(g=>`<option${g.is===LOC.is?" selected":""}>${esc(g.is)}</option>`).join("");
+ $("ebayNote").hidden=!camp;
+ ["uq","uisl","umax"].forEach(i=>$(i).addEventListener("input",draw));
+ $("isl").addEventListener("change",e=>{$("uisl").value=e.target.value;draw()});
+ $("uchips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=[...b.parentNode.children].indexOf(b);$("uq").value=b.getAttribute("aria-pressed")==="true"?"":b.textContent;draw();$("uchips").children[i].focus()});
+ $("ugo").addEventListener("click",e=>{const a=e.target.closest("[data-u]");if(a)gtag("event","used_search_click",{site:a.dataset.u,island:$("uisl").value||"All"})});
+ draw();
+}
 const ev=(name,x,extra)=>gtag("event",name,Object.assign({deal_name:x.t,deal_category:x.c,deal_sponsored:x.feat?"yes":"no"},extra||{}));
 let seen;try{seen=new Set(JSON.parse(sessionStorage.getItem("hdb-seen")||"[]"))}catch(e){seen=new Set()}
 const timers=new Map();

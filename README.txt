@@ -148,3 +148,10 @@ ONE PAGE PER DEAL (added Dec 23, 2026)
 - Expired deals say "This deal has ended" and are hidden from Google.
 - If a deal has a mistake the database won't accept, the deploy fails and the old site stays up. The error is in Netlify > Deploys.
 - Don't drag the folder into Netlify anymore. Push to GitHub so the build runs.
+
+USED SEARCH: FACEBOOK MARKETPLACE, CRAIGSLIST, EBAY (added Dec 25, 2026)
+- Section "Find it used in Hawaii" on the home page. Shoppers type an item, pick an island and price, and open live results.
+- Links only. Don't copy listings, photos or prices from these sites onto the board. Craigslist sues over it, and they sell fast.
+- Popular searches: change the CHIPS list in index.html.
+- To earn from eBay links: join partnernetwork.ebay.com, then paste your 10-digit campaign ID into  const EBAY_CAMPAIGN=""
+- Google Analytics event: used_search_click (which site and island, not what they typed).
