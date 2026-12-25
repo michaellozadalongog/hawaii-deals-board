@@ -821,7 +821,8 @@ function search(q){
   return sc.filter(o=>o.s>=top*.3).slice(0,12).map(o=>o.x);
 }
 const log=$("kaiLog"),inp=$("kaiIn"),hist=[];let busy=false,asked=false;
-const scroll=()=>{log.scrollTop=log.scrollHeight};
+// Long answers: keep the shopper's own message at the top, so Kai's reply is what they see first.
+const scroll=()=>{const u=[...log.querySelectorAll('.km.u')].pop();log.scrollTop=u?Math.min(log.scrollHeight,u.offsetTop-log.offsetTop-8):log.scrollHeight};
 function say(r,t){const d=document.createElement("div");d.className="km "+r;d.textContent=t;log.appendChild(d);scroll();return d}
 function cards(L){L.forEach(x=>{const a=document.createElement("a");a.className="kd";a.href=link(x);a.target="_blank";a.rel="noopener sponsored";a.style.setProperty("--c",C[x.c]||"#ff6a4d");
   a.innerHTML=`<b>${esc(x.t)}</b><span class="kp">${esc(x.p)}</span><span>${esc(x.w)}</span><span>${x.days===null?"Ongoing":x.days===0?"Ends today":`Ends ${fmt(pd(x.end))}`}</span>${x.code?`<span>Code: <strong>${esc(x.code)}</strong></span>`:""}<em>See deal →</em>`;
