@@ -101,6 +101,8 @@ async function load(){
 }
 function poll(){load().then(x=>{const arr=Array.isArray(x)?x:x?[x]:[];if(arr.some(w=>w.status==="watching"&&!w.lastChecked||w.status==="checking"))setTimeout(poll,15000)})}
 
+// Kai can send people here with the item filled in.
+{const h=new URLSearchParams(location.hash.slice(1));if(h.get("item")){$("#item").value=h.get("item").slice(0,140);$("#target").value=(h.get("target")||"").replace(/[^0-9.]/g,"");const o=[...$("#island").options].find(o=>o.value===h.get("island"));if(o)$("#island").value=o.value;history.replaceState(null,"",location.pathname+location.search)}}
 $("#f").addEventListener("submit",async e=>{
   e.preventDefault();const b=$("#go");b.disabled=true;$("#msg").className="msg";$("#msg").textContent="Adding…";
   try{
