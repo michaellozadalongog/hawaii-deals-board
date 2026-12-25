@@ -409,18 +409,22 @@ a{color:var(--reef)}button,input,select{font:inherit;font-size:16px}
 .kai-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
 .kai-f input{flex:1;min-width:0;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .kai-f button{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--reef);color:#fff;font-weight:800;cursor:pointer}
+.kf{align-self:stretch;display:grid;gap:8px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.kf>b{font-size:15px;line-height:1.3}.kf a{display:block;padding:10px 12px;border-radius:12px;background:var(--gold);color:#10232e;font-weight:700;font-size:15px;line-height:1.25;text-decoration:none}.kf a small{display:block;font-weight:500;font-size:13px}.kf a.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.kf p{margin:0;font-size:13px;color:var(--soft)}
+.kq{align-self:stretch;display:flex;flex-wrap:wrap;gap:8px}.kq button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--reef);background:transparent;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
+.kq button.x{border-color:transparent;color:var(--soft);text-decoration:underline;font-weight:500}.kq button:disabled{opacity:.5;cursor:default}
 .kai-note{margin:0;padding:0 14px 10px;font-size:12px;color:var(--soft)}
 @media (prefers-reduced-motion:no-preference){.kai{animation:kaiUp .2s ease-out}@keyframes kaiUp{from{transform:translateY(16px);opacity:0}}}
 </style>
 <button type="button" class="kai-btn" id="kaiBtn" aria-controls="kai" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>Ask Kai</button>
-<section class="kai" id="kai" role="dialog" aria-label="Kai, the deals helper" hidden>
-  <div class="kai-hd"><div><b>Kai</b><small>Your deals helper. Ask me anything on the board.</small></div><button type="button" class="kai-x" id="kaiX" aria-label="Close chat">×</button></div>
+<section class="kai" id="kai" role="dialog" aria-label="Kai, your local finder" hidden>
+  <div class="kai-hd"><div><b>Kai</b><small>Your local finder. Deals, used stuff, anything.</small></div><button type="button" class="kai-x" id="kaiX" aria-label="Close chat">×</button></div>
   <div class="kai-log" id="kaiLog" aria-live="polite"></div>
   <div class="kai-chips" id="kaiChips">
-    <button type="button">Food deals</button><button type="button">Ending this week</button><button type="button">Gifts for her</button><button type="button">Military deals</button><button type="button">Student deals</button><button type="button">Free stuff</button>
+    <button type="button">Help me find something</button><button type="button">Food deals</button><button type="button">Ending this week</button><button type="button">Gifts for her</button><button type="button">Military deals</button><button type="button">Student deals</button><button type="button">Free stuff</button>
   </div>
-  <form class="kai-f" id="kaiForm"><input id="kaiIn" maxlength="300" autocomplete="off" placeholder="Try: cheap lunch in Kapolei" aria-label="Ask Kai about deals"><button type="submit">Send</button></form>
-  <p class="kai-note">Kai only knows deals on this board. Always check details with the store. <a href="/privacy.html#chat">Privacy</a></p>
+  <form class="kai-f" id="kaiForm"><input id="kaiIn" maxlength="300" autocomplete="off" placeholder="Try: couch under $200" aria-label="Tell Kai what you're looking for"><button type="submit">Send</button></form>
+  <p class="kai-note">Kai knows the deals on this board. Other links open live searches on other sites, and we don't check those listings. <a href="/privacy.html#chat">Privacy</a></p>
 </section>
 
 <style>
@@ -713,22 +717,27 @@ $("ckReset").onclick=()=>{if(!hasGA){toast("This site isn't using analytics cook
    Links only: we never copy other people's listings onto the board.
    eBay Partner Network: paste your 10-digit campaign ID here to earn on eBay links. */
 const EBAY_CAMPAIGN="";
+let usedLinks;
 {
  // Craigslist area, eBay zip and miles for each island. "" = all islands.
  const PLACE={"":["",96813,500],"Oʻahu":["oah",96813,50],"Maui":["mau",96732,50],"Hawaiʻi Island":["big",96743,75],"Kauaʻi":["kau",96766,50],"Molokaʻi":["mol",96748,25],"Lānaʻi":["mau",96763,25]};
  const CHIPS=["Furniture","Surfboard","iPhone","Bike","Tools","PS5","Washer dryer","Truck"];
  const camp=/^\d{10}$/.test(EBAY_CAMPAIGN)?EBAY_CAMPAIGN:"";
  const url=(b,o)=>b+"?"+new URLSearchParams(Object.entries(o).filter(([,v])=>v!==""));
- const draw=()=>{
-  const q=$("uq").value.trim(),is=$("uisl").value,max=$("umax").value,[cl,zip,mi]=PLACE[is],oahu=!is||is==="Oʻahu",where=is||"all islands";
+ // Also used by Kai. Returns [site, note, link] for each site.
+ usedLinks=(q,is,max)=>{
+  const [cl,zip,mi]=PLACE[is]||PLACE[""],oahu=!is||is==="Oʻahu",where=is||"all islands";
   // Facebook only takes a city in the address. Off Oʻahu we leave it out, so it uses the shopper's own Facebook location.
   const fb="https://www.facebook.com/marketplace/"+(oahu?"honolulu/":"");
-  const L=[
-   ["Facebook Marketplace",oahu?"Honolulu area · login needed":"Your Facebook location · login needed",url(fb+(q||max||!oahu?"search":""),{query:q,maxPrice:max,sortBy:"creation_time_descend"})],
+  return [
+   ["Facebook Marketplace",(oahu?"Honolulu area":"Your Facebook location")+" · log in with your Facebook",url(fb+(q||max||!oahu?"search":""),{query:q,maxPrice:max,sortBy:"creation_time_descend"})],
    ["Craigslist",(is==="Lānaʻi"?"Maui area":where)+" · newest first",url(`https://honolulu.craigslist.org/search/${cl?cl+"/":""}sss`,{query:q,max_price:max,sort:"date"})],
    ["eBay","New and used · sellers near "+(is||"Hawaiʻi"),url("https://www.ebay.com/sch/i.html",Object.assign({_nkw:q||"hawaii",_stpos:zip,_sadis:mi,LH_PrefLoc:99,_fspt:1,_udhi:max,_sop:10},camp?{mkevt:1,mkcid:1,mkrid:"711-53200-19255-0",campid:camp,toolid:10001,customid:"used"}:{}))]
   ];
-  $("ugo").innerHTML=L.map(([n,s,u])=>`<a href="${esc(u)}" data-u="${n}" target="_blank" rel="noopener${n==="eBay"&&camp?" sponsored":""}">${n}<small>${esc(s)}</small></a>`).join("");
+ };
+ const draw=()=>{
+  const q=$("uq").value.trim();
+  $("ugo").innerHTML=usedLinks(q,$("uisl").value,$("umax").value).map(([n,s,u])=>`<a href="${esc(u)}" data-u="${n}" target="_blank" rel="noopener${n==="eBay"&&camp?" sponsored":""}">${n}<small>${esc(s)}</small></a>`).join("");
   $("uchips").innerHTML=CHIPS.map(c=>`<button type="button" aria-pressed="${c.toLowerCase()===q.toLowerCase()}">${c}</button>`).join("");
  };
  $("uisl").innerHTML=`<option value="">All islands</option>`+GEO.map(g=>`<option${g.is===LOC.is?" selected":""}>${esc(g.is)}</option>`).join("");
@@ -811,19 +820,59 @@ function search(q){
   const top=sc.length?sc[0].s:0;
   return sc.filter(o=>o.s>=top*.3).slice(0,12).map(o=>o.x);
 }
-const log=$("kaiLog"),inp=$("kaiIn"),hist=[];let busy=false;
+const log=$("kaiLog"),inp=$("kaiIn"),hist=[];let busy=false,asked=false;
 const scroll=()=>{log.scrollTop=log.scrollHeight};
 function say(r,t){const d=document.createElement("div");d.className="km "+r;d.textContent=t;log.appendChild(d);scroll();return d}
 function cards(L){L.forEach(x=>{const a=document.createElement("a");a.className="kd";a.href=link(x);a.target="_blank";a.rel="noopener sponsored";a.style.setProperty("--c",C[x.c]||"#ff6a4d");
   a.innerHTML=`<b>${esc(x.t)}</b><span class="kp">${esc(x.p)}</span><span>${esc(x.w)}</span><span>${x.days===null?"Ongoing":x.days===0?"Ends today":`Ends ${fmt(pd(x.end))}`}</span>${x.code?`<span>Code: <strong>${esc(x.code)}</strong></span>`:""}<em>See deal →</em>`;
   a.addEventListener("click",()=>gtag("event","kai_deal_click",{deal:x.t}));log.appendChild(a)});scroll()}
+// What the shopper is hunting for stays on their own device, so Kai can pick it back up next time.
+const HK="hdb-hunts",hunts=()=>{try{const h=JSON.parse(localStorage.getItem(HK)||"[]");return Array.isArray(h)?h.filter(f=>f&&typeof f.item==="string").slice(0,4):[]}catch(e){return[]}};
+const saveHunt=f=>{try{localStorage.setItem(HK,JSON.stringify([f,...hunts().filter(h=>norm(h.item)!==norm(f.item))].slice(0,4)))}catch(e){}};
+const money=n=>"$"+Number(n).toLocaleString("en-US"),label=f=>f.item+(f.max?` under ${money(f.max)}`:"");
+// Island for a town or island name. Falls back to the island picked on the page.
+function islandOf(w){const P=placesIn(w||"");return P.isl[0]||(P.hit[0]&&P.hit[0].is)||LOC.is||""}
+function finder(f){
+  const is=islandOf(f.where),max=f.max||"",B=[],maps=(q,w)=>"https://www.google.com/maps/search/?"+new URLSearchParams({api:1,query:q+" "+w});
+  if(f.type==="place")B.push(["Google Maps","Places near "+(f.where||LOC.city||is||"you"),maps(f.item,f.where||[LOC.city,is].filter(Boolean).join(" ")||"Hawaii")]);
+  if(f.type==="used"||f.type==="any")B.push(...usedLinks(f.item,is,max));
+  if(f.type==="new"||f.type==="any"){
+    const tag=(AFF.Amazon.match(/tag=([\w-]+)/)||[])[1];
+    B.push(["Amazon","Check that it ships to Hawaiʻi","https://www.amazon.com/s?"+new URLSearchParams(Object.assign({k:f.item},tag?{tag}:{})),"aff"]);
+    if(f.type==="new")B.push(["Stores near you","On Google Maps",maps(f.item+" store",f.where||is||"Hawaii")]);
+    B.push(["Price Watch",f.max?`We'll check prices for ${money(f.max)} or less`:"Pick your price and we'll keep checking","/watch.html#"+new URLSearchParams({item:f.item,target:max,island:is}),"alt"]);
+  }
+  const d=document.createElement("div");d.className="kf";
+  d.innerHTML=`<b>${esc(label(f))}${f.where||is?" · "+esc(f.where||is):""}</b>`+B.map(([n,s,u,k])=>`<a${k==="alt"?' class="alt"':""} href="${esc(u)}" data-n="${n}" target="_blank" rel="noopener${k==="aff"||(n==="eBay"&&EBAY_CAMPAIGN)?" sponsored":""}">${n}<small>${esc(s)}</small></a>`).join("")
+    +(B.some(b=>b[3]==="aff")?"<p>As an Amazon Associate, we earn from qualifying purchases.</p>":"")
+    +(f.type==="used"||f.type==="any"?"<p>Meet in a public place, and never send a deposit.</p>":"");
+  d.addEventListener("click",e=>{const a=e.target.closest("a");if(a)gtag("event","kai_find_click",{site:a.dataset.n})});
+  log.appendChild(d);scroll();saveHunt(f);
+}
+function choices(L,run){const d=document.createElement("div");d.className="kq";
+  L.forEach(([t,v,c])=>{const b=document.createElement("button");b.type="button";b.textContent=t;if(c)b.className=c;b.addEventListener("click",()=>{if(busy)return;d.querySelectorAll("button").forEach(x=>x.disabled=true);run(v)});d.appendChild(b)});
+  log.appendChild(d);scroll()}
+// Plain version for when the AI is off or at its limit: reads the budget and item straight from the words.
+function guess(q){
+  const m=norm(q).match(/(?:under|below|less than|max|up to|\$)\s*\$?\s*(\d[\d,]*)/),P=placesIn(q.replace(/(?:(?:under|below|less than|max|up to)\s*\$?|\$)\s*\d[\d,]*\s*(?:dollars|bucks)?/gi," "));
+  const item=P.rest.split(/\s+/).filter(w=>w&&!STOP.has(w)&&!["used","new","under","below","max","looking","help","something","buy","second","hand"].includes(w)).join(" ");
+  return item?{type:/\bnew\b/i.test(q)?"new":"used",item,max:m?+m[1].replace(/,/g,""):0,where:P.hit[0]?P.hit[0].city:P.isl[0]||""}:null;
+}
 function local(q,L){
-  if(L.length){say("a",L.length>1?`Here's what I found on the board for “${q}”:`:`Found one for “${q}”:`);cards(L.slice(0,4))}
-  else say("a","I couldn't find a deal for that yet. Try other words (like a store, a city or a category), or tap one of the buttons below.");
+  // Only show board deals that are really about the item. A couch hunter doesn't want a bike rental.
+  const f=/\b(ending|soon|today|tonight|this week)\b/i.test(q)?null:guess(q),iw=f?toks(f.item):[];
+  if(iw.length&&!iw.some(w=>SYN[w])&&!CATS.some(c=>iw.some(w=>norm(c).startsWith(w))))L=L.filter(x=>iw.every(w=>HAY.get(x).t.includes(w)));
+  if(L.length){say("a",L.length>1?`Here's what I found on the board for “${q}”:`:`Found one for “${q}”:`);cards(L.slice(0,4));if(f&&(f.max||/\b(used|new)\b/i.test(q))&&!iw.some(w=>SYN[w]))finder(f)}
+  else{
+    if(f){say("a","No deal on the board for that yet, but here's where to look around the islands:");finder(f)}
+    else say("a","Tell me what you're looking for, plus your budget and which island you're on. Like: used couch under $200 in Kapolei.")}
 }
 async function ask(q){
   q=q.trim().slice(0,300);if(!q||busy)return;busy=true;inp.value="";
-  say("u",q);const L=search(q);const t=say("a typing","Kai is looking…");
+  say("u",q);
+  // Look back at the last thing they said too, so "under 300" still means the bike.
+  const last=hist.filter(h=>h.r==="u").slice(-2).map(h=>h.t).join(" "),now=search(q),back=last?search(last+" "+q):[];
+  const L=[...new Set(asked?[...back,...now]:[...now,...back])].slice(0,12);const t=say("a typing","Kai is looking…");
   gtag("event","kai_question",{q_len:q.length});
   let used=false;
   try{
@@ -832,14 +881,19 @@ async function ask(q){
       body:JSON.stringify({q,history:hist.slice(-6),place:[LOC.city,LOC.ar,LOC.is].filter(Boolean).join(", "),
         deals:L.map(x=>({t:x.t,p:x.p,d:x.d,w:x.w,c:x.c,code:x.code||"",end:x.end||""}))})});
     clearTimeout(to);
-    if(r.ok){const j=await r.json();if(j.reply){t.remove();say("a",j.reply);cards((j.ids||[]).map(n=>L[n-1]).filter(Boolean));hist.push({r:"u",t:q},{r:"a",t:j.reply});used=true}}
+    if(r.ok){const j=await r.json();if(j.reply){t.remove();say("a",j.reply);cards((j.ids||[]).map(n=>L[n-1]).filter(Boolean));
+      asked=Array.isArray(j.ask)&&j.ask.length>0;if(j.find)finder(j.find);else if(asked)choices(j.ask.map(t=>[t,t]),ask);
+      hist.push({r:"u",t:q},{r:"a",t:j.reply});used=true}}
   }catch(e){}
-  if(!used){t.remove();local(q,L);hist.push({r:"u",t:q},{r:"a",t:L.slice(0,4).map(x=>x.t).join("; ")||"no match"})}
+  if(!used){t.remove();asked=false;local(q,now);hist.push({r:"u",t:q},{r:"a",t:L.slice(0,4).map(x=>x.t).join("; ")||"no match"})}
   busy=false;inp.focus();
 }
 let greeted=false;
 function open(){$("kai").hidden=false;$("kaiBtn").hidden=true;$("kaiBtn").setAttribute("aria-expanded","true");
-  if(!greeted){greeted=true;say("a",`Aloha! I'm Kai. I know all ${live.length} live deals on the board. What are you looking for?`)}
+  if(!greeted){greeted=true;say("a",`Aloha! I'm Kai. I know all ${live.length} live deals on the board, and I can help you find almost anything else around the islands, new or used. What are you looking for?`);
+    const H=hunts();if(H.length){say("a","Still looking for any of these? Tap one and I'll set up a fresh search.");
+      choices([...H.map(f=>[label(f),f]),["Forget these",null,"x"]],f=>{if(f){say("u",label(f));say("a","Here's a fresh search:");finder(f);const L=search(f.item).slice(0,2);if(L.length){say("a","These are on the board too:");cards(L)}hist.push({r:"u",t:label(f)},{r:"a",t:"Set up a search for "+label(f)})}
+        else{try{localStorage.removeItem(HK)}catch(e){}say("a","Done, I cleared your list.")}})}}
   inp.focus();gtag("event","kai_open")}
 function close(){$("kai").hidden=true;$("kaiBtn").hidden=false;$("kaiBtn").setAttribute("aria-expanded","false");$("kaiBtn").focus()}
 $("kaiBtn").addEventListener("click",open);$("kaiX").addEventListener("click",close);

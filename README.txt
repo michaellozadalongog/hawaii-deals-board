@@ -155,3 +155,11 @@ USED SEARCH: FACEBOOK MARKETPLACE, CRAIGSLIST, EBAY (added Dec 25, 2026)
 - Popular searches: change the CHIPS list in index.html.
 - To earn from eBay links: join partnernetwork.ebay.com, then paste your 10-digit campaign ID into  const EBAY_CAMPAIGN=""
 - Google Analytics event: used_search_click (which site and island, not what they typed).
+
+KAI FINDS ANYTHING (added Dec 25, 2026)
+- Kai checks the board first. If a request is vague it asks one quick question with buttons to tap (at most two questions).
+- Then it shows live search buttons: used = Facebook, Craigslist, eBay; new = Amazon (your tag), nearby stores, Price Watch;
+  places and services = Google Maps. Kai can't see those listings, so it never says something is available there.
+- It remembers the last 4 things a shopper looked for, saved only in their own browser ("Forget these" clears it).
+- What Kai says and won't search for is in the "system" text in netlify/functions/chat.mjs.
+- Google Analytics event: kai_find_click (which site, not what they typed).
