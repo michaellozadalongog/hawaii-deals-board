@@ -196,6 +196,7 @@ a{color:var(--reef)}button,input,select{font:inherit;font-size:16px}
     <input class="search" id="q" type="search" placeholder="Search: Kapolei, Nike, poke, Uber…" aria-label="Search deals">
     <label class="favt"><input type="checkbox" id="favOnly"> ★ Local faves</label>
     <label class="favt" title="Deals on items you could resell for more. Buy one or two and follow store limits."><input type="checkbox" id="flipOnly"> ⇄ Flip-worthy</label>
+    <label class="favt" title="Deals where nothing we found asks for a Hawaiʻi ID. Check with the business before you go."><input type="checkbox" id="visOnly"> Visiting</label>
     <select class="sel" id="sort" aria-label="Sort">
       <option value="soon">Ending soonest</option><option value="cat">By category</option><option value="az">A–Z</option>
     </select>
@@ -500,7 +501,7 @@ h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:700;letter-spacing:-.0
 .kai-btn{box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
 .kai-hd{background:var(--coral);color:#fff}.kai-hd b{font:800 20px/1 Outfit,sans-serif}.kai-x{background:rgba(255,255,255,.25);color:#fff}
 @media(max-width:760px){.hero .wrap{padding-bottom:56px}}
-@media(max-width:600px){.bar .wrap{gap:8px}.bar .search{flex:1 1 100%}.bar .favt,.bar .sel{flex:1 1 0;justify-content:center;font-size:15px}.bar .sel{flex:1 1 100%}.now{min-height:0;flex:1 1 100%}}
+@media(max-width:600px){.bar .wrap{gap:8px}.bar .search{flex:1 1 100%}.bar .favt,.bar .sel{flex:1 1 auto;padding-inline:8px;gap:6px;justify-content:center;font-size:15px}.bar .sel{flex:1 1 100%}.now{min-height:0;flex:1 1 100%}}
 .note{margin:22px 0 0;font-size:12px}
 .chk{display:block;position:relative;padding-left:32px}.chk input{position:absolute;left:0;top:2px;margin:0}
 .drop .wrap{align-items:start}
@@ -654,19 +655,25 @@ $("prev").addEventListener("click",()=>rail.scrollBy({left:-step(),behavior:"smo
 $("next").addEventListener("click",()=>rail.scrollBy({left:step(),behavior:"smooth"}));
 rail.addEventListener("keydown",e=>{if(e.key==="ArrowRight")rail.scrollBy({left:step()});if(e.key==="ArrowLeft")rail.scrollBy({left:-step()})});rail.tabIndex=0;
 
+/* Visitor view, shared as hawaiidealsboard.com/?for=visitors : hides resident, military, student and online-only deals */
+const VCATS=new Set(["Food","Fun","Free","Travel","Staycation","Markets","Fashion","Accessories","Beauty","Rides & Transit"]);
+const LOCALS=/kamaaina|resident|\bhi id\b|hawaii (state )?(id|drivers|license)|local id|state id|military|student|industry|medical|huakai|online ·|honolulumagazine\.com\/\?p=(802504|806968|807166)|new account|first order/;
+const forVisitors=x=>VCATS.has(x.c)&&!LOCALS.test([x.t,x.p,x.d,x.w,x.u].join(" ").normalize("NFD").replace(/[\u0300-\u036f\u02bb\u2018\u2019']/g,"").toLowerCase());
+try{if(new URLSearchParams(window.location.search).get("for")==="visitors"){$("visOnly").checked=true;addEventListener("load",()=>document.querySelector("nav.bar").scrollIntoView())}}catch(e){}
 let shown=24;
 function render(){
  const q=$("q").value.trim().toLowerCase(),s=$("sort").value;
- let L=live.filter(x=>inLoc(x)&&(cat==="All"||x.c===cat)&&(!$("favOnly").checked||x.fav)&&(!$("flipOnly").checked||x.flip)&&(!q||(x.t+x.d+x.w+x.c+x.p+(x.code||"")+(x.flip?" flip resell":"")).toLowerCase().includes(q)));
+ let L=live.filter(x=>inLoc(x)&&(cat==="All"||x.c===cat)&&(!$("favOnly").checked||x.fav)&&(!$("flipOnly").checked||x.flip)&&(!$("visOnly").checked||forVisitors(x))&&(!q||(x.t+x.d+x.w+x.c+x.p+(x.code||"")+(x.flip?" flip resell":"")).toLowerCase().includes(q)));
  const key=x=>x.days===null?9999:x.days;
  if(s==="soon")L.sort((a,b)=>key(a)-key(b));
  if(s==="cat")L.sort((a,b)=>CATS.indexOf(a.c)-CATS.indexOf(b.c)||key(a)-key(b));
  if(s==="az")L.sort((a,b)=>a.t.localeCompare(b.t));
  if(LOC.ar){const near=x=>x.loc.some(l=>l.ar===LOC.ar&&(!LOC.city||l.city===LOC.city))?0:1;L.sort((a,b)=>near(a)-near(b))}
+ if($("visOnly").checked&&!LOC.ar){const wk=x=>/Waikīkī|Waikiki|Ko Olina|Kapahulu|Honolulu/.test(x.w)?0:1;L.sort((a,b)=>wk(a)-wk(b))}
  L.sort((a,b)=>(b.feat||0)-(a.feat||0));
  $("more").hidden=L.length<=shown;$("more").textContent=`Show more deals (${L.length-shown} left)`;
  $("grid").innerHTML=L.length?L.slice(0,shown).map(card).join(""):`<p class="empty">No live deals match that. Try another category or clear the search.</p>`;
- $("now").style.setProperty("--c",C[cat]);$("now").lastElementChild.textContent=`${cat==="All"?"All deals":cat}${LOC.is?" in "+(LOC.city||LOC.ar||LOC.is):""} · ${L.length}`;
+ $("now").style.setProperty("--c",C[cat]);$("now").lastElementChild.textContent=`${$("visOnly").checked?"Visitor deals"+(cat==="All"?"":": "+cat):cat==="All"?"All deals":cat}${LOC.is?" in "+(LOC.city||LOC.ar||LOC.is):""} · ${L.length}`;
  window._shown=L;
  watch();
 }
@@ -690,7 +697,7 @@ $("isl").addEventListener("change",e=>{LOC={is:e.target.value,ar:"",city:""};sav
 $("area").addEventListener("change",e=>{LOC.ar=e.target.value;LOC.city="";saveLoc()});
 $("city").addEventListener("change",e=>{LOC.city=e.target.value;saveLoc()});
 $("swOn").addEventListener("change",()=>{shown=24;render()});
-$("q").addEventListener("input",()=>{shown=24;render()});$("favOnly").addEventListener("change",()=>{shown=24;render()});$("flipOnly").addEventListener("change",()=>{shown=24;render()});$("sort").addEventListener("change",()=>{shown=24;render()});
+$("q").addEventListener("input",()=>{shown=24;render()});$("favOnly").addEventListener("change",()=>{shown=24;render()});$("flipOnly").addEventListener("change",()=>{shown=24;render()});$("visOnly").addEventListener("change",()=>{shown=24;render()});$("sort").addEventListener("change",()=>{shown=24;render()});
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)copy(disc(D[+b.dataset.i]));
  const k=e.target.closest("button[data-code]");if(k)copy(k.dataset.code)});
 
